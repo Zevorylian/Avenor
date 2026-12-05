@@ -4,27 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Features — Avenor</title>
-<meta name="description" content="What Avenor does in Telegram: live web reads, real PDF and DOCX output, YouTube data, Gutenberg books, memory, and owner-approved code changes.">
+<meta name="description" content="What the bot does: reads links, writes PDF and DOCX, reads YouTube, sends public-domain books, keeps one memory file.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://avenor.netlify.app/features">
-<meta name="theme-color" content="#f4f1ea">
+<meta name="theme-color" content="#0e1116">
 <meta name="author" content="Deepak Danodia">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Avenor">
 <meta property="og:title" content="Features — Avenor">
-<meta property="og:description" content="What Avenor does in Telegram: live web reads, real PDF and DOCX output, YouTube data, Gutenberg books, memory, and owner-approved code changes.">
+<meta property="og:description" content="What the bot does: reads links, writes PDF and DOCX, reads YouTube, sends public-domain books, keeps one memory file.">
 <meta property="og:url" content="https://avenor.netlify.app/features">
 <meta property="og:image" content="https://avenor.netlify.app/assets/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Features — Avenor">
-<meta name="twitter:description" content="What Avenor does in Telegram: live web reads, real PDF and DOCX output, YouTube data, Gutenberg books, memory, and owner-approved code changes.">
+<meta name="twitter:description" content="What the bot does: reads links, writes PDF and DOCX, reads YouTube, sends public-domain books, keeps one memory file.">
 <meta name="twitter:image" content="https://avenor.netlify.app/assets/img/og.jpg">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/main.css?v=3">
+<link rel="stylesheet" href="assets/css/main.css?v=4">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -32,7 +32,7 @@
   "name": "Avenor",
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Linux, macOS, Windows",
-  "description": "What Avenor does in Telegram: live web reads, real PDF and DOCX output, YouTube data, Gutenberg books, memory, and owner-approved code changes.",
+  "description": "What the bot does: reads links, writes PDF and DOCX, reads YouTube, sends public-domain books, keeps one memory file.",
   "url": "https://avenor.netlify.app/",
   "license": "https://opensource.org/licenses/MIT",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
@@ -41,14 +41,37 @@
 </script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="avFlame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E290F8"/>
+      <stop offset="38%" stop-color="#AC5CF6"/>
+      <stop offset="70%" stop-color="#8C40EA"/>
+      <stop offset="100%" stop-color="#5D2BC7"/>
+    </linearGradient>
+    <filter id="avGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="0" stdDeviation="18" flood-color="#9D4FEF" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+  <symbol id="avMark" viewBox="0 0 512 512">
+    <circle cx="256" cy="256" r="256" fill="#0E1116"/>
+    <path filter="url(#avGlow)" fill="url(#avFlame)" d="M 262 70 C 290 71 316 86 331 110 C 341 126 345 142 343 158 C 341 174 336 187 338 201 C 340 216 352 230 364 248 C 378 269 386 291 386 315 C 386 384 327 441 254 441 C 181 441 124 384 124 316 C 124 283 137 253 161 229 C 179 211 201 197 217 183 C 229 172 237 161 239 151 C 240 143 236 136 228 132 C 220 128 211 127 206 120 C 200 112 202 102 210 94 C 224 80 243 69 262 70 Z"/>
+    <ellipse cx="218" cy="345" rx="25" ry="37" fill="#FFFFFF" transform="rotate(-5 218 345)"/>
+    <ellipse cx="297" cy="339" rx="26" ry="37" fill="#FFFFFF" transform="rotate(6 297 339)"/>
+    <path d="M 240 388 Q 258 402 282 383" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+  </symbol>
+</svg>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" id="nav">
   <div class="wrap nav__in">
-    <a class="brand" href="index.html">Avenor<span>.</span></a>
+    <a class="brand" href="index.html" aria-label="Avenor — home">
+      <svg class="mascot" aria-hidden="true"><use href="#avMark"/></svg>
+      <b>Avenor</b><i>.</i>
+    </a>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Menu"><i></i></button>
     <nav class="nav__links" id="navlinks" aria-label="Primary">
       <a class="nav__link" href="features.html" aria-current="page">Features</a><a class="nav__link" href="privacy.html">Privacy</a><a class="nav__link" href="terms.html">Terms</a>
-      <a class="btn btn--accent nav__cta" href="https://t.me/AvenorAIBot?start=web_nav" rel="noopener">Open bot</a>
+      <a class="btn btn--fill nav__cta" href="https://t.me/AvenorAIBot?start=web_nav" rel="noopener">Open bot</a>
     </nav>
   </div>
 </header>
@@ -56,38 +79,20 @@
 <section class="page-head">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep">/</span><span>Features</span></nav>
-    <h1>What it does.</h1>
-    <p class="lead">Six things, each with a fallback for when a provider fails.</p>
+    <h1>Six lines.</h1>
+    <p class="lead">Each one has a fallback.</p>
   </div>
 </section>
 
 <section class="tight">
   <div class="wrap">
     <div class="feats">
-      <div class="feat">
-        <h3>Talks</h3>
-        <p>English, Hindi or Hinglish. It mirrors your language. No preamble.</p>
-      </div>
-      <div class="feat">
-        <h3>Sees and hears</h3>
-        <p>Photos, albums, voice notes, PDF, DOCX, XLSX. Read before it replies.</p>
-      </div>
-      <div class="feat">
-        <h3>Reads the web</h3>
-        <p>Any link, YouTube, X, Reddit, GitHub. Five search providers.</p>
-      </div>
-      <div class="feat">
-        <h3>Writes files</h3>
-        <p>PDF, DOCX, XLSX, PPTX, CSV, HTML. Six per reply, one album.</p>
-      </div>
-      <div class="feat">
-        <h3>Remembers</h3>
-        <p>Name, language, notes. One JSON file. <code>/forget</code> clears it.</p>
-      </div>
-      <div class="feat">
-        <h3>Guards groups</h3>
-        <p>Spam scored, strikes escalate, links scanned, SSRF blocked.</p>
-      </div>
+      <div class="feat"><h3>Talks</h3><p>Your language. No preamble.</p></div>
+      <div class="feat"><h3>Sees</h3><p>Photos, voice, PDF, DOCX.</p></div>
+      <div class="feat"><h3>Reads</h3><p>Links, YouTube, X, GitHub.</p></div>
+      <div class="feat"><h3>Writes</h3><p>PDF, DOCX, XLSX, CSV, HTML.</p></div>
+      <div class="feat"><h3>Remembers</h3><p>One file. One command to clear.</p></div>
+      <div class="feat"><h3>Guards</h3><p>Spam scored. Links scanned.</p></div>
     </div>
   </div>
 </section>
@@ -96,17 +101,15 @@
   <div class="wrap">
     <div class="head">
       <span class="label">Files</span>
-      <h2>Real files, real names.</h2>
+      <h2>What you get back.</h2>
     </div>
-    <p class="lead" style="max-width:56ch;margin-bottom:1.5rem">A reply that promises a file always
-    carries one. The PDF is written by a PDF writer inside the bot.</p>
     <table class="compare">
-      <thead><tr><th scope="col">Format</th><th scope="col">How</th><th scope="col">Ask</th></tr></thead>
+      <thead><tr><th scope="col">Type</th><th scope="col">Ask</th></tr></thead>
       <tbody>
-        <tr><th scope="row">PDF</th><td>Vector writer, image pages for Indic scripts</td><td>"ek PDF banao"</td></tr>
-        <tr><th scope="row">DOCX · XLSX · PPTX</th><td>Real OOXML packages</td><td>"make a sheet"</td></tr>
-        <tr><th scope="row">HTML · CSS · JS</th><td>Separate files in one album</td><td>"make a website"</td></tr>
-        <tr><th scope="row">CSV · JSON · SQL</th><td>Text, validated before sending</td><td>"export as CSV"</td></tr>
+        <tr><th scope="row">PDF</th><td>"ek PDF banao"</td></tr>
+        <tr><th scope="row">DOCX · XLSX · PPTX</th><td>"make a sheet"</td></tr>
+        <tr><th scope="row">HTML · CSS · JS</th><td>"make a website"</td></tr>
+        <tr><th scope="row">CSV · JSON · SQL</th><td>"export as CSV"</td></tr>
       </tbody>
     </table>
   </div>
@@ -115,100 +118,69 @@
 <section>
   <div class="wrap">
     <div class="head">
-      <span class="label">Live data</span>
-      <h2>Ordered fallbacks.</h2>
+      <span class="label">Sources</span>
+      <h2>It looks before it answers.</h2>
     </div>
     <div class="steps">
-      <div class="step">
-        <span class="step__n">YOUTUBE</span>
-        <h3>Five sources</h3>
-        <p>Data API v3, Piped, oEmbed, InnerTube, then the watch page.</p>
-      </div>
-      <div class="step">
-        <span class="step__n">SEARCH</span>
-        <h3>Five providers</h3>
-        <p>DuckDuckGo, Mojeek, Wikipedia, Google News, arXiv.</p>
-      </div>
-      <div class="step">
-        <span class="step__n">BOOKS</span>
-        <h3>Gutenberg only</h3>
-        <p>70,000 titles, public domain, rebuilt as one clean PDF.</p>
-      </div>
+      <div class="step"><span class="step__n">SEARCH</span><h3>Five providers</h3><p>DuckDuckGo, Mojeek, Wikipedia, News, arXiv.</p></div>
+      <div class="step"><span class="step__n">VIDEO</span><h3>Five fallbacks</h3><p>API, Piped, oEmbed, InnerTube, page.</p></div>
+      <div class="step"><span class="step__n">BOOKS</span><h3>Public domain</h3><p>70,000 titles. One clean PDF.</p></div>
     </div>
-    <p class="small" style="margin-top:1.5rem">Each endpoint keeps its own circuit breaker, so one
-    block never hides another source.</p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
     <div class="head">
-      <span class="label">Run it</span>
-      <h2>Three values.</h2>
+      <span class="label">Install</span>
+      <h2>Three keys.</h2>
     </div>
-    <div class="code" style="max-width:640px">
-      <div class="code__bar"><span>.env</span><button class="copy" type="button" data-copy="#env3">Copy</button></div>
-      <pre id="env3"><code><span class="c"># 1. from @BotFather</span>
-BOT_TOKEN=1234567890:AA...
-
-<span class="c"># 2. free key from Google AI Studio</span>
-GEMINI_API_KEY=AIzaSy...
-
-<span class="c"># 3. your Telegram ID — send /id to the bot</span>
-OWNER_IDS=123456789</code></pre>
+    <div class="code" style="max-width:620px">
+      <div class="code__bar"><span>.env</span><button class="copy" type="button" data-copy="#env4">Copy</button></div>
+      <pre id="env4"><code>BOT_TOKEN=<span class="c">from @BotFather</span>
+GEMINI_API_KEY=<span class="c">from Google AI Studio</span>
+OWNER_IDS=<span class="c">send /id to the bot</span></code></pre>
     </div>
-    <div class="code" style="max-width:640px;margin-top:1rem">
-      <div class="code__bar"><span>terminal</span><button class="copy" type="button" data-copy="#run3">Copy</button></div>
-      <pre id="run3"><code><span class="p">$</span> git clone https://github.com/Zevorylian/avenor-ai-bot.git
-<span class="p">$</span> cd avenor-ai-bot
+    <div class="code" style="max-width:620px;margin-top:0.75rem">
+      <div class="code__bar"><span>terminal</span><button class="copy" type="button" data-copy="#run4">Copy</button></div>
+      <pre id="run4"><code><span class="p">$</span> git clone https://github.com/Zevorylian/avenor-ai-bot.git
 <span class="p">$</span> pip install -r requirements.txt
 <span class="p">$</span> python bot.py</code></pre>
     </div>
-    <p class="small" style="margin-top:1rem">Python 3.12. No database. Everything else has a default.</p>
   </div>
 </section>
 
 <section class="cta">
   <div class="wrap">
-    <h2>See it work.</h2>
-    <p>One sentence is enough. No command list to learn.</p>
+    <div class="cta__row">
+      <svg class="mascot peek peek--flip" aria-hidden="true"><use href="#avMark"/></svg>
+      <div><h2>See it work.</h2><p>One sentence is enough.</p></div>
+    </div>
     <div class="cta__actions">
-      <a class="btn btn--accent" href="https://t.me/AvenorAIBot?start=web_features" rel="noopener">Open bot <span class="arw" aria-hidden="true">→</span></a>
-      <a class="btn" href="index.html">Back to home</a>
+      <a class="btn btn--fill" href="https://t.me/AvenorAIBot?start=web_features" rel="noopener">Open bot <span class="arw" aria-hidden="true">→</span></a>
+      <a class="btn" href="index.html">Home</a>
     </div>
   </div>
 </section>
 </main>
 <footer class="foot">
   <div class="wrap">
-    <div class="foot__grid">
-      <div>
-        <a class="brand" href="index.html">Avenor<span>.</span></a>
-        <p>A self-hosted assistant for Telegram. It reads links, writes files, keeps one memory file. MIT.</p>
-      </div>
-      <div>
-        <p class="label">Pages</p>
-        <ul>
-          <li><a href="features.html">Features</a></li>
-          <li><a href="privacy.html">Privacy</a></li>
-          <li><a href="terms.html">Terms</a></li>
-        </ul>
-      </div>
-      <div>
-        <p class="label">Elsewhere</p>
-        <ul>
-          <li><a href="https://t.me/AvenorAIBot" rel="noopener">@AvenorAIBot</a></li>
-          <li><a href="https://t.me/AvenorClub" rel="noopener">Avenor Club</a></li>
-          <li><a href="https://github.com/Zevorylian/avenor-ai-bot" rel="noopener">Source</a></li>
-        </ul>
+    <div class="foot__in">
+      <a class="brand" href="index.html" aria-label="Avenor — home">
+        <svg class="mascot" aria-hidden="true" style="width:22px;height:22px"><use href="#avMark"/></svg>
+        <b>Avenor</b><i>.</i>
+      </a>
+      <div class="foot__links">
+        <a href="features.html">Features</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://t.me/AvenorAIBot" rel="noopener">Bot</a>
+        <a href="https://github.com/Zevorylian/avenor-ai-bot" rel="noopener">Source</a>
       </div>
     </div>
-    <div class="foot__bottom">
-      <span>© 2026 Deepak Danodia · Not affiliated with Telegram.</span>
-      <span>build 2026.12.05</span>
-    </div>
+    <p class="foot__note">© 2026 Deepak Danodia · MIT · Not affiliated with Telegram · build 2026.12.05</p>
   </div>
 </footer>
-<script src="assets/js/main.js?v=3" defer></script>
+<script src="assets/js/main.js?v=4" defer></script>
 </body>
 </html>

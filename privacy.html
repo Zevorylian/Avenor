@@ -4,27 +4,27 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacy — Avenor</title>
-<meta name="description" content="What Avenor stores, where it goes, the two data switches, your rights, and how /forget deletes everything.">
+<meta name="description" content="What the bot stores, where it goes, and how /forget deletes everything.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://avenor.netlify.app/privacy">
-<meta name="theme-color" content="#f4f1ea">
+<meta name="theme-color" content="#0e1116">
 <meta name="author" content="Deepak Danodia">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Avenor">
 <meta property="og:title" content="Privacy — Avenor">
-<meta property="og:description" content="What Avenor stores, where it goes, the two data switches, your rights, and how /forget deletes everything.">
+<meta property="og:description" content="What the bot stores, where it goes, and how /forget deletes everything.">
 <meta property="og:url" content="https://avenor.netlify.app/privacy">
 <meta property="og:image" content="https://avenor.netlify.app/assets/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Privacy — Avenor">
-<meta name="twitter:description" content="What Avenor stores, where it goes, the two data switches, your rights, and how /forget deletes everything.">
+<meta name="twitter:description" content="What the bot stores, where it goes, and how /forget deletes everything.">
 <meta name="twitter:image" content="https://avenor.netlify.app/assets/img/og.jpg">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/main.css?v=3">
+<link rel="stylesheet" href="assets/css/main.css?v=4">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -32,7 +32,7 @@
   "name": "Avenor",
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Linux, macOS, Windows",
-  "description": "What Avenor stores, where it goes, the two data switches, your rights, and how /forget deletes everything.",
+  "description": "What the bot stores, where it goes, and how /forget deletes everything.",
   "url": "https://avenor.netlify.app/",
   "license": "https://opensource.org/licenses/MIT",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
@@ -41,14 +41,37 @@
 </script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="avFlame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E290F8"/>
+      <stop offset="38%" stop-color="#AC5CF6"/>
+      <stop offset="70%" stop-color="#8C40EA"/>
+      <stop offset="100%" stop-color="#5D2BC7"/>
+    </linearGradient>
+    <filter id="avGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="0" stdDeviation="18" flood-color="#9D4FEF" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+  <symbol id="avMark" viewBox="0 0 512 512">
+    <circle cx="256" cy="256" r="256" fill="#0E1116"/>
+    <path filter="url(#avGlow)" fill="url(#avFlame)" d="M 262 70 C 290 71 316 86 331 110 C 341 126 345 142 343 158 C 341 174 336 187 338 201 C 340 216 352 230 364 248 C 378 269 386 291 386 315 C 386 384 327 441 254 441 C 181 441 124 384 124 316 C 124 283 137 253 161 229 C 179 211 201 197 217 183 C 229 172 237 161 239 151 C 240 143 236 136 228 132 C 220 128 211 127 206 120 C 200 112 202 102 210 94 C 224 80 243 69 262 70 Z"/>
+    <ellipse cx="218" cy="345" rx="25" ry="37" fill="#FFFFFF" transform="rotate(-5 218 345)"/>
+    <ellipse cx="297" cy="339" rx="26" ry="37" fill="#FFFFFF" transform="rotate(6 297 339)"/>
+    <path d="M 240 388 Q 258 402 282 383" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+  </symbol>
+</svg>
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" id="nav">
   <div class="wrap nav__in">
-    <a class="brand" href="index.html">Avenor<span>.</span></a>
+    <a class="brand" href="index.html" aria-label="Avenor — home">
+      <svg class="mascot" aria-hidden="true"><use href="#avMark"/></svg>
+      <b>Avenor</b><i>.</i>
+    </a>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Menu"><i></i></button>
     <nav class="nav__links" id="navlinks" aria-label="Primary">
       <a class="nav__link" href="features.html">Features</a><a class="nav__link" href="privacy.html" aria-current="page">Privacy</a><a class="nav__link" href="terms.html">Terms</a>
-      <a class="btn btn--accent nav__cta" href="https://t.me/AvenorAIBot?start=web_nav" rel="noopener">Open bot</a>
+      <a class="btn btn--fill nav__cta" href="https://t.me/AvenorAIBot?start=web_nav" rel="noopener">Open bot</a>
     </nav>
   </div>
 </header>
@@ -57,11 +80,11 @@
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep">/</span><span>Privacy</span></nav>
     <h1>Privacy</h1>
-    <p class="small" style="margin-top:1rem">Version 2.0 · effective 29 November 2026 · Operator: Deepak Danodia, Rajasthan, India</p>
+    <p class="small" style="margin-top:0.75rem">Effective 29 November 2026 · Deepak Danodia, Rajasthan, India</p>
   </div>
 </section>
 
-<section class="tight" style="border-top:1px solid var(--line)">
+<section class="tight" style="border-top:1px solid var(--line-2)">
   <div class="wrap">
     <article class="prose">
 <p><strong>Where it runs:</strong> <a href="https://t.me/AvenorAIBot">@AvenorAIBot</a> on Telegram, and on Discord where the
@@ -498,34 +521,22 @@ list:</p>
 </main>
 <footer class="foot">
   <div class="wrap">
-    <div class="foot__grid">
-      <div>
-        <a class="brand" href="index.html">Avenor<span>.</span></a>
-        <p>A self-hosted assistant for Telegram. It reads links, writes files, keeps one memory file. MIT.</p>
-      </div>
-      <div>
-        <p class="label">Pages</p>
-        <ul>
-          <li><a href="features.html">Features</a></li>
-          <li><a href="privacy.html">Privacy</a></li>
-          <li><a href="terms.html">Terms</a></li>
-        </ul>
-      </div>
-      <div>
-        <p class="label">Elsewhere</p>
-        <ul>
-          <li><a href="https://t.me/AvenorAIBot" rel="noopener">@AvenorAIBot</a></li>
-          <li><a href="https://t.me/AvenorClub" rel="noopener">Avenor Club</a></li>
-          <li><a href="https://github.com/Zevorylian/avenor-ai-bot" rel="noopener">Source</a></li>
-        </ul>
+    <div class="foot__in">
+      <a class="brand" href="index.html" aria-label="Avenor — home">
+        <svg class="mascot" aria-hidden="true" style="width:22px;height:22px"><use href="#avMark"/></svg>
+        <b>Avenor</b><i>.</i>
+      </a>
+      <div class="foot__links">
+        <a href="features.html">Features</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="https://t.me/AvenorAIBot" rel="noopener">Bot</a>
+        <a href="https://github.com/Zevorylian/avenor-ai-bot" rel="noopener">Source</a>
       </div>
     </div>
-    <div class="foot__bottom">
-      <span>© 2026 Deepak Danodia · Not affiliated with Telegram.</span>
-      <span>build 2026.12.05</span>
-    </div>
+    <p class="foot__note">© 2026 Deepak Danodia · MIT · Not affiliated with Telegram · build 2026.12.05</p>
   </div>
 </footer>
-<script src="assets/js/main.js?v=3" defer></script>
+<script src="assets/js/main.js?v=4" defer></script>
 </body>
 </html>
