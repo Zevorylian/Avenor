@@ -1,10 +1,15 @@
-# Short, stable URLs. Netlify serves the .html files directly; these keep the
-# links people already share working.
-/home            /index.html        200
-/features        /features.html     200
-/commands        /commands.html     200
-/docs            /docs.html         200
-/privacy         /privacy.html      200
-/terms           /terms.html        200
-/telegram        https://t.me/AvenorAIBot          302
-/github          https://github.com/Zevorylian/avenor-ai-bot  302
+# Clean URLs are the canonical ones. Netlify's pretty URLs already serve
+# /features for /features.html; these make the .html form redirect instead of
+# competing with it as a second address for the same page.
+
+/home            /               301
+/features.html   /features       301
+/commands.html   /commands       301
+/docs.html       /docs           301
+/build.html      /build          301
+/privacy.html    /privacy        301
+/terms.html      /terms          301
+
+# Short links
+/telegram        https://t.me/AvenorAIBot                      302
+/github          https://github.com/Zevorylian/avenor-ai-bot    302

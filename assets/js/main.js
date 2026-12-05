@@ -165,3 +165,125 @@
     stamp.textContent = "build " + (stamp.getAttribute("data-build") || "dev");
   }
 })();
+
+/* ==========================================================================
+   v2 behaviours — tabs, hero typing, sticky CTA, .env builder
+   ========================================================================== */
+(function () {
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ---------- Sample dialogue tabs --------------------------------------- */
+  var tablists = document.querySelectorAll("[data-tabs]");
+  tablists.forEach(function (list) {
+    var tabs = Array.prototype.slice.call(list.querySelectorAll("[role='tab']"));
+    var panels = tabs.map(function (t) { return document.getElementById(t.getAttribute("aria-controls")); });
+
+    var select = function (index) {
+      tabs.forEach(function (t, i) {
+        var on = i === index;
+        t.setAttribute("aria-selected", on ? "true" : "false");
+        t.setAttribute("tabindex", on ? "0" : "-1");
+        if (panels[i]) panels[i].hidden = !on;
+      });
+    };
+
+    tabs.forEach(function (tab, i) {
+      tab.addEventListener("click", function () { select(i); });
+      tab.addEventListener("keydown", function (e) {
+        var dir = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (!dir) return;
+        e.preventDefault();
+        var next = (i + dir + tabs.length) % tabs.length;
+        tabs[next].focus();
+        select(next);
+      });
+    });
+    select(0);
+  });
+
+  /* ---------- Hero mock: messages arrive one by one ---------------------- */
+  var mock = document.querySelector(".mock--animate");
+  if (mock) {
+    if (reduce) {
+      mock.classList.add("is-animated");
+    } else if ("IntersectionObserver" in window) {
+      var mo = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          mock.classList.add("is-animated");
+          mo.unobserve(entry.target);
+        });
+      }, { threshold: 0.25 });
+      mo.observe(mock);
+    } else {
+      mock.classList.add("is-animated");
+    }
+  }
+
+  /* ---------- Sticky mobile CTA ----------------------------------------- */
+  var sticky = document.querySelector(".sticky-cta");
+  if (sticky) {
+    var hero = document.querySelector(".hero");
+    var onScroll2 = function () {
+      var past = hero ? window.scrollY > hero.offsetHeight * 0.6 : window.scrollY > 400;
+      sticky.classList.toggle("is-shown", past);
+    };
+    onScroll2();
+    window.addEventListener("scroll", onScroll2, { passive: true });
+  }
+
+  /* ---------- .env builder ---------------------------------------------- */
+  var builder = document.querySelector("[data-builder]");
+  if (builder) {
+    var out = builder.querySelector("[data-output]");
+    var fields = Array.prototype.slice.call(builder.querySelectorAll("input[type='checkbox']"));
+    var extra = Array.prototype.slice.call(builder.querySelectorAll("input[type='text']"));
+
+    var render = function () {
+      var lines = [];
+      lines.push("# Avenor — minimal .env");
+      lines.push("# 3 required values, everything else has a working default.");
+      lines.push("");
+      lines.push("BOT_TOKEN=PASTE_YOUR_BOTFATHER_TOKEN");
+      lines.push("GEMINI_API_KEY=PASTE_YOUR_GOOGLE_AI_STUDIO_KEY");
+      lines.push("OWNER_IDS=PASTE_YOUR_TELEGRAM_ID_FROM_/id");
+
+      fields.forEach(function (f) {
+        if (!f.checked) return;
+        var block = f.getAttribute("data-block");
+        if (block) { lines.push(""); lines.push("# " + f.getAttribute("data-note")); lines.push(block); }
+      });
+
+      var discord = builder.querySelector("#opt-discord");
+      if (discord && discord.checked) {
+        var vc = builder.querySelector("#opt-discord-voice");
+        if (vc && vc.checked) {
+          lines.push("");
+          lines.push("# Discord voice needs libopus + PyNaCl + discord-ext-voice-recv");
+          lines.push("DISCORD_VC=true");
+        }
+      }
+
+      var groups = builder.querySelector("#opt-groupmode");
+      if (groups && groups.value === "mention") {
+        lines.push("");
+        lines.push("# answer only when mentioned or replied to");
+        lines.push("GROUP_MODE=mention");
+      }
+
+      extra.forEach(function (e) {
+        if (!e.value.trim()) return;
+        lines.push(e.getAttribute("data-env") + "=" + e.value.trim());
+      });
+
+      out.textContent = lines.join("\n");
+    };
+
+    fields.forEach(function (f) { f.addEventListener("change", render); });
+    extra.forEach(function (e) { e.addEventListener("input", render); });
+    var sel = builder.querySelector("#opt-groupmode");
+    if (sel) sel.addEventListener("change", render);
+    render();
+  }
+})();

@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Config builder — Avenor AI</title>
+<meta name="description" content="Tick the features you want and get a copy-paste .env for Avenor. Three required values, everything else has a working default in the code.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://avenor.netlify.app/build">
+<meta name="theme-color" content="#070a11">
+<meta name="author" content="Deepak Danodia">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Avenor">
+<meta property="og:title" content="Config builder — Avenor AI">
+<meta property="og:description" content="Tick the features you want and get a copy-paste .env for Avenor. Three required values, everything else has a working default in the code.">
+<meta property="og:url" content="https://avenor.netlify.app/build">
+<meta property="og:image" content="https://avenor.netlify.app/assets/img/og-build.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Avenor — an AI assistant that lives in your chat and reads the live web">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Config builder — Avenor AI">
+<meta name="twitter:description" content="Tick the features you want and get a copy-paste .env for Avenor. Three required values, everything else has a working default in the code.">
+<meta name="twitter:image" content="https://avenor.netlify.app/assets/img/og-build.jpg">
+
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<link rel="preload" href="assets/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/main.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Avenor AI",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Linux, macOS, Windows",
+  "description": "Tick the features you want and get a copy-paste .env for Avenor. Three required values, everything else has a working default in the code.",
+  "url": "https://avenor.netlify.app/",
+  "license": "https://opensource.org/licenses/MIT",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+  "author": { "@type": "Person", "name": "Deepak Danodia", "url": "https://github.com/Zevorylian" },
+  "sameAs": ["https://t.me/AvenorAIBot", "https://github.com/Zevorylian/avenor-ai-bot"]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="brand" href="index.html" aria-label="Avenor — home">
+      <svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <rect x="1" y="1" width="30" height="30" rx="8" stroke="currentColor" stroke-opacity=".28"/>
+  <path d="M10 22.5 16 8l6 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12.9 18.4h6.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="24.5" cy="8.5" r="2.2" fill="#3ae3a5"/>
+</svg>
+      <span class="brand__name">Avenor<span class="brand__dot">.</span></span>
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+      <span></span>
+    </button>
+    <nav class="nav__links" id="nav-links" aria-label="Primary">
+      <a class="nav__link" href="index.html">Home</a><a class="nav__link" href="features.html">Features</a><a class="nav__link" href="commands.html">Commands</a><a class="nav__link" href="docs.html">Docs</a><a class="nav__link" href="build.html" aria-current="page">Build</a><a class="btn btn--primary btn--sm nav__cta" href="https://t.me/AvenorAIBot" rel="noopener">Open the bot</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-head">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep">/</span><span>Config builder</span></nav>
+    <h1>Build your <span class="accent">.env</span></h1>
+    <p class="lead">
+      Tick what you actually use. Everything you leave alone keeps a working default in the code —
+      setting a variable is how you change a default, never how you make the bot run.
+    </p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container" data-builder>
+    <div class="grid grid--2" style="align-items:start;gap:1.5rem">
+
+      <div>
+        <h2 style="font-size:1.1rem;margin-bottom:1rem">Optional pieces</h2>
+
+        <div class="card" style="padding:1.15rem 1.25rem;margin-bottom:0.75rem">
+          <label style="display:flex;gap:0.85rem;align-items:flex-start;cursor:pointer">
+            <input type="checkbox" id="opt-groq" data-note="Second provider when Gemini is rate-limited (also transcribes voice notes)"
+                   data-block="GROQ_API_KEY=PASTE_YOUR_GROQ_KEY" style="margin-top:0.3rem;accent-color:#3ae3a5;width:18px;height:18px">
+            <span>
+              <strong style="display:block">Groq fallback</strong>
+              <span class="dim" style="font-size:0.88rem">A second provider when Gemini is rate-limited, and the voice-note transcriber.</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="card" style="padding:1.15rem 1.25rem;margin-bottom:0.75rem">
+          <label style="display:flex;gap:0.85rem;align-items:flex-start;cursor:pointer">
+            <input type="checkbox" id="opt-discord" data-note="Discord (optional — runs beside Telegram in the same process)"
+                   data-block="DISCORD_TOKEN=PASTE_YOUR_DISCORD_BOT_TOKEN" style="margin-top:0.3rem;accent-color:#3ae3a5;width:18px;height:18px">
+            <span>
+              <strong style="display:block">Discord</strong>
+              <span class="dim" style="font-size:0.88rem">Runs beside Telegram in the same process. Needs a bot token from the Discord developer portal.</span>
+            </span>
+          </label>
+          <label style="display:flex;gap:0.85rem;align-items:flex-start;cursor:pointer;margin-top:0.85rem;padding-left:1.6rem">
+            <input type="checkbox" id="opt-discord-voice" style="margin-top:0.3rem;accent-color:#3ae3a5;width:16px;height:16px">
+            <span class="dim" style="font-size:0.85rem">Voice channels — needs <code>libopus</code>, <code>PyNaCl</code> and <code>discord-ext-voice-recv</code> on the host.</span>
+          </label>
+        </div>
+
+        <div class="card" style="padding:1.15rem 1.25rem;margin-bottom:0.75rem">
+          <label style="display:flex;gap:0.85rem;align-items:flex-start;cursor:pointer">
+            <input type="checkbox" id="opt-tts" data-note="Voice replies (Gemini TTS is free on the free tier)"
+                   data-block="TTS_VOICE=Leda" style="margin-top:0.3rem;accent-color:#3ae3a5;width:18px;height:18px">
+            <span>
+              <strong style="display:block">Voice replies</strong>
+              <span class="dim" style="font-size:0.88rem">30 prebuilt voices. Change any time in chat with <code>/setvoice</code>.</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="card" style="padding:1.15rem 1.25rem;margin-bottom:0.75rem">
+          <label style="display:flex;gap:0.85rem;align-items:flex-start;cursor:pointer">
+            <input type="checkbox" id="opt-improve" data-note="Owner-approved self-improvement (needs a GitHub credential)"
+                   data-block="GITHUB_TOKEN=PASTE_A_FINE_GRAINED_TOKEN" style="margin-top:0.3rem;accent-color:#3ae3a5;width:18px;height:18px">
+            <span>
+              <strong style="display:block">Self-improvement</strong>
+              <span class="dim" style="font-size:0.88rem">A fine-grained token with <em>Contents: write</em> on one repository. Leave it off and <code>/improve</code> stays disabled.</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="card" style="padding:1.15rem 1.25rem">
+          <label for="opt-groupmode" style="display:block;margin-bottom:0.5rem"><strong>In groups</strong></label>
+          <select id="opt-groupmode" style="width:100%;min-height:44px;padding:0.5rem 0.75rem;background:var(--ink);color:var(--text);border:1px solid var(--line-strong);border-radius:var(--r-sm);font-family:var(--mono);font-size:0.85rem">
+            <option value="all">Answer every message (default)</option>
+            <option value="mention">Answer only when mentioned or replied to</option>
+          </select>
+          <div style="margin-top:0.85rem">
+            <label for="opt-tz" class="dim" style="display:block;font-size:0.85rem;margin-bottom:0.4rem">Timezone for reminders</label>
+            <input type="text" id="opt-tz" data-env="TZ_NAME" placeholder="Asia/Kolkata" value="Asia/Kolkata"
+                   style="width:100%;min-height:44px;padding:0.5rem 0.75rem;background:var(--ink);color:var(--text);border:1px solid var(--line-strong);border-radius:var(--r-sm);font-family:var(--mono);font-size:0.85rem">
+          </div>
+        </div>
+      </div>
+
+      <div style="position:sticky;top:calc(var(--nav-h) + 1.5rem)">
+        <div class="code">
+          <div class="code__head">.env <button class="code__copy" type="button" data-copy="#built-env">Copy</button></div>
+          <pre id="built-env" data-output style="max-height:60vh;overflow:auto"><code></code></pre>
+        </div>
+        <p class="mute" style="font-size:0.82rem;margin-top:0.75rem">
+          Placeholders are meant to be replaced. Nothing is sent anywhere — this runs in your browser.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="next">
+  <div class="container">
+    <div class="section-head">
+      <p class="eyebrow"><span class="num">02</span> Next</p>
+      <h2>Three steps after the file exists</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step__n">01</div>
+        <div>
+          <h3>Save it as <code>.env</code></h3>
+          <p>Next to <code>bot.py</code>, in the folder you cloned. Not inside <code>.env.example</code> — that file is a template.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step__n">02</div>
+        <div>
+          <h3>Install and start</h3>
+          <div class="step__code">pip install -r requirements.txt
+python bot.py</div>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step__n">03</div>
+        <div>
+          <h3>Send <code>/id</code> to the bot</h3>
+          <p>That number is your <code>OWNER_IDS</code>. Put it in, restart once, and <code>/brain</code>, <code>/improve</code> and <code>/diag</code> unlock.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="cta" style="margin-top:2rem">
+      <h2>Stuck on a value?</h2>
+      <p>The docs have every variable with its default, the model chain in quota order, and a
+      troubleshooting matrix for the errors people actually hit.</p>
+      <div class="cta__actions">
+        <a class="btn btn--primary" href="docs.html">Open the docs <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn" href="https://github.com/Zevorylian/avenor-ai-bot/blob/main/.env.example" rel="noopener">Read .env.example</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="index.html" aria-label="Avenor — home">
+          <svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <rect x="1" y="1" width="30" height="30" rx="8" stroke="currentColor" stroke-opacity=".28"/>
+  <path d="M10 22.5 16 8l6 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12.9 18.4h6.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="24.5" cy="8.5" r="2.2" fill="#3ae3a5"/>
+</svg>
+          <span class="brand__name">Avenor<span class="brand__dot">.</span></span>
+        </a>
+        <p>A self-hosted AI assistant for Telegram and Discord. Reads the live web, builds real
+        files, and improves its own source — with the owner approving every change.</p>
+      </div>
+      <div>
+        <p class="footer__title">Product</p>
+        <ul>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="commands.html">Commands</a></li>
+          <li><a href="docs.html">Setup &amp; docs</a></li>
+          <li><a href="https://t.me/AvenorAIBot" rel="noopener">Open @AvenorAIBot</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__title">Community</p>
+        <ul>
+          <li><a href="https://t.me/AvenorClub" rel="noopener">Avenor Club</a></li>
+          <li><a href="https://t.me/AvenorLab" rel="noopener">Avenor Lab</a></li>
+          <li><a href="https://t.me/AvenorFeed" rel="noopener">Avenor Feed</a></li>
+          <li><a href="https://github.com/Zevorylian/avenor-ai-bot" rel="noopener">Source code</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer__title">Legal</p>
+        <ul>
+          <li><a href="privacy.html">Privacy policy</a></li>
+          <li><a href="terms.html">Terms of service</a></li>
+          <li><a href="mailto:contact.officialdeepak@gmail.com">Contact</a></li>
+          <li><a href="https://github.com/Zevorylian/avenor-ai-bot/blob/main/LICENSE" rel="noopener">MIT licence</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 Deepak Danodia · Avenor is not affiliated with Telegram or Discord.</span>
+      <span class="stamp" data-build="2026.12.05">build 2026.12.05</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/main.js?v=1" defer></script>
+</body>
+</html>
