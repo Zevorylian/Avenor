@@ -3,28 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Avenor — ask, get the file</title>
-<meta name="description" content="A Telegram bot that writes real files. PDF, DOCX, CSV, HTML. Self-hosted, MIT, three keys.">
+<title>Avenor · ask, get the file</title>
+<meta name="description" content="A Telegram bot that writes the file instead of describing it. PDF, DOCX, CSV, HTML. Self-hosted, MIT.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://avenor.netlify.app/">
 <meta name="theme-color" content="#0e1116">
 <meta name="author" content="Deepak Danodia">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Avenor">
-<meta property="og:title" content="Avenor — ask, get the file">
-<meta property="og:description" content="A Telegram bot that writes real files. PDF, DOCX, CSV, HTML. Self-hosted, MIT, three keys.">
+<meta property="og:title" content="Avenor · ask, get the file">
+<meta property="og:description" content="A Telegram bot that writes the file instead of describing it. PDF, DOCX, CSV, HTML. Self-hosted, MIT.">
 <meta property="og:url" content="https://avenor.netlify.app/">
 <meta property="og:image" content="https://avenor.netlify.app/assets/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Avenor, a purple flame character">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Avenor — ask, get the file">
-<meta name="twitter:description" content="A Telegram bot that writes real files. PDF, DOCX, CSV, HTML. Self-hosted, MIT, three keys.">
+<meta name="twitter:title" content="Avenor · ask, get the file">
+<meta name="twitter:description" content="A Telegram bot that writes the file instead of describing it. PDF, DOCX, CSV, HTML. Self-hosted, MIT.">
 <meta name="twitter:image" content="https://avenor.netlify.app/assets/img/og.jpg">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="icon" href="assets/img/favicon.svg?v=5" type="image/svg+xml">
+<link rel="icon" href="assets/img/icon-192.png?v=5" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=5">
 <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/main.css?v=4">
+<link rel="stylesheet" href="assets/css/main.css?v=5">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -32,8 +34,10 @@
   "name": "Avenor",
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Linux, macOS, Windows",
-  "description": "A Telegram bot that writes real files. PDF, DOCX, CSV, HTML. Self-hosted, MIT, three keys.",
+  "description": "A Telegram bot that writes the file instead of describing it. PDF, DOCX, CSV, HTML. Self-hosted, MIT.",
   "url": "https://avenor.netlify.app/",
+  "image": "https://avenor.netlify.app/assets/img/og.jpg",
+  "logo": "https://avenor.netlify.app/assets/img/icon-512.png",
   "license": "https://opensource.org/licenses/MIT",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
   "author": { "@type": "Person", "name": "Deepak Danodia", "url": "https://github.com/Zevorylian" }
@@ -64,9 +68,9 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" id="nav">
   <div class="wrap nav__in">
-    <a class="brand" href="index.html" aria-label="Avenor — home">
+    <a class="brand" href="index.html" aria-label="Avenor home">
       <svg class="mascot" aria-hidden="true"><use href="#avMark"/></svg>
-      <b>Avenor</b><i>.</i>
+      <span>Avenor<i>.</i></span>
     </a>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Menu"><i></i></button>
     <nav class="nav__links" id="navlinks" aria-label="Primary">
@@ -77,125 +81,127 @@
 </header>
 <main id="main">
 <section class="hero">
-  <div class="wrap hero__grid">
-    <div>
-      <h1>Ask. Get the <span class="pink">file.</span></h1>
-      <p class="lead">Avenor lives in your Telegram. It answers, writes the file, and remembers.</p>
-      <div class="hero__actions">
-        <a class="btn btn--fill" href="https://t.me/AvenorAIBot?start=web_hero" rel="noopener">Open bot <span class="arw" aria-hidden="true">→</span></a>
-        <a class="small" href="features.html">What it does</a>
+  <div class="wrap cols">
+    <h1>Ask. Get the file.</h1>
+    <p class="lede">A Telegram bot that writes the file instead of describing it.</p>
+    <div class="hero__actions">
+      <a class="btn btn--fill" href="https://t.me/AvenorAIBot?start=web_hero" rel="noopener">Open bot <span class="arw" aria-hidden="true">→</span></a>
+      <a class="small" href="features.html">See what it writes</a>
+    </div>
+    <div class="hero__art">
+      <svg class="mascot hero__mark" role="img" aria-label="Avenor"><use href="#avMark"/></svg>
+    </div>
+    <div class="hero__foot">
+      <span>Runs on Python 3.12</span>
+      <span>Three keys to start</span>
+      <span>No database</span>
+    </div>
+  </div>
+</section>
+
+<section class="pad-s">
+  <div class="wrap">
+    <dl class="index">
+      <div class="index__row">
+        <dt>Reads</dt>
+        <dd>Links, videos, posts, feeds. <span>Five search providers behind it.</span></dd>
       </div>
-      <p class="hero__note">No signup. Press Start.</p>
-    </div>
-    <svg class="mascot hero__mark" role="img" aria-label="Avenor"><use href="#avMark"/></svg>
+      <div class="index__row">
+        <dt>Writes</dt>
+        <dd>PDF, DOCX, XLSX, CSV, HTML. <span>Real files, six per reply.</span></dd>
+      </div>
+      <div class="index__row">
+        <dt>Remembers</dt>
+        <dd>Your name, language, notes. <span>One JSON file. <code>/forget</code> clears it.</span></dd>
+      </div>
+      <div class="index__row">
+        <dt>Improves</dt>
+        <dd>Proposes one change to its own code. <span>You press Apply, or nothing happens.</span></dd>
+      </div>
+    </dl>
   </div>
 </section>
 
-<section class="tight">
-  <div class="wrap">
-    <div class="proof">
-      <div><strong>Real PDF</strong><p>Written by the bot. Not text renamed.</p></div>
-      <div><strong>Named sources</strong><p>It looks first, then answers.</p></div>
-      <div><strong>Your memory</strong><p>One file. <code>/forget</code> clears it.</p></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="head">
-      <span class="label">Three things</span>
-      <h2>What it does.</h2>
-    </div>
-    <div class="feats">
-      <div class="feat"><h3>Reads links</h3><p>Any page, video, or post.</p></div>
-      <div class="feat"><h3>Writes files</h3><p>PDF, DOCX, XLSX, CSV, HTML.</p></div>
-      <div class="feat"><h3>Keeps memory</h3><p>Small. Yours. One command.</p></div>
+<section class="pad-l">
+  <div class="wrap cols">
+    <div class="statement">
+      <p>Your chats stay on your machine.</p>
+      <p>Hosted bots put a stranger between you and the model. Avenor runs on your server, keeps memory in a file you can open, and carries no ads or billing code.</p>
     </div>
   </div>
 </section>
 
 <section>
-  <div class="wrap">
-    <div class="head">
-      <span class="label">Run it</span>
-      <h2>Three steps.</h2>
-    </div>
-    <div class="steps">
-      <div class="step"><span class="step__n">01</span><h3>Clone</h3><p>One repo.</p></div>
-      <div class="step"><span class="step__n">02</span><h3>Add 3 keys</h3><p>Token, Gemini, your ID.</p></div>
-      <div class="step"><span class="step__n">03</span><h3>Run</h3><p>No database.</p></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="head">
-      <span class="label">Self-hosted</span>
-      <h2>Who sits in the middle.</h2>
-    </div>
-    <table class="compare">
-      <thead><tr><th scope="col"></th><th scope="col">Hosted bot</th><th scope="col">Avenor</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Reads your chats</th><td>Operator</td><td>You</td></tr>
-        <tr><th scope="row">Memory lives</th><td>Their server</td><td>Your file</td></tr>
-        <tr><th scope="row">You pay</th><td>Monthly</td><td>Your quota</td></tr>
-        <tr><th scope="row">Ads</th><td>Possible</td><td>Never</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="head">
-      <span class="label">Questions</span>
-      <h2>Four answers.</h2>
-    </div>
-    <div class="faq">
-      <details><summary>Free?</summary><div class="a">Yes. MIT. A free Gemini key runs it.</div></details>
-      <details><summary>Commands needed?</summary><div class="a">No. Plain sentences work.</div></details>
-      <details><summary>Where is my data?</summary><div class="a">On your machine. <code>/forget</code> deletes it.</div></details>
-      <details><summary>Changes its own code?</summary><div class="a">It proposes. You approve. Nothing else.</div></details>
+  <div class="wrap cols">
+    <div class="install">
+      <div class="code">
+        <div class="code__bar"><span>.env</span><button class="copy" type="button" data-copy="#env5">Copy</button></div>
+        <pre id="env5"><code>BOT_TOKEN=<span class="c">from @BotFather</span>
+GEMINI_API_KEY=<span class="c">from Google AI Studio</span>
+OWNER_IDS=<span class="c">send /id to the bot</span></code></pre>
+      </div>
+      <div class="code" style="margin-top:0.75rem">
+        <div class="code__bar"><span>terminal</span><button class="copy" type="button" data-copy="#run5">Copy</button></div>
+        <pre id="run5"><code><span class="p">$</span> git clone https://github.com/Zevorylian/avenor-ai-bot.git
+<span class="p">$</span> pip install -r requirements.txt
+<span class="p">$</span> python bot.py</code></pre>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="cta">
-  <div class="wrap">
-    <div class="cta__row">
-      <svg class="mascot peek" aria-hidden="true"><use href="#avMark"/></svg>
+<section class="pad-s">
+  <div class="wrap cols">
+    <dl class="qa">
       <div>
-        <h2>Try it.</h2>
-        <p>Send one sentence. See what comes back.</p>
+        <dt>Does it cost anything?</dt>
+        <dd>No. MIT licence. A free Gemini key runs it.</dd>
+      </div>
+      <div>
+        <dt>Do I need commands?</dt>
+        <dd>No. Plain sentences work.</dd>
+      </div>
+      <div>
+        <dt>Where is my data?</dt>
+        <dd>On your machine. <code>/forget</code> deletes all of it.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="pad-l">
+  <div class="wrap cta">
+    <div>
+      <h2>Send one sentence.</h2>
+      <p class="small" style="margin-top:0.75rem">See what comes back.</p>
+      <div class="cta__actions">
+        <a class="btn btn--fill" href="https://t.me/AvenorAIBot?start=web_cta" rel="noopener">Open bot <span class="arw" aria-hidden="true">→</span></a>
+        <a class="btn" href="https://github.com/Zevorylian/avenor-ai-bot" rel="noopener">Source</a>
       </div>
     </div>
-    <div class="cta__actions">
-      <a class="btn btn--fill" href="https://t.me/AvenorAIBot?start=web_cta" rel="noopener">Open bot <span class="arw" aria-hidden="true">→</span></a>
-      <a class="btn" href="https://github.com/Zevorylian/avenor-ai-bot" rel="noopener">Source</a>
-    </div>
+    <svg class="mascot cta__mark" aria-hidden="true"><use href="#avMark"/></svg>
   </div>
 </section>
 </main>
 <footer class="foot">
   <div class="wrap">
     <div class="foot__in">
-      <a class="brand" href="index.html" aria-label="Avenor — home">
+      <a class="brand" href="index.html" aria-label="Avenor home">
         <svg class="mascot" aria-hidden="true" style="width:22px;height:22px"><use href="#avMark"/></svg>
-        <b>Avenor</b><i>.</i>
+        <span>Avenor<i>.</i></span>
       </a>
       <div class="foot__links">
         <a href="features.html">Features</a>
         <a href="privacy.html">Privacy</a>
         <a href="terms.html">Terms</a>
         <a href="https://t.me/AvenorAIBot" rel="noopener">Bot</a>
+        <a href="https://t.me/AvenorClub" rel="noopener">Club</a>
         <a href="https://github.com/Zevorylian/avenor-ai-bot" rel="noopener">Source</a>
       </div>
     </div>
-    <p class="foot__note">© 2026 Deepak Danodia · MIT · Not affiliated with Telegram · build 2026.12.05</p>
+    <p class="foot__copy">© 2026 Deepak Danodia</p>
   </div>
 </footer>
-<script src="assets/js/main.js?v=4" defer></script>
+<script src="assets/js/main.js?v=5" defer></script>
 </body>
 </html>

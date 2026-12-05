@@ -3,28 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Features — Avenor</title>
-<meta name="description" content="What the bot does: reads links, writes PDF and DOCX, reads YouTube, sends public-domain books, keeps one memory file.">
+<title>Features · Avenor</title>
+<meta name="description" content="What the bot reads, writes and keeps. Links, PDF, DOCX, YouTube, public-domain books, one memory file.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://avenor.netlify.app/features">
 <meta name="theme-color" content="#0e1116">
 <meta name="author" content="Deepak Danodia">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Avenor">
-<meta property="og:title" content="Features — Avenor">
-<meta property="og:description" content="What the bot does: reads links, writes PDF and DOCX, reads YouTube, sends public-domain books, keeps one memory file.">
+<meta property="og:title" content="Features · Avenor">
+<meta property="og:description" content="What the bot reads, writes and keeps. Links, PDF, DOCX, YouTube, public-domain books, one memory file.">
 <meta property="og:url" content="https://avenor.netlify.app/features">
 <meta property="og:image" content="https://avenor.netlify.app/assets/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Avenor, a purple flame character">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Features — Avenor">
-<meta name="twitter:description" content="What the bot does: reads links, writes PDF and DOCX, reads YouTube, sends public-domain books, keeps one memory file.">
+<meta name="twitter:title" content="Features · Avenor">
+<meta name="twitter:description" content="What the bot reads, writes and keeps. Links, PDF, DOCX, YouTube, public-domain books, one memory file.">
 <meta name="twitter:image" content="https://avenor.netlify.app/assets/img/og.jpg">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="icon" href="assets/img/favicon.svg?v=5" type="image/svg+xml">
+<link rel="icon" href="assets/img/icon-192.png?v=5" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=5">
 <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/main.css?v=4">
+<link rel="stylesheet" href="assets/css/main.css?v=5">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -32,8 +34,10 @@
   "name": "Avenor",
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Linux, macOS, Windows",
-  "description": "What the bot does: reads links, writes PDF and DOCX, reads YouTube, sends public-domain books, keeps one memory file.",
+  "description": "What the bot reads, writes and keeps. Links, PDF, DOCX, YouTube, public-domain books, one memory file.",
   "url": "https://avenor.netlify.app/",
+  "image": "https://avenor.netlify.app/assets/img/og.jpg",
+  "logo": "https://avenor.netlify.app/assets/img/icon-512.png",
   "license": "https://opensource.org/licenses/MIT",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
   "author": { "@type": "Person", "name": "Deepak Danodia", "url": "https://github.com/Zevorylian" }
@@ -64,9 +68,9 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="nav" id="nav">
   <div class="wrap nav__in">
-    <a class="brand" href="index.html" aria-label="Avenor — home">
+    <a class="brand" href="index.html" aria-label="Avenor home">
       <svg class="mascot" aria-hidden="true"><use href="#avMark"/></svg>
-      <b>Avenor</b><i>.</i>
+      <span>Avenor<i>.</i></span>
     </a>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Menu"><i></i></button>
     <nav class="nav__links" id="navlinks" aria-label="Primary">
@@ -79,108 +83,102 @@
 <section class="page-head">
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep">/</span><span>Features</span></nav>
-    <h1>Six lines.</h1>
-    <p class="lead">Each one has a fallback.</p>
+    <h1>What it reads, writes and keeps.</h1>
   </div>
 </section>
 
-<section class="tight">
+<section class="pad-s">
   <div class="wrap">
-    <div class="feats">
-      <div class="feat"><h3>Talks</h3><p>Your language. No preamble.</p></div>
-      <div class="feat"><h3>Sees</h3><p>Photos, voice, PDF, DOCX.</p></div>
-      <div class="feat"><h3>Reads</h3><p>Links, YouTube, X, GitHub.</p></div>
-      <div class="feat"><h3>Writes</h3><p>PDF, DOCX, XLSX, CSV, HTML.</p></div>
-      <div class="feat"><h3>Remembers</h3><p>One file. One command to clear.</p></div>
-      <div class="feat"><h3>Guards</h3><p>Spam scored. Links scanned.</p></div>
+    <dl class="index">
+      <div class="index__row">
+        <dt>Talks</dt>
+        <dd>English, Hindi or Hinglish. It mirrors the message, no preamble.</dd>
+      </div>
+      <div class="index__row">
+        <dt>Sees</dt>
+        <dd>Photos, albums, voice notes. PDF, DOCX, XLSX, PPTX read before it answers.</dd>
+      </div>
+      <div class="index__row">
+        <dt>Reads</dt>
+        <dd>Any link, YouTube, X, Reddit, GitHub, RSS. <span>DuckDuckGo, Mojeek, Wikipedia, News, arXiv.</span></dd>
+      </div>
+      <div class="index__row">
+        <dt>Writes</dt>
+        <dd>PDF, DOCX, XLSX, PPTX, CSV, JSON, SQL, HTML, CSS, JS. <span>Six files per reply, one album.</span></dd>
+      </div>
+      <div class="index__row">
+        <dt>Books</dt>
+        <dd>Project Gutenberg, 70,000 public-domain titles, rebuilt as one PDF.</dd>
+      </div>
+      <div class="index__row">
+        <dt>Keeps</dt>
+        <dd>Name, language, notes, reminders. <span>One JSON file. <code>/forget</code> clears it.</span></dd>
+      </div>
+      <div class="index__row">
+        <dt>Guards</dt>
+        <dd>Spam scored, strikes escalate, links and files scanned, private addresses refused.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="pad-l">
+  <div class="wrap cols">
+    <div class="statement">
+      <p>When a provider fails, the next one answers.</p>
+      <p>YouTube walks the Data API, Piped mirrors, oEmbed, InnerTube and the watch page. Search walks five providers. Each keeps its own breaker, so one block never hides the rest.</p>
     </div>
   </div>
 </section>
 
 <section>
-  <div class="wrap">
-    <div class="head">
-      <span class="label">Files</span>
-      <h2>What you get back.</h2>
-    </div>
-    <table class="compare">
-      <thead><tr><th scope="col">Type</th><th scope="col">Ask</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">PDF</th><td>"ek PDF banao"</td></tr>
-        <tr><th scope="row">DOCX · XLSX · PPTX</th><td>"make a sheet"</td></tr>
-        <tr><th scope="row">HTML · CSS · JS</th><td>"make a website"</td></tr>
-        <tr><th scope="row">CSV · JSON · SQL</th><td>"export as CSV"</td></tr>
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="head">
-      <span class="label">Sources</span>
-      <h2>It looks before it answers.</h2>
-    </div>
-    <div class="steps">
-      <div class="step"><span class="step__n">SEARCH</span><h3>Five providers</h3><p>DuckDuckGo, Mojeek, Wikipedia, News, arXiv.</p></div>
-      <div class="step"><span class="step__n">VIDEO</span><h3>Five fallbacks</h3><p>API, Piped, oEmbed, InnerTube, page.</p></div>
-      <div class="step"><span class="step__n">BOOKS</span><h3>Public domain</h3><p>70,000 titles. One clean PDF.</p></div>
-    </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="head">
-      <span class="label">Install</span>
-      <h2>Three keys.</h2>
-    </div>
-    <div class="code" style="max-width:620px">
-      <div class="code__bar"><span>.env</span><button class="copy" type="button" data-copy="#env4">Copy</button></div>
-      <pre id="env4"><code>BOT_TOKEN=<span class="c">from @BotFather</span>
-GEMINI_API_KEY=<span class="c">from Google AI Studio</span>
-OWNER_IDS=<span class="c">send /id to the bot</span></code></pre>
-    </div>
-    <div class="code" style="max-width:620px;margin-top:0.75rem">
-      <div class="code__bar"><span>terminal</span><button class="copy" type="button" data-copy="#run4">Copy</button></div>
-      <pre id="run4"><code><span class="p">$</span> git clone https://github.com/Zevorylian/avenor-ai-bot.git
+  <div class="wrap cols">
+    <div class="install">
+      <div class="code">
+        <div class="code__bar"><span>terminal</span><button class="copy" type="button" data-copy="#run5b">Copy</button></div>
+        <pre id="run5b"><code><span class="p">$</span> git clone https://github.com/Zevorylian/avenor-ai-bot.git
+<span class="p">$</span> cd avenor-ai-bot
 <span class="p">$</span> pip install -r requirements.txt
 <span class="p">$</span> python bot.py</code></pre>
+      </div>
+      <p class="small" style="margin-top:0.9rem">Three keys in <code>.env</code>. Everything else has a default.</p>
     </div>
   </div>
 </section>
 
-<section class="cta">
-  <div class="wrap">
-    <div class="cta__row">
-      <svg class="mascot peek peek--flip" aria-hidden="true"><use href="#avMark"/></svg>
-      <div><h2>See it work.</h2><p>One sentence is enough.</p></div>
+<section class="pad-l">
+  <div class="wrap cta">
+    <div>
+      <h2>Try it first.</h2>
+      <p class="small" style="margin-top:0.75rem">One sentence is enough.</p>
+      <div class="cta__actions">
+        <a class="btn btn--fill" href="https://t.me/AvenorAIBot?start=web_features" rel="noopener">Open bot <span class="arw" aria-hidden="true">→</span></a>
+        <a class="btn" href="index.html">Home</a>
+      </div>
     </div>
-    <div class="cta__actions">
-      <a class="btn btn--fill" href="https://t.me/AvenorAIBot?start=web_features" rel="noopener">Open bot <span class="arw" aria-hidden="true">→</span></a>
-      <a class="btn" href="index.html">Home</a>
-    </div>
+    <svg class="mascot cta__mark" aria-hidden="true"><use href="#avMark"/></svg>
   </div>
 </section>
 </main>
 <footer class="foot">
   <div class="wrap">
     <div class="foot__in">
-      <a class="brand" href="index.html" aria-label="Avenor — home">
+      <a class="brand" href="index.html" aria-label="Avenor home">
         <svg class="mascot" aria-hidden="true" style="width:22px;height:22px"><use href="#avMark"/></svg>
-        <b>Avenor</b><i>.</i>
+        <span>Avenor<i>.</i></span>
       </a>
       <div class="foot__links">
         <a href="features.html">Features</a>
         <a href="privacy.html">Privacy</a>
         <a href="terms.html">Terms</a>
         <a href="https://t.me/AvenorAIBot" rel="noopener">Bot</a>
+        <a href="https://t.me/AvenorClub" rel="noopener">Club</a>
         <a href="https://github.com/Zevorylian/avenor-ai-bot" rel="noopener">Source</a>
       </div>
     </div>
-    <p class="foot__note">© 2026 Deepak Danodia · MIT · Not affiliated with Telegram · build 2026.12.05</p>
+    <p class="foot__copy">© 2026 Deepak Danodia</p>
   </div>
 </footer>
-<script src="assets/js/main.js?v=4" defer></script>
+<script src="assets/js/main.js?v=5" defer></script>
 </body>
 </html>
