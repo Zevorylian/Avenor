@@ -3,817 +3,248 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Avenor — self-hosted AI assistant for Telegram</title>
-<meta name="description" content="Open-source AI assistant for Telegram and Discord. Answers in your language, reads the live web, builds real PDF and DOCX files, self-hosted and MIT.">
+<title>Avenor — chat that makes files</title>
+<meta name="description" content="A self-hosted Telegram assistant. Reads links, writes real PDF and DOCX files, keeps one memory file. MIT, three env vars, no database.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://avenor.netlify.app/">
-<meta name="theme-color" content="#070a11">
+<meta name="theme-color" content="#f4f1ea">
 <meta name="author" content="Deepak Danodia">
-
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Avenor">
-<meta property="og:title" content="Avenor — self-hosted AI assistant for Telegram">
-<meta property="og:description" content="Open-source AI assistant for Telegram and Discord. Answers in your language, reads the live web, builds real PDF and DOCX files, self-hosted and MIT.">
+<meta property="og:title" content="Avenor — chat that makes files">
+<meta property="og:description" content="A self-hosted Telegram assistant. Reads links, writes real PDF and DOCX files, keeps one memory file. MIT, three env vars, no database.">
 <meta property="og:url" content="https://avenor.netlify.app/">
 <meta property="og:image" content="https://avenor.netlify.app/assets/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Avenor — an AI assistant that lives in your chat and reads the live web">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Avenor — self-hosted AI assistant for Telegram">
-<meta name="twitter:description" content="Open-source AI assistant for Telegram and Discord. Answers in your language, reads the live web, builds real PDF and DOCX files, self-hosted and MIT.">
+<meta name="twitter:title" content="Avenor — chat that makes files">
+<meta name="twitter:description" content="A self-hosted Telegram assistant. Reads links, writes real PDF and DOCX files, keeps one memory file. MIT, three env vars, no database.">
 <meta name="twitter:image" content="https://avenor.netlify.app/assets/img/og.jpg">
-
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
-<link rel="manifest" href="site.webmanifest">
-<link rel="preload" href="assets/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/main.css?v=1">
+<link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/main.css?v=3">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "Avenor AI",
+  "name": "Avenor",
   "applicationCategory": "BusinessApplication",
   "operatingSystem": "Linux, macOS, Windows",
-  "description": "Open-source AI assistant for Telegram and Discord. Answers in your language, reads the live web, builds real PDF and DOCX files, self-hosted and MIT.",
+  "description": "A self-hosted Telegram assistant. Reads links, writes real PDF and DOCX files, keeps one memory file. MIT, three env vars, no database.",
   "url": "https://avenor.netlify.app/",
   "license": "https://opensource.org/licenses/MIT",
   "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
-  "author": { "@type": "Person", "name": "Deepak Danodia", "url": "https://github.com/Zevorylian" },
-  "sameAs": ["https://t.me/AvenorAIBot", "https://github.com/Zevorylian/avenor-ai-bot"]
+  "author": { "@type": "Person", "name": "Deepak Danodia", "url": "https://github.com/Zevorylian" }
 }
 </script>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 <header class="nav" id="nav">
-  <div class="nav__inner">
-    <a class="brand" href="index.html" aria-label="Avenor — home">
-      <svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-  <rect x="1" y="1" width="30" height="30" rx="8" stroke="currentColor" stroke-opacity=".28"/>
-  <path d="M10 22.5 16 8l6 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M12.9 18.4h6.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-  <circle cx="24.5" cy="8.5" r="2.2" fill="#3ae3a5"/>
-</svg>
-      <span class="brand__name">Avenor<span class="brand__dot">.</span></span>
-    </a>
-    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
-      <span></span>
-    </button>
-    <nav class="nav__links" id="nav-links" aria-label="Primary">
-      <a class="nav__link" href="index.html" aria-current="page">Home</a><a class="nav__link" href="features.html">Features</a><a class="nav__link" href="commands.html">Commands</a><a class="nav__link" href="docs.html">Docs</a><a class="nav__link" href="build.html">Build</a><a class="btn btn--primary btn--sm nav__cta" href="https://t.me/AvenorAIBot" rel="noopener">Open the bot</a>
+  <div class="wrap nav__in">
+    <a class="brand" href="index.html">Avenor<span>.</span></a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Menu"><i></i></button>
+    <nav class="nav__links" id="navlinks" aria-label="Primary">
+      <a class="nav__link" href="features.html">Features</a><a class="nav__link" href="privacy.html">Privacy</a><a class="nav__link" href="terms.html">Terms</a>
+      <a class="btn btn--accent nav__cta" href="https://t.me/AvenorAIBot?start=web_nav" rel="noopener">Open bot</a>
     </nav>
   </div>
 </header>
 <main id="main">
 <section class="hero">
-  <div class="container hero__grid">
+  <div class="wrap hero__grid">
     <div>
-      <div class="status-pill"><span class="dot"></span> Self-hosted · MIT · Python 3.12</div>
-      <h1>
-        An AI assistant that lives in your chat.
-        <span class="line-2">Reads the live web.<br>Builds real files.</span>
-      </h1>
-      <p class="lead">
-        Avenor answers in your language, opens the links you send, builds real files instead of
-        describing them, and keeps a small, honest memory. One Python process, one JSON store,
-        no database to run — and no stranger's server between you and the model.
-      </p>
+      <h1>Chat that makes <em>files.</em></h1>
+      <p class="lead">Avenor runs in your Telegram. Send a sentence, get an answer, a file, or a
+      reminder.</p>
       <div class="hero__actions">
-        <a class="btn btn--primary" href="https://t.me/AvenorAIBot?start=web_hero" rel="noopener">
-          Open @AvenorAIBot <span class="arrow" aria-hidden="true">→</span>
+        <a class="btn btn--accent" href="https://t.me/AvenorAIBot?start=web_hero" rel="noopener">
+          Open bot <span class="arw" aria-hidden="true">→</span>
         </a>
-        <a class="btn" href="docs.html">Read the docs</a>
+        <a class="small" href="features.html" style="align-self:center;text-decoration:underline;text-underline-offset:3px">What it does</a>
       </div>
-      <p class="hero__note">No signup. Press Start, type one sentence — that is the whole onboarding.</p>
-      <div class="hero__meta">
-        <span>3 env vars to start</span>
-        <span>No database</span>
-        <span>No ads, no analytics</span>
-        <span>MIT licence</span>
-      </div>
+      <p class="hero__note">No signup. Press Start. Free tier works.</p>
     </div>
 
-    <div class="mock mock--animate" role="img" aria-label="Example conversation with Avenor in Telegram">
-      <div class="mock__bar">
-        <div class="mock__dots" aria-hidden="true"><i></i><i></i><i></i></div>
-        <span class="mock__title"><span class="live" aria-hidden="true"></span> Telegram · @AvenorAIBot</span>
-      </div>
-      <div class="mock__body">
-        <div class="msg msg--user">
-          <span class="msg__who">You</span>
-          <div class="msg__bubble">mujhe ek landing page banao, dark theme, aur ek PDF bhi</div>
-        </div>
-        <div class="msg msg--bot">
-          <span class="msg__who">Avenor</span>
-          <div class="msg__bubble">
-            Teen file bana di — <strong>index.html</strong>, <strong>style.css</strong>,
-            <strong>app.js</strong> — aur brief ek <strong>PDF</strong> me.
-            <span class="file-chip">index.html · style.css · app.js · brief.pdf</span>
-          </div>
-        </div>
-        <div class="msg msg--user">
-          <span class="msg__who">You</span>
-          <div class="msg__bubble">gold ka aaj ka rate aur ek news headline?</div>
-        </div>
-        <div class="msg msg--bot">
-          <span class="msg__who">Avenor</span>
-          <div class="msg__bubble">
-            Aaj ka 24K rate aur top headline — live lookup se, source ke naam ke saath.
-            <span class="src">4 sources checked · answer rebuilt from fetched data</span>
-          </div>
-        </div>
-      </div>
-      <div class="mock__foot"><span class="caret" aria-hidden="true"></span> no command needed — just type</div>
-    </div>
-  </div>
-</section>
-
-<div class="marquee" aria-hidden="true">
-  <div class="marquee__track">
-    <span class="marquee__item">PDF</span><span class="marquee__item">DOCX</span>
-    <span class="marquee__item">XLSX</span><span class="marquee__item">PPTX</span>
-    <span class="marquee__item">HTML + CSS + JS</span><span class="marquee__item">CSV</span>
-    <span class="marquee__item">JSON</span><span class="marquee__item">SQL</span>
-    <span class="marquee__item">YouTube</span><span class="marquee__item">arXiv</span>
-    <span class="marquee__item">Project Gutenberg</span><span class="marquee__item">RSS</span>
-    <span class="marquee__item">Wikipedia</span><span class="marquee__item">Google News</span>
-    <span class="marquee__item">PDF</span><span class="marquee__item">DOCX</span>
-    <span class="marquee__item">XLSX</span><span class="marquee__item">PPTX</span>
-    <span class="marquee__item">HTML + CSS + JS</span><span class="marquee__item">CSV</span>
-    <span class="marquee__item">JSON</span><span class="marquee__item">SQL</span>
-    <span class="marquee__item">YouTube</span><span class="marquee__item">arXiv</span>
-    <span class="marquee__item">Project Gutenberg</span><span class="marquee__item">RSS</span>
-    <span class="marquee__item">Wikipedia</span><span class="marquee__item">Google News</span>
-  </div>
-</div>
-
-<section class="section section--tight">
-  <div class="container">
-    <div class="stats">
-      <div class="stat">
-        <span class="stat__num">10</span>
-        <span class="stat__label">Published commands</span>
-      </div>
-      <div class="stat">
-        <span class="stat__num">6</span>
-        <span class="stat__label">Files per reply</span>
-      </div>
-      <div class="stat">
-        <span class="stat__num">9<em>+</em></span>
-        <span class="stat__label">Models in the chain</span>
-      </div>
-      <div class="stat">
-        <span class="stat__num">0</span>
-        <span class="stat__label">Databases to run</span>
+    <div class="panel" aria-label="Files Avenor produces">
+      <div class="panel__bar"><span>Output</span><span>3 files</span></div>
+      <div class="panel__body">
+        <div class="row"><span class="row__dot" aria-hidden="true"></span> brief.pdf <span class="row__tag">86 KB</span></div>
+        <div class="row"><span class="row__dot" aria-hidden="true"></span> index.html <span class="row__tag">4.1 KB</span></div>
+        <div class="row"><span class="row__dot" aria-hidden="true"></span> prices.csv <span class="row__tag">12 KB</span></div>
+        <div class="row"><span class="row__dot" aria-hidden="true"></span> notes.docx <span class="row__tag">28 KB</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section" id="demo">
-  <div class="container">
-    <div class="section-head">
-      <p class="eyebrow"><span class="num">01</span> See it answer</p>
-      <h2>Three things it does, before you install anything</h2>
-      <p class="lead">
-        The behaviour below is implemented in the source. The text is recreated, not recorded —
-        the bot does not need a script to answer like this.
-      </p>
-    </div>
-
-    <div class="tabs" role="tablist" data-tabs aria-label="Sample conversations">
-      <button class="tab" role="tab" id="tab-chat" aria-controls="panel-chat" aria-selected="true">Chat</button>
-      <button class="tab" role="tab" id="tab-files" aria-controls="panel-files" aria-selected="false">Files</button>
-      <button class="tab" role="tab" id="tab-research" aria-controls="panel-research" aria-selected="false">Live lookup</button>
-    </div>
-
-    <div class="tabpanel" role="tabpanel" id="panel-chat" aria-labelledby="tab-chat">
-      <div class="mock" style="max-width:720px">
-        <div class="mock__body">
-          <div class="msg msg--user"><span class="msg__who">You</span><div class="msg__bubble">kal 5 baje yaad dilana — electricity bill</div></div>
-          <div class="msg msg--bot"><span class="msg__who">Avenor</span><div class="msg__bubble">Reminder set: kal 17:00, electricity bill. Main aapko DM me bhej dunga.<span class="src">reminder written to the JSON store · /reminders se dekh sakte hain</span></div></div>
-          <div class="msg msg--user"><span class="msg__who">You</span><div class="msg__bubble">aur mujhe kya yaad hai?</div></div>
-          <div class="msg msg--bot"><span class="msg__who">Avenor</span><div class="msg__bubble">Naam, aapki language preference, aur do notes — poora record <strong>/memory</strong> me hai, aur <strong>/forget</strong> se ek step me delete.</div></div>
-        </div>
-        <div class="mock__foot"><span class="caret" aria-hidden="true"></span> language mirrors the message, no commands used</div>
+<section class="tight">
+  <div class="wrap">
+    <div class="proof">
+      <div class="proof__item">
+        <h3>A file, not a description</h3>
+        <p>PDF written by the bot itself. DOCX, XLSX and CSV are real packages.</p>
       </div>
-    </div>
-
-    <div class="tabpanel" role="tabpanel" id="panel-files" aria-labelledby="tab-files" hidden>
-      <div class="mock" style="max-width:720px">
-        <div class="mock__body">
-          <div class="msg msg--user"><span class="msg__who">You</span><div class="msg__bubble">3 file banao: html, css, js — ek chhota portfolio</div></div>
-          <div class="msg msg--bot"><span class="msg__who">Avenor</span><div class="msg__bubble">Teen file, ek album me.<span class="file-chip">index.html · style.css · app.js</span></div></div>
-          <div class="msg msg--user"><span class="msg__who">You</span><div class="msg__bubble">iska ek one-page PDF bhi banao</div></div>
-          <div class="msg msg--bot"><span class="msg__who">Avenor</span><div class="msg__bubble">PDF likh diya — bot ke andar ke PDF writer se, text-with-a-.pdf-name nahi.<span class="file-chip">portfolio-brief.pdf</span></div></div>
-        </div>
-        <div class="mock__foot"><span class="caret" aria-hidden="true"></span> a promised file always carries one</div>
+      <div class="proof__item">
+        <h3>Sources named</h3>
+        <p>Live lookup runs before the answer. Five providers, each with a fallback.</p>
       </div>
-    </div>
-
-    <div class="tabpanel" role="tabpanel" id="panel-research" aria-labelledby="tab-research" hidden>
-      <div class="mock" style="max-width:720px">
-        <div class="mock__body">
-          <div class="msg msg--user"><span class="msg__who">You</span><div class="msg__bubble">is repo ka latest release kya hai?</div></div>
-          <div class="msg msg--bot"><span class="msg__who">Avenor</span><div class="msg__bubble">Page khol ke padha, phir answer diya.<span class="src">DuckDuckGo → Mojeek → Wikipedia fallback · source named in the reply</span></div></div>
-          <div class="msg msg--user"><span class="msg__who">You</span><div class="msg__bubble">https://youtu.be/… iska title aur views?</div></div>
-          <div class="msg msg--bot"><span class="msg__who">Avenor</span><div class="msg__bubble">Title, channel, views — API v3 se; key na ho to Piped mirror, phir oEmbed, phir InnerTube. Har step ka apna circuit breaker.</div></div>
-        </div>
-        <div class="mock__foot"><span class="caret" aria-hidden="true"></span> if a model claims it has no web access, the reply is rebuilt from fetched data</div>
+      <div class="proof__item">
+        <h3>Memory you own</h3>
+        <p>One JSON file on your machine. <code>/forget</code> deletes all of it.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section" id="capabilities">
-  <div class="container">
-    <div class="section-head">
-      <p class="eyebrow"><span class="num">02</span> Capabilities</p>
-      <h2>Six things it does properly</h2>
-      <p class="lead">
-        Not a feature list written for a landing page — these are the behaviours the source code
-        actually implements, each with a fallback path when a provider fails.
-      </p>
+<section>
+  <div class="wrap">
+    <div class="head">
+      <span class="label">What it does</span>
+      <h2>Three jobs, done properly.</h2>
     </div>
-
-    <div class="grid grid--3">
-      <article class="card reveal">
-        <div class="card__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 20.5l1.5-5a8.4 8.4 0 0 1-.9-3.8 8.4 8.4 0 0 1 8.4-9 8.4 8.4 0 0 1 9 8.8Z"/></svg>
-        </div>
-        <h3>Talk</h3>
-        <p>Chat in English, Hindi or Hinglish — it mirrors the language and script of your message
-        instead of announcing itself.</p>
-        <ul>
-          <li>Explain, summarise, translate, rewrite, plan</li>
-          <li>Debug code with a deeper effort budget</li>
-          <li>Stays in context for the whole chat</li>
-        </ul>
-      </article>
-
-      <article class="card reveal">
-        <div class="card__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-        </div>
-        <h3>See and hear</h3>
-        <p>Photos, voice notes and documents are read before a single word is written back.</p>
-        <ul>
-          <li>Albums, profile pictures, its own logo</li>
-          <li>Voice notes and audio, transcribed first</li>
-          <li>PDF, TXT, DOCX, XLSX, PPTX attachments</li>
-        </ul>
-      </article>
-
-      <article class="card reveal">
-        <div class="card__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18 15 15 0 0 1 0-18Z"/></svg>
-        </div>
-        <h3>Read the web</h3>
-        <p>A factual question triggers a real lookup — and the answer is rebuilt from what came
-        back, with the sources named.</p>
-        <ul>
-          <li>DuckDuckGo, Mojeek, Wikipedia, Google News, arXiv</li>
-          <li>Any pasted link, plus X, Reddit, Instagram, GitHub</li>
-          <li>RSS/Atom feeds with <code>/feed</code></li>
-        </ul>
-      </article>
-
-      <article class="card reveal">
-        <div class="card__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><path d="M14 2v6h6"/><path d="M9 15h6M9 18h4"/></svg>
-        </div>
-        <h3>Build real files</h3>
-        <p>"Make me a PDF" produces a document you can open — written by a PDF writer inside the
-        bot, not text with a <code>.pdf</code> name.</p>
-        <ul>
-          <li>HTML, CSS, JS, Python, SQL, YAML, CSV, JSON</li>
-          <li>DOCX, XLSX, PPTX and PDF</li>
-          <li>Up to six files, delivered as one album</li>
-        </ul>
-      </article>
-
-      <article class="card reveal">
-        <div class="card__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a5 5 0 0 0-5 5v1a4 4 0 0 0 0 8v1a5 5 0 0 0 10 0v-1a4 4 0 0 0 0-8V8a5 5 0 0 0-5-5Z"/><path d="M12 3v18"/></svg>
-        </div>
-        <h3>Remember</h3>
-        <p>A small per-person memory — name, work, preferences — kept in one JSON file you own.</p>
-        <ul>
-          <li><code>/memory</code> shows everything stored</li>
-          <li><code>/forget</code> deletes all of it in one step</li>
-          <li>Two data switches, both visible in <code>/privacy</code></li>
-        </ul>
-      </article>
-
-      <article class="card reveal">
-        <div class="card__icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
-        </div>
-        <h3>Stay safe in groups</h3>
-        <p>Spam is scored, strikes escalate, and every outbound fetch passes an SSRF guard.</p>
-        <ul>
-          <li>Warn → mute → ban escalation</li>
-          <li>File and link scanning before opening</li>
-          <li>Private, loopback and link-local addresses refused</li>
-        </ul>
-      </article>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="self-hosted">
-  <div class="container">
-    <div class="section-head">
-      <p class="eyebrow"><span class="num">03</span> Why self-hosted</p>
-      <h2>Who sits between you and the model</h2>
-      <p class="lead">
-        Most Telegram AI bots are someone else's server: your message reaches the operator, the
-        operator forwards it to a provider, and the operator decides what is logged and what it
-        costs. Avenor is the other arrangement.
-      </p>
-    </div>
-
-    <div class="table-wrap">
-      <table class="compare">
-        <thead>
-          <tr><th scope="col">Question</th><th scope="col">A hosted AI bot</th><th scope="col">Avenor, self-hosted</th></tr>
-        </thead>
-        <tbody>
-          <tr><th scope="row">Who can read your chats</th><td>The operator's server, and whoever runs it</td><td>You. The memory file is on your machine</td></tr>
-          <tr><th scope="row">Where memory lives</th><td>Their database, their retention rules</td><td>One JSON file you can open and delete</td></tr>
-          <tr><th scope="row">What you pay for</th><td>A monthly subscription, usually per message limit</td><td>Your own provider quota — free tier to start</td></tr>
-          <tr><th scope="row">Ads inside the chat</th><td>Possible, and it has happened</td><td>Never — there is no ad code in the source</td></tr>
-          <tr><th scope="row">Can you read the code</th><td>No</td><td>Yes — MIT, one repository</td></tr>
-          <tr><th scope="row">Who can change its behaviour</th><td>The operator, silently</td><td>You, and the bot only with your approval</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="deep-dive">
-  <div class="container">
-    <div class="section-head">
-      <p class="eyebrow"><span class="num">04</span> Under the hood</p>
-      <h2>Where most bots stop, this one keeps going</h2>
-    </div>
-
-    <div class="feature">
-      <div>
-        <p class="feature__index">01 / LIVE DATA</p>
-        <h3>A lookup chain, not a single API</h3>
-        <p>Scraping works from a home IP and gets refused from a datacenter IP — which is exactly
-        where a bot runs. So every external read has an ordered fallback, and each endpoint keeps
-        its own circuit breaker, so one block never hides another source.</p>
-        <ul class="feature__list">
-          <li><strong>YouTube:</strong> Data API v3 → Piped mirrors → oEmbed → InnerTube → the watch page's own data</li>
-          <li><strong>Web search:</strong> DuckDuckGo → Mojeek (own crawler) → Wikipedia → Google News → arXiv</li>
-          <li>If a model ever claims it has no internet access, the reply is discarded and rebuilt from the fetched data</li>
-        </ul>
+    <div class="feats">
+      <div class="feat">
+        <h3>Reads the web</h3>
+        <p>Links, YouTube, papers, feeds. Answers name their sources.</p>
       </div>
-      <div class="feature__media">
-        <div class="code">
-          <div class="code__head">youtube · resolution order</div>
-          <pre><code><span class="c-comment"># one video = 1 unit, 10,000 units/day free</span>
-<span class="c-key">1.</span> YouTube Data API v3   <span class="c-comment">→ authoritative</span>
-<span class="c-key">2.</span> Piped mirrors        <span class="c-comment">→ keyless</span>
-<span class="c-key">3.</span> oEmbed               <span class="c-comment">→ title, channel, thumb</span>
-<span class="c-key">4.</span> InnerTube player     <span class="c-comment">→ keyless</span>
-<span class="c-key">5.</span> watch page <span class="c-str">next</span> data  <span class="c-comment">→ last resort</span>
-
-<span class="c-comment"># each step: own circuit breaker</span></code></pre>
-        </div>
+      <div class="feat">
+        <h3>Writes real files</h3>
+        <p>PDF, DOCX, XLSX, CSV, HTML. Six per reply, one album.</p>
       </div>
-    </div>
-
-    <div class="feature feature--flip">
-      <div>
-        <p class="feature__index">02 / FILES</p>
-        <h3>Files that open when you double-click</h3>
-        <p>A reply that promises a file always carries one. Documents are written by the bot
-        itself — a small PDF writer for vector text, and real DOCX, XLSX and PPTX packages —
-        so the extension is never a costume.</p>
-        <ul class="feature__list">
-          <li>One reply can carry up to six files, delivered as a single album</li>
-          <li>"Make a website" returns <code>index.html</code> + <code>style.css</code> + <code>app.js</code>, not one 1,500-line page</li>
-          <li>Hindi, Bengali and Tamil books render through a bundled Noto font instead of a PDF full of question marks</li>
-        </ul>
-      </div>
-      <div class="feature__media">
-        <div class="code">
-          <div class="code__head">one reply · six files</div>
-          <pre><code><span class="c-prompt">›</span> "3 file banao: html, css, js"
-
-<span class="c-key">✓</span> index.html      <span class="c-val">4.1 KB</span>
-<span class="c-key">✓</span> style.css       <span class="c-val">2.8 KB</span>
-<span class="c-key">✓</span> app.js          <span class="c-val">1.9 KB</span>
-<span class="c-key">✓</span> brief.pdf       <span class="c-val">86 KB</span>
-
-<span class="c-comment"># sent as one album, no link previews</span></code></pre>
-        </div>
-      </div>
-    </div>
-
-    <div class="feature">
-      <div>
-        <p class="feature__index">03 / SELF-IMPROVEMENT</p>
-        <h3>It can propose a change to its own code. It can never apply one alone.</h3>
-        <p>Every failure the bot records — a denied capability, a promised file that never arrived, a
-        provider outage — becomes raw material. <code>/improve</code> turns it into one surgical
-        hunk, and you approve it with a button.</p>
-        <ul class="feature__list">
-          <li>The file must be on an allowlist: <code>bot.py</code>, <code>memory.py</code>, <code>README.md</code>, <code>.env.example</code></li>
-          <li>The old block must match exactly once; the hunk must stay under a line limit</li>
-          <li>Applied to a temp copy, compiled with <code>ast.parse</code> and <code>py_compile</code>, then committed — or nothing is written</li>
-        </ul>
-      </div>
-      <div class="feature__media">
-        <div class="code">
-          <div class="code__head">/improve · owner in the loop</div>
-          <pre><code><span class="c-key">1.</span> /brain    <span class="c-comment">failures it recorded</span>
-<span class="c-key">2.</span> /improve  <span class="c-comment">one hunk, one reason</span>
-<span class="c-key">3.</span> validate  <span class="c-comment">allowlist · match once · no secrets</span>
-<span class="c-key">4.</span> [ Apply &amp; commit ]  [ Reject ]
-<span class="c-key">5.</span> compile → commit → or nothing</code></pre>
-        </div>
+      <div class="feat">
+        <h3>Remembers, then forgets</h3>
+        <p>Small memory per person. One command clears it.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section" id="pipeline">
-  <div class="container">
-    <div class="section-head">
-      <p class="eyebrow"><span class="num">05</span> Message pipeline</p>
-      <h2>Every message is classified before a model is called</h2>
-      <p class="lead">A "hello" should not pay for a research run. Effort routing decides the budget
-      first, then the model chain answers.</p>
+<section>
+  <div class="wrap">
+    <div class="head">
+      <span class="label">Run it</span>
+      <h2>Three steps.</h2>
     </div>
-
-    <div class="grid grid--2" style="align-items:start;gap:2rem">
-      <div class="steps">
-        <div class="step">
-          <div class="step__n">01</div>
-          <div>
-            <h3>Classify</h3>
-            <p>Short chat, a normal question, or real work — code, debugging, architecture, builds.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step__n">02</div>
-          <div>
-            <h3>Fetch what is needed</h3>
-            <p>Only then does a lookup run: search providers, a pasted link, a video, a document.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step__n">03</div>
-          <div>
-            <h3>Answer through the chain</h3>
-            <p>Gemini models in quota order, then Groq, then the last resort — with a second pass
-            when a per-minute limit clears.</p>
-          </div>
-        </div>
-        <div class="step">
-          <div class="step__n">04</div>
-          <div>
-            <h3>Deliver, then check</h3>
-            <p>Text, voice, files. A promised file is verified as attached before the reply is
-            considered finished.</p>
-          </div>
-        </div>
+    <div class="steps">
+      <div class="step">
+        <span class="step__n">01</span>
+        <h3>Clone and install</h3>
+        <p>One repository, one requirements file.</p>
       </div>
-
-      <div class="table-wrap">
-        <table>
-          <caption style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Effort routing budgets</caption>
-          <thead>
-            <tr><th>Effort</th><th>Trigger</th><th>Budget</th></tr>
-          </thead>
-          <tbody>
-            <tr><td><strong>fast</strong></td><td>short chat, greetings</td><td>minimal thinking, small output</td></tr>
-            <tr><td><strong>standard</strong></td><td>a normal question</td><td>low thinking</td></tr>
-            <tr><td><strong>deep</strong></td><td>code, debugging, architecture, builds</td><td>high thinking, largest budget</td></tr>
-          </tbody>
-        </table>
-        <div style="padding:1rem 1.25rem;border-top:1px solid var(--line);font-family:var(--mono);font-size:.72rem;color:var(--text-mute);letter-spacing:.05em">
-          Free-tier quota is per model and differs by 6×
-        </div>
+      <div class="step">
+        <span class="step__n">02</span>
+        <h3>Add three values</h3>
+        <p>Bot token, Gemini key, your Telegram ID.</p>
+      </div>
+      <div class="step">
+        <span class="step__n">03</span>
+        <h3>Start it</h3>
+        <p>No database, no dashboard, no webhook.</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="section" id="who-for">
-  <div class="container">
-    <div class="section-head">
-      <p class="eyebrow"><span class="num">06</span> Who it is for</p>
-      <h2>Four people who stop paying for chat</h2>
+<section>
+  <div class="wrap">
+    <div class="head">
+      <span class="label">Why self-hosted</span>
+      <h2>Who sits in the middle.</h2>
     </div>
-    <div class="grid grid--2">
-      <article class="card">
-        <h3>Students</h3>
-        <p>Notes into a PDF, a chapter summarised, a public-domain book rebuilt when the syllabus
-        asks for one. It reads the file you attach instead of guessing from the title.</p>
-      </article>
-      <article class="card">
-        <h3>Developers</h3>
-        <p>Paste a stack trace and get a fix with the reasoning; ask for three files and get three
-        files that run. Deep effort is a separate budget, not a different bot.</p>
-      </article>
-      <article class="card">
-        <h3>Group admins</h3>
-        <p>Welcome cards, rules posted and pinned, spam scored into strikes, and a bot that stays
-        quiet when the message was aimed at someone else.</p>
-      </article>
-      <article class="card">
-        <h3>Creators and researchers</h3>
-        <p>A link read before it is summarised, a video's title and views resolved through five
-        fallbacks, arXiv searched with the citation attached.</p>
-      </article>
-    </div>
+    <table class="compare">
+      <thead>
+        <tr><th scope="col">Question</th><th scope="col">Hosted bot</th><th scope="col">Avenor</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Who reads your chats</th><td>The operator</td><td>You</td></tr>
+        <tr><th scope="row">Where memory lives</th><td>Their database</td><td>One file you open</td></tr>
+        <tr><th scope="row">What you pay</th><td>Monthly plan</td><td>Your own quota</td></tr>
+        <tr><th scope="row">Ads in the reply</th><td>Possible</td><td>Never</td></tr>
+      </tbody>
+    </table>
   </div>
 </section>
 
-<section class="section" id="cost">
-  <div class="container">
-    <div class="section-head">
-      <p class="eyebrow"><span class="num">07</span> What it costs</p>
-      <h2>No subscription. Your quota, your server.</h2>
-      <p class="lead">The bot is MIT licensed and free. Hosting and model quota are the only real
-      costs, and both have a zero-rupee starting point.</p>
-    </div>
-
-    <div class="cost-grid">
-      <div class="cost cost--accent">
-        <span class="cost__label">Start</span>
-        <span class="cost__price">₹0 <small>/ to try</small></span>
-        <p>A free Gemini key plus a free host instance. The bot runs; a free instance sleeps when
-        idle, so the first reply after a quiet hour is slower.</p>
-        <ul>
-          <li>3 environment variables</li>
-          <li>No card, no signup form</li>
-          <li>Same code as the paid setup</li>
-        </ul>
-      </div>
-      <div class="cost">
-        <span class="cost__label">Always on</span>
-        <span class="cost__price">≈₹500–900 <small>/ month</small></span>
-        <p>A small VPS or a paid instance so the bot never sleeps. Approximate Indian pricing for
-        1 GB RAM; the bot is one Python process, so it does not need more.</p>
-        <ul>
-          <li>No per-message billing</li>
-          <li>Back up by copying one JSON file</li>
-          <li>Move hosts without a migration</li>
-        </ul>
-      </div>
-      <div class="cost">
-        <span class="cost__label">Model usage</span>
-        <span class="cost__price">Free tier <small>/ by default</small></span>
-        <p>The default chain walks free-tier models in quota order. A Groq key is an optional
-        second provider when Gemini is rate-limited.</p>
-        <ul>
-          <li>9 models in the default chain</li>
-          <li>Second pass when a per-minute limit clears</li>
-          <li>Groq, then a last resort</li>
-        </ul>
-      </div>
-    </div>
-
-    <div class="note" style="margin-top:1.5rem">
-      <div><strong>What you are not paying for:</strong> a middleman reading your chats, an ad slot
-      inside the reply, or a message counter. There is no billing code in the repository.</div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="start">
-  <div class="container">
-    <div class="section-head">
-      <p class="eyebrow"><span class="num">08</span> Run your own</p>
-      <h2>Three variables and one command</h2>
-      <p class="lead">Everything else — model chain, effort budgets, spam thresholds, memory
-      limits — has a working default in the code. Build your exact <code>.env</code> on the
-      <a href="build.html" style="color:var(--accent)">config builder</a>.</p>
-    </div>
-
-    <div class="grid grid--2" style="align-items:start;gap:1.5rem">
-      <div class="code">
-        <div class="code__head">.env <button class="code__copy" type="button" data-copy="#env-block">Copy</button></div>
-        <pre id="env-block"><code><span class="c-comment"># 1. token from @BotFather</span>
-BOT_TOKEN=<span class="c-str">1234567890:AA...</span>
-
-<span class="c-comment"># 2. free key from Google AI Studio</span>
-GEMINI_API_KEY=<span class="c-str">AIzaSy...</span>
-
-<span class="c-comment"># 3. your Telegram ID — send /id to the bot</span>
-OWNER_IDS=<span class="c-val">123456789</span></code></pre>
-      </div>
-
-      <div class="code">
-        <div class="code__head">terminal <button class="code__copy" type="button" data-copy="#run-block">Copy</button></div>
-        <pre id="run-block"><code><span class="c-prompt">$</span> git clone https://github.com/Zevorylian/avenor-ai-bot.git
-<span class="c-prompt">$</span> cd avenor-ai-bot
-<span class="c-prompt">$</span> pip install -r requirements.txt
-<span class="c-prompt">$</span> cp .env.example .env
-<span class="c-prompt">$</span> python bot.py</code></pre>
-      </div>
-    </div>
-
-    <div class="note" style="margin-top:1.5rem">
-      <div>
-        <strong>Is it running?</strong> Open <code>/status</code> on your deployment. It returns
-        JSON with the Python version, every package version, which environment variables are
-        present (names only) and the last error. <code>/</code> and <code>/health</code> stay two
-        bytes for keep-alive pings.
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="built-by">
-  <div class="container">
-    <div class="founder">
-      <div class="founder__mark" aria-hidden="true">DD</div>
-      <div class="founder__body">
-        <p class="eyebrow" style="margin-bottom:0.75rem"><span class="num">09</span> Built by one person</p>
-        <h2 style="font-size:clamp(1.3rem,2.4vw,1.75rem);margin-bottom:0.75rem">Deepak Danodia · Rajasthan, India</h2>
-        <p>Avenor is a one-person project: one bot file, one prompt module, one JSON store. The
-        privacy policy says the same thing the code does — there is no team, no analytics script
-        and no investor to report to.</p>
-        <blockquote>
-          "The bot can propose a change to its own source. It still cannot ship one without me
-          pressing a button — and that is the point."
-        </blockquote>
-        <div class="founder__links">
-          <a href="https://github.com/Zevorylian" rel="noopener">GitHub</a>
-          <a href="https://t.me/AvenorClub" rel="noopener">Avenor Club</a>
-          <a href="mailto:contact.officialdeepak@gmail.com">Email</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="channels">
-  <div class="container">
-    <div class="section-head">
-      <p class="eyebrow"><span class="num">10</span> Where to find it</p>
-      <h2>Three chats, three different jobs</h2>
-    </div>
-    <div class="channel-grid">
-      <a class="channel" href="https://t.me/AvenorClub" rel="noopener">
-        <span class="channel__kind">Group</span>
-        <span class="channel__name">Avenor Club</span>
-        <p>The room. Members talk, the bot talks, join welcomes land here.</p>
-        <span class="go">t.me/AvenorClub →</span>
-      </a>
-      <a class="channel" href="https://t.me/AvenorLab" rel="noopener">
-        <span class="channel__kind">Channel · source</span>
-        <span class="channel__name">Avenor Lab</span>
-        <p>Where the owner uploads his own apps and builds. The file lives here, once.</p>
-        <span class="go">t.me/AvenorLab →</span>
-      </a>
-      <a class="channel" href="https://t.me/AvenorFeed" rel="noopener">
-        <span class="channel__kind">Channel · noticeboard</span>
-        <span class="channel__name">Avenor Feed</span>
-        <p>One notice per Lab upload, written from the file that was actually posted.</p>
-        <span class="go">t.me/AvenorFeed →</span>
-      </a>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="faq">
-  <div class="container">
-    <div class="section-head">
-      <p class="eyebrow"><span class="num">11</span> Questions</p>
-      <h2>Straight answers</h2>
+<section>
+  <div class="wrap">
+    <div class="head">
+      <span class="label">Questions</span>
+      <h2>Four answers.</h2>
     </div>
     <div class="faq">
       <details>
-        <summary>How is this different from the big hosted bots?</summary>
-        <div class="faq__body">A hosted bot is someone else's server between you and the model: the
-        operator can read what you send, sets the price, and decides what is logged. Avenor runs on
-        a machine you control, keeps memory in one file you can open, and has no billing or ad code.
-        The trade is honest — you run it, so you also fix it.</div>
+        <summary>Is it free?</summary>
+        <div class="a">Yes. MIT licence. A free Gemini key runs it; hosting is the only cost, and a
+        free instance works for testing.</div>
       </details>
       <details>
-        <summary>Do I need a paid API key?</summary>
-        <div class="faq__body">No. A free Gemini key from Google AI Studio is enough to start, and
-        Groq's free tier is an optional second provider when Gemini is rate-limited. The default
-        model chain is ordered by real free-tier quota, cheapest and roomiest first.</div>
-      </details>
-      <details>
-        <summary>Do I have to use commands?</summary>
-        <div class="faq__body">No. Plain language is the supported path: "kal 5 baje yaad dilana"
-        sets a reminder, "3 file banao: html, css, js" produces three files, "kya yaad hai mujhe"
-        shows what is stored. Ten commands are published; the rest live behind <code>/menu</code>.</div>
+        <summary>Do I need commands?</summary>
+        <div class="a">No. Plain sentences work: "kal 5 baje yaad dilana", "3 file banao". Ten
+        commands exist; the rest sit behind <code>/menu</code>.</div>
       </details>
       <details>
         <summary>Where does my data go?</summary>
-        <div class="faq__body">Memory lives in one JSON file on the machine you run. Message text
-        goes to the AI provider to produce the answer, and no AI model is trained on your messages.
-        <code>/forget</code> deletes everything stored about you. Full detail is in the
-        <a href="privacy.html">privacy policy</a>.</div>
+        <div class="a">Memory stays on your machine. Message text goes to the AI provider to make
+        the reply. No model trains on it. <code>/forget</code> deletes everything.</div>
       </details>
       <details>
-        <summary>Can it really change its own code?</summary>
-        <div class="faq__body">It can propose one hunk at a time, from a fixed allowlist of files,
-        with a diff you approve. Nothing is written unless it validates, compiles and you press
-        Apply. <code>/brain</code> shows what it learned from its own failures — de-identified.</div>
-      </details>
-      <details>
-        <summary>Does it work on Discord too?</summary>
-        <div class="faq__body">Yes, optionally and in the same process. Slash commands:
-        <code>/ask</code>, <code>/image</code>, <code>/research</code>, <code>/remind</code>,
-        <code>/reminders</code>, plus <code>/join</code> and <code>/speak</code> when voice is on.
-        Channel behaviour is controlled by three explicit lists, so the bot is never mysteriously
-        silent.</div>
-      </details>
-      <details>
-        <summary>What if the free tier runs out mid-answer?</summary>
-        <div class="faq__body">The chain drops the model that failed and tries the next one; if the
-        whole chain is exhausted it walks again from the first model, because a rate limit is per
-        minute. When everything is busy the reply says so in one line instead of inventing an
-        answer.</div>
+        <summary>Can it change its own code?</summary>
+        <div class="a">It can propose one change, from four allowed files, with a diff. Nothing is
+        written until you press Apply.</div>
       </details>
     </div>
   </div>
 </section>
 
-<section class="section section--tight">
-  <div class="container">
-    <div class="cta">
-      <h2>Talk to it before you host it</h2>
-      <p>@AvenorAIBot is running now. Send it a question, a link or a photo — no command needed.
-      If you would rather own the whole thing, the source is one clone away.</p>
-      <div class="cta__actions">
-        <a class="btn btn--primary" href="https://t.me/AvenorAIBot?start=web_cta" rel="noopener">Open @AvenorAIBot <span class="arrow" aria-hidden="true">→</span></a>
-        <a class="btn" href="https://github.com/Zevorylian/avenor-ai-bot" rel="noopener">View the source</a>
-        <a class="btn btn--ghost" href="docs.html">Setup guide</a>
-      </div>
+<section class="cta">
+  <div class="wrap">
+    <h2>Try it before you host it.</h2>
+    <p>@AvenorAIBot is running. Send a question, a link, or a photo.</p>
+    <div class="cta__actions">
+      <a class="btn btn--accent" href="https://t.me/AvenorAIBot?start=web_cta" rel="noopener">Open bot <span class="arw" aria-hidden="true">→</span></a>
+      <a class="btn" href="https://github.com/Zevorylian/avenor-ai-bot" rel="noopener">Source</a>
     </div>
+    <p class="small" style="margin-top:1.5rem">
+      Also here: <a href="https://t.me/AvenorClub" rel="noopener" style="text-decoration:underline">Club</a> ·
+      <a href="https://t.me/AvenorLab" rel="noopener" style="text-decoration:underline">Lab</a> ·
+      <a href="https://t.me/AvenorFeed" rel="noopener" style="text-decoration:underline">Feed</a>
+    </p>
   </div>
 </section>
-
-<div class="sticky-cta" aria-hidden="false">
-  <a class="btn btn--primary" href="https://t.me/AvenorAIBot?start=web_sticky" rel="noopener">Open @AvenorAIBot <span class="arrow" aria-hidden="true">→</span></a>
-</div>
 </main>
-<footer class="footer">
-  <div class="container">
-    <div class="footer__grid">
-      <div class="footer__brand">
-        <a class="brand" href="index.html" aria-label="Avenor — home">
-          <svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-  <rect x="1" y="1" width="30" height="30" rx="8" stroke="currentColor" stroke-opacity=".28"/>
-  <path d="M10 22.5 16 8l6 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M12.9 18.4h6.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-  <circle cx="24.5" cy="8.5" r="2.2" fill="#3ae3a5"/>
-</svg>
-          <span class="brand__name">Avenor<span class="brand__dot">.</span></span>
-        </a>
-        <p>A self-hosted AI assistant for Telegram and Discord. Reads the live web, builds real
-        files, and improves its own source — with the owner approving every change.</p>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <a class="brand" href="index.html">Avenor<span>.</span></a>
+        <p>A self-hosted assistant for Telegram. It reads links, writes files, keeps one memory file. MIT.</p>
       </div>
       <div>
-        <p class="footer__title">Product</p>
+        <p class="label">Pages</p>
         <ul>
           <li><a href="features.html">Features</a></li>
-          <li><a href="commands.html">Commands</a></li>
-          <li><a href="docs.html">Setup &amp; docs</a></li>
-          <li><a href="https://t.me/AvenorAIBot" rel="noopener">Open @AvenorAIBot</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
         </ul>
       </div>
       <div>
-        <p class="footer__title">Community</p>
+        <p class="label">Elsewhere</p>
         <ul>
+          <li><a href="https://t.me/AvenorAIBot" rel="noopener">@AvenorAIBot</a></li>
           <li><a href="https://t.me/AvenorClub" rel="noopener">Avenor Club</a></li>
-          <li><a href="https://t.me/AvenorLab" rel="noopener">Avenor Lab</a></li>
-          <li><a href="https://t.me/AvenorFeed" rel="noopener">Avenor Feed</a></li>
-          <li><a href="https://github.com/Zevorylian/avenor-ai-bot" rel="noopener">Source code</a></li>
-        </ul>
-      </div>
-      <div>
-        <p class="footer__title">Legal</p>
-        <ul>
-          <li><a href="privacy.html">Privacy policy</a></li>
-          <li><a href="terms.html">Terms of service</a></li>
-          <li><a href="mailto:contact.officialdeepak@gmail.com">Contact</a></li>
-          <li><a href="https://github.com/Zevorylian/avenor-ai-bot/blob/main/LICENSE" rel="noopener">MIT licence</a></li>
+          <li><a href="https://github.com/Zevorylian/avenor-ai-bot" rel="noopener">Source</a></li>
         </ul>
       </div>
     </div>
-    <div class="footer__bottom">
-      <span>© 2026 Deepak Danodia · Avenor is not affiliated with Telegram or Discord.</span>
-      <span class="stamp" data-build="2026.12.05">build 2026.12.05</span>
+    <div class="foot__bottom">
+      <span>© 2026 Deepak Danodia · Not affiliated with Telegram.</span>
+      <span>build 2026.12.05</span>
     </div>
   </div>
 </footer>
-<script src="assets/js/main.js?v=1" defer></script>
+<script src="assets/js/main.js?v=3" defer></script>
 </body>
 </html>

@@ -1,83 +1,40 @@
 # Avenor — website
 
-The marketing and documentation site for **Avenor**, the self-hosted AI assistant for Telegram and
-Discord. Plain HTML, CSS and JavaScript: no build step, no framework, no `node_modules`.
+Static site for Avenor, the self-hosted Telegram assistant. Plain HTML, CSS and JavaScript.
+No build step, no framework.
 
 ```
-.
-├── index.html          Home
-├── features.html       Every capability, with the fallback chain behind it
-├── commands.html       Command reference (searchable, filterable)
-├── docs.html           Setup, configuration, deploy, troubleshooting
-├── privacy.html        Privacy policy
-├── terms.html          Terms of service
-├── 404.html            Not found
-├── netlify.toml        Headers, caching, pretty URLs
-├── _redirects          Short URLs: /docs, /commands, /telegram, /github …
-├── robots.txt
-├── sitemap.xml
-└── assets/
-    ├── css/main.css    Design tokens + every component (one file, hand-written)
-    ├── js/main.js      Nav, menu, copy buttons, command search, TOC scroll-spy
-    ├── fonts/          JetBrains Mono + IBM Plex Sans (self-hosted woff2)
-    └── img/            Logo, favicon, apple-touch-icon, Open Graph card
+index.html      Home
+features.html   What it does
+privacy.html    Privacy policy
+terms.html      Terms of service
+404.html        Not found
+assets/         css, js, font, logo, share card
+netlify.toml    Headers, pretty URLs
+_redirects      Clean URLs, short links
 ```
 
-## Deploy on Netlify
+## Deploy
 
-**Option A — connect the repository (recommended)**
+Netlify → Import from GitHub → this repository.
 
-1. Netlify → *Add new site* → *Import an existing project* → GitHub → `Zevorylian/Avenor`.
-2. Build command: **leave empty**. Publish directory: **`.`** (the repository root).
-3. Deploy. Every push to `main` redeploys.
+- Build command: **empty**
+- Publish directory: **`.`**
 
-`netlify.toml` already sets `publish = "."` and a blank build command, so the defaults are correct.
+## Change after the first deploy
 
-**Option B — drag and drop**
-
-Drag this folder onto <https://app.netlify.com/drop>.
-
-## One thing to change after the first deploy
-
-The canonical URL, Open Graph URL and sitemap all point at a placeholder domain,
-`https://avenor.netlify.app`. After Netlify gives you the real subdomain (or you attach a custom
-domain), replace it in:
-
-- `sitemap.xml` and `robots.txt`
-- the `SITE_URL` constant in the page `<head>` blocks — it appears in `<link rel="canonical">` and
-  `<meta property="og:url">` on every page
-
-Then bump the `?v=` on `main.css` and `main.js` in each page so browsers pick up the change.
-
-## Editing
-
-- **Design tokens** — colours, spacing, type, radii — are the `:root` block at the top of
-  `assets/css/main.css`. Change a token, not a component.
-- **Shared shell** (nav + footer) is duplicated in every page on purpose: it keeps the site static,
-  indexable and free of JavaScript-only rendering.
-- **Add a page** — copy `404.html`, change the `<!--meta … -->` block at the top, and add the file to
-  `sitemap.xml`.
+The canonical URL, share image URL and sitemap use the placeholder
+`https://avenor.netlify.app`. Replace it in `sitemap.xml`, `robots.txt`, and the
+`canonical` / `og:url` tags in each page once Netlify gives you the real domain.
 
 ## Brand
 
-| Token | Value | Use |
-|---|---|---|
-| Ink | `#070a11` | Page background |
-| Signal | `#3ae3a5` | Primary accent, CTA, "running" states |
-| Iris | `#7b8cff` | Secondary accent, user-side chat bubbles |
-| Text | `#e9eef7` | Body copy |
-| Muted | `#9aa7bc` | Secondary copy |
+| Token | Hex | RGB | HSL |
+|---|---|---|---|
+| Bone | `#f4f1ea` | 244, 241, 234 | 44, 26%, 94% |
+| Ink | `#1f1815` | 31, 24, 21 | 17, 19%, 10% |
+| Oxblood | `#8c2f39` | 140, 47, 57 | 355, 50%, 37% |
 
-Type: **JetBrains Mono** for headings, labels and code; **IBM Plex Sans** for body copy. Both are
-self-hosted, variable-weight woff2, subset to Latin.
+Type: Instrument Sans, one family, self-hosted.
 
-## Accessibility
-
-Skip link, visible focus rings, 44px minimum tap targets, `aria-expanded` on the mobile menu,
-labelled search input, `aria-pressed` filter chips, `prefers-reduced-motion` respected, and contrast
-checked against the dark surface.
-
-## Licence
-
-The website content and code are MIT, matching the bot. Avenor is not affiliated with Telegram or
-Discord.
+Licence: MIT.
