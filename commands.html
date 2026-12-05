@@ -1,0 +1,404 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Commands — Avenor AI</title>
+<meta name="description" content="The ten published Avenor commands, the owner commands, the Discord slash commands, and the plain sentences that replace everything else.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://avenor.netlify.app/commands.html">
+<meta name="theme-color" content="#070a11">
+<meta name="author" content="Deepak Danodia">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Avenor">
+<meta property="og:title" content="Commands — Avenor AI">
+<meta property="og:description" content="The ten published Avenor commands, the owner commands, the Discord slash commands, and the plain sentences that replace everything else.">
+<meta property="og:url" content="https://avenor.netlify.app/commands.html">
+<meta property="og:image" content="https://avenor.netlify.app/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Commands — Avenor AI">
+<meta name="twitter:description" content="The ten published Avenor commands, the owner commands, the Discord slash commands, and the plain sentences that replace everything else.">
+<meta name="twitter:image" content="https://avenor.netlify.app/assets/img/og.png">
+
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/ibm-plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/main.css?v=1">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Avenor AI",
+  "applicationCategory": "BusinessApplication",
+  "operatingSystem": "Linux, macOS, Windows",
+  "description": "The ten published Avenor commands, the owner commands, the Discord slash commands, and the plain sentences that replace everything else.",
+  "url": "https://avenor.netlify.app/",
+  "license": "https://opensource.org/licenses/MIT",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+  "author": { "@type": "Person", "name": "Deepak Danodia", "url": "https://github.com/Zevorylian" },
+  "sameAs": ["https://t.me/AvenorAIBot", "https://github.com/Zevorylian/avenor-ai-bot"]
+}
+</script>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <div class="nav__inner">
+    <a class="brand" href="index.html" aria-label="Avenor — home">
+      <svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <rect x="1" y="1" width="30" height="30" rx="8" stroke="currentColor" stroke-opacity=".28"/>
+  <path d="M10 22.5 16 8l6 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12.9 18.4h6.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="24.5" cy="8.5" r="2.2" fill="#3ae3a5"/>
+</svg>
+      <span class="brand__name">Avenor<span class="brand__dot">.</span></span>
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Menu">
+      <span></span>
+    </button>
+    <nav class="nav__links" id="nav-links" aria-label="Primary">
+      <a class="nav__link" href="index.html">Home</a><a class="nav__link" href="features.html">Features</a><a class="nav__link" href="commands.html" aria-current="page">Commands</a><a class="nav__link" href="docs.html">Docs</a><a class="btn btn--primary btn--sm nav__cta" href="https://t.me/AvenorAIBot" rel="noopener">Open the bot</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-head">
+  <div class="container">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep">/</span><span>Commands</span></nav>
+    <h1>Ten commands. Then just talk.</h1>
+    <p class="lead">
+      A command list past ten stops being a menu and becomes a wall of text. So the published list
+      is short on purpose — everything else is a button inside <code>/menu</code>, or a plain
+      sentence. The old handlers still work if you type them; they are simply not published.
+    </p>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container" data-explorer>
+    <div class="toolbar">
+      <div class="search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <label for="cmd-search" class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Search commands</label>
+        <input id="cmd-search" type="search" placeholder="Search — e.g. forget, voice, improve" data-search autocomplete="off">
+      </div>
+      <div class="filters" role="group" aria-label="Filter by category">
+        <button class="chip" type="button" data-filter="all" aria-pressed="true">All</button>
+        <button class="chip" type="button" data-filter="core" aria-pressed="false">Core</button>
+        <button class="chip" type="button" data-filter="memory" aria-pressed="false">Memory</button>
+        <button class="chip" type="button" data-filter="media" aria-pressed="false">Media</button>
+        <button class="chip" type="button" data-filter="group" aria-pressed="false">Groups</button>
+        <button class="chip" type="button" data-filter="owner" aria-pressed="false">Owner</button>
+        <button class="chip" type="button" data-filter="discord" aria-pressed="false">Discord</button>
+      </div>
+    </div>
+
+    <div class="cmd-list">
+      <div class="cmd" data-cat="core">
+        <span class="cmd__name">/start</span>
+        <span class="cmd__desc">Opens the bot and the main menu.</span>
+        <span class="cmd__tag">Everyone</span>
+      </div>
+      <div class="cmd" data-cat="core">
+        <span class="cmd__name">/menu</span>
+        <span class="cmd__desc">Everything, as buttons — the discoverable path to every feature.</span>
+        <span class="cmd__tag">Everyone</span>
+      </div>
+      <div class="cmd" data-cat="core">
+        <span class="cmd__name">/help</span>
+        <span class="cmd__desc">How to use it with no commands at all, plus the few worth knowing.</span>
+        <span class="cmd__tag">Everyone</span>
+      </div>
+      <div class="cmd" data-cat="core">
+        <span class="cmd__name">/skills</span>
+        <span class="cmd__desc">What it can do, generated from the capability list in the code — so it cannot drift from reality.</span>
+        <span class="cmd__tag">Everyone</span>
+      </div>
+      <div class="cmd" data-cat="memory">
+        <span class="cmd__name">/memory</span>
+        <span class="cmd__desc">Shows exactly what is stored about you: name, language, notes, projects.</span>
+        <span class="cmd__tag">Everyone</span>
+      </div>
+      <div class="cmd" data-cat="memory">
+        <span class="cmd__name">/reminders</span>
+        <span class="cmd__desc">Your pending reminders, with the times they will fire.</span>
+        <span class="cmd__tag">Everyone</span>
+      </div>
+      <div class="cmd" data-cat="memory">
+        <span class="cmd__name">/forget</span>
+        <span class="cmd__desc">Deletes everything stored about you in one step. No retention copy.</span>
+        <span class="cmd__tag">Everyone</span>
+      </div>
+      <div class="cmd" data-cat="core">
+        <span class="cmd__name">/privacy</span>
+        <span class="cmd__desc">What is stored, where it goes, and the two data switches you can turn off.</span>
+        <span class="cmd__tag">Everyone</span>
+      </div>
+      <div class="cmd" data-cat="core">
+        <span class="cmd__name">/id</span>
+        <span class="cmd__desc">Your Telegram ID and chat ID — the number that goes into <code>OWNER_IDS</code>.</span>
+        <span class="cmd__tag">Everyone</span>
+      </div>
+      <div class="cmd" data-cat="media">
+        <span class="cmd__name">/voice</span>
+        <span class="cmd__desc">Turns voice replies on or off. The text is still sent alongside by default.</span>
+        <span class="cmd__tag">Everyone</span>
+      </div>
+
+      <div class="cmd" data-cat="media">
+        <span class="cmd__name">/image</span>
+        <span class="cmd__desc">Creates an image from a description — <code>/image a neon city at night</code>.</span>
+        <span class="cmd__tag">In /menu</span>
+      </div>
+      <div class="cmd" data-cat="media">
+        <span class="cmd__name">/research</span>
+        <span class="cmd__desc">Searches the web and answers from what came back, with the sources named.</span>
+        <span class="cmd__tag">In /menu</span>
+      </div>
+      <div class="cmd" data-cat="media">
+        <span class="cmd__name">/feed</span>
+        <span class="cmd__desc">Follows an RSS or Atom feed: <code>/feed https://example.com/rss</code>.</span>
+        <span class="cmd__tag">In /menu</span>
+      </div>
+      <div class="cmd" data-cat="media">
+        <span class="cmd__name">/papers</span>
+        <span class="cmd__desc">arXiv search — recent papers on a topic, with links.</span>
+        <span class="cmd__tag">In /menu</span>
+      </div>
+      <div class="cmd" data-cat="media">
+        <span class="cmd__name">/define</span>
+        <span class="cmd__desc">A dictionary meaning, with the part of speech and an example.</span>
+        <span class="cmd__tag">In /menu</span>
+      </div>
+      <div class="cmd" data-cat="media">
+        <span class="cmd__name">/holiday</span>
+        <span class="cmd__desc">Public holidays for a country or region.</span>
+        <span class="cmd__tag">In /menu</span>
+      </div>
+      <div class="cmd" data-cat="media">
+        <span class="cmd__name">/setvoice</span>
+        <span class="cmd__desc">Changes the voice. Thirty prebuilt voices; hear one first with <code>/voicepreview</code>.</span>
+        <span class="cmd__tag">In /menu</span>
+      </div>
+      <div class="cmd" data-cat="media">
+        <span class="cmd__name">/voicemessage</span>
+        <span class="cmd__desc">Speaks a specific text as a voice note instead of a chat reply.</span>
+        <span class="cmd__tag">In /menu</span>
+      </div>
+
+      <div class="cmd" data-cat="group">
+        <span class="cmd__name">/rules</span>
+        <span class="cmd__desc">Posts and pins the group rules.</span>
+        <span class="cmd__tag">Group</span>
+      </div>
+      <div class="cmd" data-cat="group">
+        <span class="cmd__name">/welcome</span>
+        <span class="cmd__desc">Sends the join welcome card to an eligible group. Never to a channel — a welcome there is spam for every subscriber.</span>
+        <span class="cmd__tag">Group</span>
+      </div>
+      <div class="cmd" data-cat="group">
+        <span class="cmd__name">/setup</span>
+        <span class="cmd__desc">Checks the group setup: what the bot can post, where, and what is missing.</span>
+        <span class="cmd__tag">Group</span>
+      </div>
+      <div class="cmd" data-cat="group">
+        <span class="cmd__name">/channels</span>
+        <span class="cmd__desc">The three Avenor chats, their links, and what happens in each.</span>
+        <span class="cmd__tag">Group</span>
+      </div>
+      <div class="cmd" data-cat="group">
+        <span class="cmd__name">/safety</span>
+        <span class="cmd__desc">The moderation rules and the most recent blocks.</span>
+        <span class="cmd__tag">Group</span>
+      </div>
+      <div class="cmd" data-cat="group">
+        <span class="cmd__name">/contact</span>
+        <span class="cmd__desc">Passes a message to the owner for you.</span>
+        <span class="cmd__tag">Group</span>
+      </div>
+      <div class="cmd" data-cat="group">
+        <span class="cmd__name">/members</span>
+        <span class="cmd__desc">Member count and a short summary of who is in the group.</span>
+        <span class="cmd__tag">Group</span>
+      </div>
+
+      <div class="cmd" data-cat="owner">
+        <span class="cmd__name">/brain</span>
+        <span class="cmd__desc">The failures it recorded about its own behaviour, and whether self-improvement is currently on.</span>
+        <span class="cmd__tag">Owner</span>
+      </div>
+      <div class="cmd" data-cat="owner">
+        <span class="cmd__name">/improve</span>
+        <span class="cmd__desc">Turns a recorded failure into one surgical code change, with a diff and an Apply button. <code>/improve on</code> and <code>/improve off</code> override the setting for the current run.</span>
+        <span class="cmd__tag">Owner</span>
+      </div>
+      <div class="cmd" data-cat="owner">
+        <span class="cmd__name">/diag</span>
+        <span class="cmd__desc">Live diagnostics: which models answer right now, which packages are missing, and the exact <code>GEMINI_MODELS=</code> line to paste once you have pruned the dead ones.</span>
+        <span class="cmd__tag">Owner</span>
+      </div>
+      <div class="cmd" data-cat="owner">
+        <span class="cmd__name">/voicecreate</span>
+        <span class="cmd__desc">Designs a custom voice. <code>/voicelist</code> and <code>/voicefind</code> manage and search them.</span>
+        <span class="cmd__tag">Owner</span>
+      </div>
+      <div class="cmd" data-cat="owner">
+        <span class="cmd__name">/nudge</span>
+        <span class="cmd__desc">Posts the Lab nudge immediately, and prints the exact Telegram error if it fails.</span>
+        <span class="cmd__tag">Owner</span>
+      </div>
+
+      <div class="cmd" data-cat="discord">
+        <span class="cmd__name">/ask</span>
+        <span class="cmd__desc">Ask Avenor anything, in a Discord channel.</span>
+        <span class="cmd__tag">Discord</span>
+      </div>
+      <div class="cmd" data-cat="discord">
+        <span class="cmd__name">/image</span>
+        <span class="cmd__desc">Draw an image from a description.</span>
+        <span class="cmd__tag">Discord</span>
+      </div>
+      <div class="cmd" data-cat="discord">
+        <span class="cmd__name">/research</span>
+        <span class="cmd__desc">Search the web and summarise the answer.</span>
+        <span class="cmd__tag">Discord</span>
+      </div>
+      <div class="cmd" data-cat="discord">
+        <span class="cmd__name">/remind</span>
+        <span class="cmd__desc">Set a reminder — <code>/remind 30m | drink water</code>.</span>
+        <span class="cmd__tag">Discord</span>
+      </div>
+      <div class="cmd" data-cat="discord">
+        <span class="cmd__name">/join · /speak</span>
+        <span class="cmd__desc">Join your voice channel, and say something in it. Voice walks in by itself when someone joins <code>avenor-live</code>.</span>
+        <span class="cmd__tag">Discord</span>
+      </div>
+    </div>
+
+    <div class="cmd-empty" data-empty hidden>No command matches that. Try a plain sentence instead — it probably works.</div>
+  </div>
+</section>
+
+<section class="section" id="no-commands">
+  <div class="container">
+    <p class="eyebrow"><span class="num">01</span> No command needed</p>
+    <h2 style="margin-bottom:1rem">The supported path is a sentence</h2>
+    <p class="lead" style="margin-bottom:2.5rem">
+      The intent comes from the message. These are the examples the bot itself documents in
+      <code>/help</code>.
+    </p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>You say</th><th>What happens</th></tr></thead>
+        <tbody>
+          <tr><td><code>kal 5 baje yaad dilana</code></td><td>A reminder is set. If the model forgets to tag it, the code sets it anyway.</td></tr>
+          <tr><td><code>3 file banao: html, css, js</code></td><td>Three real files, delivered as one album.</td></tr>
+          <tr><td><code>ek image banao — a neon city at night</code></td><td>An image, generated and sent.</td></tr>
+          <tr><td><code>kya yaad hai mujhe</code></td><td>What it remembers about you, in plain words.</td></tr>
+          <tr><td><code>mera data use mat karo</code></td><td>Both data switches turn off.</td></tr>
+          <tr><td><code>mujhe Frankenstein chahiye</code></td><td>A public-domain book, rebuilt as one clean PDF.</td></tr>
+          <tr><td>A photo, a voice note, a PDF or a link</td><td>It is read before anything is written back.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note" style="margin-top:1.5rem">
+      <div><strong>Why so few commands?</strong> Telegram's own guidelines say bots overuse the
+      command input. The list is written to every command scope on every start, so a stale
+      per-chat list from an older build cannot survive a deploy. <code>/diag</code> re-publishes it
+      on demand.</div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="channel-rules">
+  <div class="container">
+    <p class="eyebrow"><span class="num">02</span> Discord channels</p>
+    <h2 style="margin-bottom:1rem">Three lists, no guessing</h2>
+    <p class="lead" style="margin-bottom:2rem">A channel in none of the lists answers freely, so
+    the bot is never mysteriously silent.</p>
+
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>List</th><th>Behaviour</th><th>Default channels</th></tr></thead>
+        <tbody>
+          <tr><td><code>DISCORD_AUTO_CHANNELS</code></td><td>Answers every message — no mention, no command</td><td>ai-chat, research-lab, image-studio, file-desk, coding-lab, voice-lab, voice-control, tile-desk, ask-avenor, bot-testing</td></tr>
+          <tr><td><code>DISCORD_MENTION_CHANNELS</code></td><td>Answers only on @Avenor or <code>/ask</code></td><td>general, suggestions, bug-reports, introductions, showcase, how-to-use-avenor, memory-guide, announcements, welcome</td></tr>
+          <tr><td><code>DISCORD_IGNORE_CHANNELS</code></td><td>Never answers, not even when mentioned</td><td>admin, admin-room, mod-log, bot-logs, logs, rules</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="container">
+    <div class="cta">
+      <h2>Try one now</h2>
+      <p>Send <code>/menu</code> and tap anything, or skip the menu entirely and type a sentence.</p>
+      <div class="cta__actions">
+        <a class="btn btn--primary" href="https://t.me/AvenorAIBot" rel="noopener">Open @AvenorAIBot <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn" href="docs.html">Setup guide</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <a class="brand" href="index.html" aria-label="Avenor — home">
+          <svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+  <rect x="1" y="1" width="30" height="30" rx="8" stroke="currentColor" stroke-opacity=".28"/>
+  <path d="M10 22.5 16 8l6 14.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M12.9 18.4h6.2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+  <circle cx="24.5" cy="8.5" r="2.2" fill="#3ae3a5"/>
+</svg>
+          <span class="brand__name">Avenor<span class="brand__dot">.</span></span>
+        </a>
+        <p>A self-hosted AI assistant for Telegram and Discord. Reads the live web, builds real
+        files, and improves its own source — with the owner approving every change.</p>
+      </div>
+      <div>
+        <h4>Product</h4>
+        <ul>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="commands.html">Commands</a></li>
+          <li><a href="docs.html">Setup &amp; docs</a></li>
+          <li><a href="https://t.me/AvenorAIBot" rel="noopener">Open @AvenorAIBot</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Community</h4>
+        <ul>
+          <li><a href="https://t.me/AvenorClub" rel="noopener">Avenor Club</a></li>
+          <li><a href="https://t.me/AvenorLab" rel="noopener">Avenor Lab</a></li>
+          <li><a href="https://t.me/AvenorFeed" rel="noopener">Avenor Feed</a></li>
+          <li><a href="https://github.com/Zevorylian/avenor-ai-bot" rel="noopener">Source code</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="privacy.html">Privacy policy</a></li>
+          <li><a href="terms.html">Terms of service</a></li>
+          <li><a href="mailto:contact.officialdeepak@gmail.com">Contact</a></li>
+          <li><a href="https://github.com/Zevorylian/avenor-ai-bot/blob/main/LICENSE" rel="noopener">MIT licence</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 Deepak Danodia · Avenor is not affiliated with Telegram or Discord.</span>
+      <span class="stamp" data-build="2026.12.05">build 2026.12.05</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/main.js?v=1" defer></script>
+</body>
+</html>

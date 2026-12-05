@@ -1,0 +1,10 @@
+# Short, stable URLs. Netlify serves the .html files directly; these keep the
+# links people already share working.
+/home            /index.html        200
+/features        /features.html     200
+/commands        /commands.html     200
+/docs            /docs.html         200
+/privacy         /privacy.html      200
+/terms           /terms.html        200
+/telegram        https://t.me/AvenorAIBot          302
+/github          https://github.com/Zevorylian/avenor-ai-bot  302
