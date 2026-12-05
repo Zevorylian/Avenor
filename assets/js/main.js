@@ -63,18 +63,24 @@
           btn.classList.remove("is-done");
         }, 1600);
       };
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(text).then(done, function () {});
-      } else {
+      var legacyCopy = function () {
         var ta = document.createElement("textarea");
         ta.value = text;
         ta.setAttribute("readonly", "");
         ta.style.position = "fixed";
+        ta.style.top = "-1000px";
         ta.style.opacity = "0";
         document.body.appendChild(ta);
         ta.select();
-        try { document.execCommand("copy"); done(); } catch (err) {}
+        var ok = false;
+        try { ok = document.execCommand("copy"); } catch (err) { ok = false; }
         document.body.removeChild(ta);
+        if (ok) done();
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, legacyCopy);
+      } else {
+        legacyCopy();
       }
     });
   });
