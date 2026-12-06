@@ -1,5 +1,17 @@
 # Changelog
 
+## 7 December 2026
+
+- Brand mark replaced with the supplied artwork: ivory `#F7F3E8` tile, flat
+  black `#0B0B0E` flame, eyes and smile cut out in ivory. The purple gradient
+  mark is gone.
+- Favicon, 192 and 512 icons, apple touch icon and the share card regenerated
+  from the new mark.
+- The hero mark reduced to 84–124px so it supports the headline instead of
+  competing with it; the mark takes the system's 4px and 8px radii.
+- Fixed the share card: its font path was relative to the wrong folder, so the
+  card was rendering in a fallback serif instead of Instrument Sans.
+
 ## 6 December 2026, late night
 
 Looked at full-page screenshots instead of only measuring. Four things made the
