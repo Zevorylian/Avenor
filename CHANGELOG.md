@@ -1,5 +1,19 @@
 # Changelog
 
+## 7 December 2026, audit pass
+
+Line-by-line pass over every file.
+
+- Terminology: the navigation item said "Self-hosted" while the page, its title
+  and the footer said "Self-hosting". All 28 label occurrences now read
+  "Self-hosting"; "self-hosted" stays only as an adjective for a deployment.
+- Checked and found clean: no duplicate ids, no duplicate class attributes, no
+  broken anchors, no empty hrefs, no buttons without a type, no images without
+  alt, no repeated properties inside a CSS rule, no unused classes beyond the
+  two false positives, no stale references to removed pages.
+- CSS selectors that appear twice are the base rule plus its media-query
+  override; that is intended, not duplication.
+
 ## 7 December 2026, fork workflow
 
 - Self-hosting page gains a "Make it yours" section: fork the repository, fill
