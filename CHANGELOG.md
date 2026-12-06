@@ -1,5 +1,24 @@
 # Changelog
 
+## 6 December 2026, late night
+
+Looked at full-page screenshots instead of only measuring. Four things made the
+site feel flat:
+
+- the hero had no visual anchor, so the right half of a 1440 screen was empty
+- every section used the same background, so the page read as one grey wall
+- section headings were 27px against a 58px hero, so they did not read as landmarks
+- the features page was a 4,000px single column of identical definition lists
+
+Changes:
+
+- hero is a two-column grid with the flame mark at the right edge; the text keeps
+  a 46-character measure instead of 38
+- alternate sections use the raised surface as a band, breaking the wall
+- section headings raised to `clamp(1.5rem, 2.6vw, 2rem)`
+- section padding reduced; the page was airy-empty rather than spacious
+- feature lists run in two columns above 860px, halving the scroll
+
 ## 6 December 2026, night
 
 - Fixed the page container. `.wrap.col` was capping the container itself at the
