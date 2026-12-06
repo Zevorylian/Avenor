@@ -20,6 +20,17 @@
   --line:    rgba(243, 239, 248, 0.14);
   --line-2:  rgba(243, 239, 248, 0.07);
 
+  /* states */
+  --ok:      #5fd6a4;
+  --warn:    #f0b459;
+  --danger:  #ff6b6b;
+  --focus:   #e290f8;
+
+  /* shape and motion */
+  --r-sm: 2px;
+  --r-md: 3px;
+  --dur:  0.16s;
+
   --sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
@@ -59,6 +70,8 @@ p:last-child { margin-bottom: 0; }
 }
 .skip:focus { left: 1rem; top: 1rem; }
 
+.sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
 /* ---------- Type ---------- */
 h1, h2, h3 { margin: 0; font-weight: 600; letter-spacing: -0.04em; }
 h1 { font-size: clamp(2.1rem, 5vw, 3.1rem); line-height: 1.02; }
@@ -91,12 +104,16 @@ section.tight { padding-block: clamp(1.75rem, 3.5vw, 2.75rem); }
 }
 .nav.stuck { border-bottom-color: var(--line-2); }
 .nav__in { display: flex; align-items: center; min-height: 62px; gap: 1.25rem; }
-.brand { display: inline-flex; align-items: center; font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.025em; }
+.brand { display: inline-flex; align-items: center; min-height: 44px; font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.025em; }
 .brand .mascot { width: 24px; height: 24px; margin-right: 0.5rem; flex: none; }
 .brand i { font-style: normal; color: var(--pink); }
 
 .nav__links { display: flex; align-items: center; gap: 1.4rem; margin-left: auto; }
-.nav__link { font-size: 0.9375rem; color: var(--muted); transition: color 0.15s var(--ease); }
+.nav__link {
+  display: inline-flex; align-items: center; min-height: 44px; padding-inline: 2px;
+  font-size: 0.9375rem; color: var(--muted);
+  transition: color var(--dur) var(--ease);
+}
 .nav__link:hover, .nav__link[aria-current="page"] { color: var(--text); }
 
 .nav__toggle {
@@ -126,18 +143,19 @@ section.tight { padding-block: clamp(1.75rem, 3.5vw, 2.75rem); }
   transition: background-color 0.15s var(--ease), border-color 0.15s var(--ease);
 }
 .btn:hover { background: var(--pink); border-color: var(--pink); }
+.btn:active { transform: translateY(1px); }
 .btn .arw { transition: transform 0.15s var(--ease); }
 .btn:hover .arw { transform: translateX(2px); }
 
 /* A text link carries the second action, so no second button. */
 .textlink {
-  display: inline-flex; align-items: center; gap: 0.4rem;
+  display: inline-flex; align-items: center; gap: 0.4rem; min-height: 44px;
   font-size: 0.9375rem; color: var(--soft);
   border-bottom: 1px solid var(--line);
-  padding-bottom: 2px;
-  transition: color 0.15s var(--ease), border-color 0.15s var(--ease);
+  transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease);
 }
 .textlink:hover { color: var(--pink); border-bottom-color: var(--pink); }
+.textlink:active { color: var(--pink); }
 
 /* ---------- Hero ---------- */
 .hero { padding-block: clamp(3rem, 7vw, 5.5rem) clamp(2.5rem, 5vw, 4rem); }
@@ -170,7 +188,7 @@ section.tight { padding-block: clamp(1.75rem, 3.5vw, 2.75rem); }
 .foot { border-top: 1px solid var(--line-2); padding-block: 1.75rem 2.25rem; }
 .foot__in { display: flex; flex-wrap: wrap; gap: 1.25rem 2.5rem; align-items: center; justify-content: space-between; }
 .foot__links { display: flex; flex-wrap: wrap; gap: 1.25rem; }
-.foot a { font-size: 0.9375rem; color: var(--muted); }
+.foot a { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9375rem; color: var(--muted); }
 .foot a:hover { color: var(--pink); }
 .foot__copy { font-size: 0.8125rem; color: var(--muted); margin-top: 1.5rem; }
 
@@ -196,14 +214,21 @@ section.tight { padding-block: clamp(1.75rem, 3.5vw, 2.75rem); }
 .prose strong { color: var(--text); font-weight: 600; }
 .prose hr { border: 0; border-top: 1px solid var(--line-2); margin: 1.75rem 0; }
 .prose blockquote { margin: 1.15rem 0; padding: 0.55rem 0 0.55rem 0.9rem; border-left: 2px solid var(--purple); color: var(--soft); font-size: 0.9375rem; }
-.prose table { width: 100%; border-collapse: collapse; margin: 0.9rem 0 1.3rem; font-size: 0.875rem; }
+.table-wrap { overflow-x: auto; margin: 0.9rem 0 1.3rem; }
+.table-wrap:focus-visible { outline: 2px solid var(--pink); outline-offset: 2px; }
+.prose table { width: 100%; border-collapse: collapse; font-size: 0.875rem; min-width: 380px; }
 .prose th, .prose td { text-align: left; padding: 0.45rem 0.55rem; border-bottom: 1px solid var(--line-2); }
 .prose th { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
 .prose td { color: var(--soft); }
 .prose code { font-family: var(--mono); font-size: 0.85em; background: rgba(243,239,248,0.08); padding: 0.1em 0.3em; border-radius: 2px; color: var(--pink); }
 
+/* ---------- Utilities (no inline styles, so the CSP stays strict) ---------- */
+.mt-s { margin-top: 0.85rem; }
+.rule-top { border-top: 1px solid var(--line-2); }
+
 /* ---------- 404 ---------- */
 .nf { padding-block: clamp(4rem, 10vw, 7rem); }
+.nf__mark { width: 92px; height: 92px; margin-bottom: 1.75rem; }
 .nf h1 { font-size: clamp(2.2rem, 8vw, 4rem); }
 .nf p { margin-top: 0.9rem; max-width: 32ch; color: var(--muted); }
 .nf__links { display: flex; flex-wrap: wrap; gap: 1.4rem; margin-top: 1.75rem; }

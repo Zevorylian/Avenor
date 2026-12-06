@@ -1,4 +1,4 @@
-/* Avenor v3 — three behaviours, nothing else. */
+/* Avenor — nav state and the mobile menu. Nothing else is needed. */
 (function () {
   "use strict";
 
@@ -26,26 +26,4 @@
     window.addEventListener("resize", function () { if (window.innerWidth > 900) set(false); });
   }
 
-  document.querySelectorAll("[data-copy]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var el = document.querySelector(btn.getAttribute("data-copy"));
-      if (!el) return;
-      var text = el.innerText.replace(/^\s*[\$>]\s*/gm, "");
-      var done = function () {
-        btn.textContent = "Copied";
-        btn.classList.add("done");
-        setTimeout(function () { btn.textContent = "Copy"; btn.classList.remove("done"); }, 1500);
-      };
-      var fallback = function () {
-        var ta = document.createElement("textarea");
-        ta.value = text; ta.setAttribute("readonly", "");
-        ta.style.position = "fixed"; ta.style.top = "-1000px";
-        document.body.appendChild(ta); ta.select();
-        try { if (document.execCommand("copy")) done(); } catch (err) {}
-        document.body.removeChild(ta);
-      };
-      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(done, fallback);
-      else fallback();
-    });
-  });
 })();

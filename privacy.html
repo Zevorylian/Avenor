@@ -8,8 +8,11 @@
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://avenor.netlify.app/privacy">
 <meta name="theme-color" content="#0e1116">
+<meta name="color-scheme" content="dark">
+<meta name="application-name" content="Avenor">
 <meta name="author" content="Deepak Danodia">
 <meta property="og:type" content="website">
+<meta property="og:locale" content="en_IN">
 <meta property="og:site_name" content="Avenor">
 <meta property="og:title" content="Privacy">
 <meta property="og:description" content="What the bot stores, where it goes, and how /forget deletes everything.">
@@ -33,7 +36,9 @@
   "@type": "SoftwareApplication",
   "name": "Avenor",
   "applicationCategory": "BusinessApplication",
-  "operatingSystem": "Linux, macOS, Windows",
+  "applicationSubCategory": "Telegram bot",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
   "description": "What the bot stores, where it goes, and how /forget deletes everything.",
   "url": "https://avenor.netlify.app/",
   "image": "https://avenor.netlify.app/assets/img/og.jpg",
@@ -45,7 +50,7 @@
 </script>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
   <defs>
     <linearGradient id="avFlame" x1="0" y1="0" x2="0" y2="1">
       <stop offset="0%" stop-color="#E290F8"/>
@@ -84,11 +89,11 @@
   <div class="wrap col">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep">/</span><span>Privacy</span></nav>
     <h1>Privacy</h1>
-    <p class="small" style="margin-top:0.85rem">Effective 29 November 2026. Deepak Danodia, Rajasthan, India.</p>
+    <p class="small mt-s">Effective 29 November 2026. Deepak Danodia, Rajasthan, India.</p>
   </div>
 </section>
 
-<section class="tight" style="border-top:1px solid var(--line-2)">
+<section class="tight rule-top">
   <div class="wrap">
     <article class="prose">
 <p><strong>Where it runs:</strong> <a href="https://t.me/AvenorAIBot">@AvenorAIBot</a> on Telegram, and on Discord where the
@@ -129,7 +134,7 @@ emergency services (112 in India) — do not wait for a bot.</p>
 <h2>3. What we store</h2>
 <p>One JSON file on the server (<code>avenor_memory.json</code>), split per user and per chat, keyed by your
 account ID on the platform you use.</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>What</th>
@@ -179,7 +184,7 @@ account ID on the platform you use.</p>
 <td>Running totals, no link to you</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>Not written to storage, ever:</strong></p>
 <ul>
 <li>The recent transcript used to follow a conversation. It sits in RAM, is trimmed as the chat goes
@@ -221,7 +226,7 @@ is the safety log in section 6, which records the ID of whoever triggered a malw
 <p>The bot is public, so anyone can add it to a group — it is not limited to the operator's own
 communities. Group admins control whether the bot is there at all, and can remove it.</p>
 <h2>5. Why we use your data, and on what legal basis</h2>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Purpose</th>
@@ -256,7 +261,7 @@ communities. Group admins control whether the bot is there at all, and can remov
 <td>Consent, through the switch</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>We do not sell personal data, we do not share it for cross-context behavioural advertising, and we
 do not use it to build advertising profiles. Under the CCPA/CPRA this means we do not "sell" or
 "share" personal information as those terms are defined, and we do not use sensitive personal
@@ -295,7 +300,7 @@ RAM for up to 15 minutes and never written to storage.</p>
 <h2>8. Who else sees your data</h2>
 <p>To answer you, the text of your message — and any image, voice note or document you attach — is
 sent to an AI provider.</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Provider</th>
@@ -325,7 +330,7 @@ sent to an AI provider.</p>
 <td>Running the service</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>Your numeric account ID is stripped from the context before anything is sent to Groq or
 Pollinations. Web lookups send your question text, never your account details, to public sources:
 DuckDuckGo, Mojeek, Wikipedia, Google News, arXiv, Yahoo Finance, Stooq, gold-api.com,
@@ -367,7 +372,7 @@ consent, which you give by messaging the bot, and you can withdraw it at any tim
 <code>/forget</code> and then not messaging again.</p>
 <h2>10. Your rights</h2>
 <p>You have them all, whichever law you are covered by. This table is the mapping.</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Right</th>
@@ -420,7 +425,7 @@ consent, which you give by messaging the bot, and you can withdraw it at any tim
 <td>§ 1798.125</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p><strong>How to use them, in order of speed:</strong></p>
 <ol>
 <li><code>/memory</code> shows what is stored about you.</li>
@@ -477,7 +482,7 @@ record of what the bot learned.</p>
 <p>We will date every version and keep the history here, so you can see what changed rather than being
 told that something did. Continued use after a change means you accept it; if you do not, stop
 messaging the bot and use <code>/forget</code>.</p>
-<table>
+<div class="table-wrap"><table>
 <thead>
 <tr>
 <th>Version</th>
@@ -497,7 +502,7 @@ messaging the bot and use <code>/forget</code>.</p>
 <td>Groups and third-party messages, the safety log, Discord and other platforms, India DPDP, free-tier provider disclosure, transfers, rights table, breach and shutdown commitments, children under DPDP, no-advertising commitment</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>The current version always lives in the repository at <code>privacy-policy.md</code>, and <code>/privacy</code> shows the
 switches and this text inside the bot, so the setting is never buried in a document nobody opens.</p>
 <h2>16. If you self-host Avenor</h2>
