@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Features</title>
-<meta name="description" content="What the bot reads, writes and keeps. Links, PDF, DOCX, YouTube, public-domain books, one memory file.">
+<title>Features · Avenor</title>
+<meta name="description" content="What Avenor does, with the status of each capability: available, platform-specific, configuration-dependent, or limited by a provider.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://avenor.netlify.app/features">
 <meta name="theme-color" content="#0e1116">
@@ -14,22 +14,22 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_IN">
 <meta property="og:site_name" content="Avenor">
-<meta property="og:title" content="Features">
-<meta property="og:description" content="What the bot reads, writes and keeps. Links, PDF, DOCX, YouTube, public-domain books, one memory file.">
+<meta property="og:title" content="Features · Avenor">
+<meta property="og:description" content="What Avenor does, with the status of each capability: available, platform-specific, configuration-dependent, or limited by a provider.">
 <meta property="og:url" content="https://avenor.netlify.app/features">
 <meta property="og:image" content="https://avenor.netlify.app/assets/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Avenor, a purple flame character">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Features">
-<meta name="twitter:description" content="What the bot reads, writes and keeps. Links, PDF, DOCX, YouTube, public-domain books, one memory file.">
+<meta name="twitter:title" content="Features · Avenor">
+<meta name="twitter:description" content="What Avenor does, with the status of each capability: available, platform-specific, configuration-dependent, or limited by a provider.">
 <meta name="twitter:image" content="https://avenor.netlify.app/assets/img/og.jpg">
-<link rel="icon" href="assets/img/favicon.svg?v=6" type="image/svg+xml">
-<link rel="icon" href="assets/img/icon-192.png?v=6" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=6">
+<link rel="icon" href="assets/img/favicon.svg?v=7" type="image/svg+xml">
+<link rel="icon" href="assets/img/icon-192.png?v=7" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=7">
 <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/main.css?v=6">
+<link rel="stylesheet" href="assets/css/main.css?v=7">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -39,12 +39,12 @@
   "applicationSubCategory": "Telegram bot",
   "operatingSystem": "Any",
   "inLanguage": "en",
-  "description": "What the bot reads, writes and keeps. Links, PDF, DOCX, YouTube, public-domain books, one memory file.",
+  "description": "What Avenor does, with the status of each capability: available, platform-specific, configuration-dependent, or limited by a provider.",
   "url": "https://avenor.netlify.app/",
   "image": "https://avenor.netlify.app/assets/img/og.jpg",
   "logo": "https://avenor.netlify.app/assets/img/icon-512.png",
   "license": "https://opensource.org/licenses/MIT",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+  "isAccessibleForFree": true,
   "author": { "@type": "Person", "name": "Deepak Danodia", "url": "https://github.com/Zevorylian" }
 }
 </script>
@@ -74,70 +74,253 @@
 <header class="nav" id="nav">
   <div class="wrap nav__in">
     <a class="brand" href="index.html" aria-label="Avenor home">
-      <svg class="mascot" aria-hidden="true"><use href="#avMark"/></svg>
+      <svg class="mark" aria-hidden="true"><use href="#avMark"/></svg>
       <span>Avenor<i>.</i></span>
     </a>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Menu"><i></i></button>
     <nav class="nav__links" id="navlinks" aria-label="Primary">
-      <a class="nav__link" href="features.html" aria-current="page">Features</a><a class="nav__link" href="privacy.html">Privacy</a><a class="nav__link" href="terms.html">Terms</a>
-      <a class="btn btn--fill nav__cta" href="https://t.me/AvenorAIBot?start=web_nav" rel="noopener">Open bot</a>
+      <a class="nav__link" href="features.html" aria-current="page">Features</a><a class="nav__link" href="hosted.html">Hosted</a><a class="nav__link" href="self-hosted.html">Self-hosted</a><a class="nav__link" href="docs.html">Docs</a><a class="nav__link" href="faq.html">FAQ</a>
+      <a class="btn nav__cta" href="https://t.me/AvenorAIBot?start=web_nav" rel="noopener">Open bot</a>
     </nav>
   </div>
 </header>
 <main id="main">
 <section class="page-head">
-  <div class="wrap col">
+  <div class="wrap wrap--content">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep">/</span><span>Features</span></nav>
-    <h1>What it reads, writes and keeps.</h1>
+    <h1 class="page-title">What it does, and what it needs</h1>
+    <p class="lede">Every capability below is in the source. Where something depends on a key, a
+    platform or a provider, it says so.</p>
   </div>
 </section>
 
 <section class="tight">
-  <div class="wrap col">
-    <dl class="index">
-      <div class="index__row"><dt>Talks</dt><dd>English, Hindi or Hinglish. It mirrors the message.</dd></div>
-      <div class="index__row"><dt>Sees</dt><dd>Photos, albums, voice notes, PDF, DOCX, XLSX, PPTX.</dd></div>
-      <div class="index__row"><dt>Reads</dt><dd>Any link, YouTube, X, Reddit, GitHub, RSS.</dd></div>
-      <div class="index__row"><dt>Writes</dt><dd>PDF, DOCX, XLSX, PPTX, CSV, JSON, SQL, HTML, CSS, JS. Six files per reply.</dd></div>
-      <div class="index__row"><dt>Finds</dt><dd>Public-domain books, 70,000 titles, rebuilt as one PDF.</dd></div>
-      <div class="index__row"><dt>Keeps</dt><dd>Name, language, notes, reminders. One file.</dd></div>
-      <div class="index__row"><dt>Guards</dt><dd>Spam scored, links and files scanned.</dd></div>
+  <div class="wrap wrap--content">
+    <h2>Conversation</h2>
+    <dl class="defs" class="mt-1">
+      <div class="defs__row">
+        <dt>Language</dt>
+        <dd>Mirrors the language and script of your message: English, Hindi or Hinglish. No
+        preamble, no "I am an AI assistant". <span class="chip chip--ok">Available</span></dd>
+      </div>
+      <div class="defs__row">
+        <dt>Context</dt>
+        <dd>Keeps the thread of the current chat, so follow-up questions work without repeating
+        yourself. <span class="chip chip--ok">Available</span></dd>
+      </div>
+      <div class="defs__row">
+        <dt>Effort routing</dt>
+        <dd>Each message is classified as fast, standard or deep before a model is called, so a
+        greeting does not pay for a research run. <span class="chip chip--ok">Available</span></dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap wrap--content">
+    <h2>Reading</h2>
+    <dl class="defs" class="mt-1">
+      <div class="defs__row">
+        <dt>Links</dt>
+        <dd>Any page you paste is fetched and read before the answer is written. <span class="chip chip--ok">Available</span></dd>
+      </div>
+      <div class="defs__row">
+        <dt>Video</dt>
+        <dd>Title, channel, views and thumbnail, resolved through the YouTube Data API, Piped
+        mirrors, oEmbed, InnerTube, then the watch page. <span class="chip chip--warn">Needs a key for reliability</span></dd>
+      </div>
+      <div class="defs__row">
+        <dt>Social posts</dt>
+        <dd>X, Reddit, Instagram, Facebook, TikTok, Mastodon, Bluesky and public Telegram channels. <span class="chip chip--warn">Depends on the provider</span></dd>
+      </div>
+      <div class="defs__row">
+        <dt>Search</dt>
+        <dd>DuckDuckGo, then Mojeek, Wikipedia, Google News and arXiv. If a model claims it has no
+        web access, the reply is rebuilt from the fetched data. <span class="chip chip--ok">Available</span></dd>
+      </div>
+      <div class="defs__row">
+        <dt>Files you send</dt>
+        <dd>Photos, albums, voice notes, PDF, TXT, DOCX, XLSX, PPTX. <span class="chip chip--ok">Available</span></dd>
+      </div>
+      <div class="defs__row">
+        <dt>Feeds</dt>
+        <dd><code>/feed &lt;url&gt;</code> follows an RSS or Atom feed. <span class="chip chip--ok">Available</span></dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap wrap--content">
+    <h2>Writing</h2>
+    <dl class="defs" class="mt-1">
+      <div class="defs__row">
+        <dt>PDF</dt>
+        <dd>Written by a PDF writer inside the bot. Indic scripts render through a bundled Noto font. <span class="chip chip--ok">Available</span></dd>
+      </div>
+      <div class="defs__row">
+        <dt>DOCX, XLSX, PPTX</dt>
+        <dd>Real OOXML packages, not text with a renamed extension. <span class="chip chip--ok">Available</span></dd>
+      </div>
+      <div class="defs__row">
+        <dt>Code and data</dt>
+        <dd>HTML, CSS, JavaScript, Python, SQL, YAML, CSV, JSON. <span class="chip chip--ok">Available</span></dd>
+      </div>
+      <div class="defs__row">
+        <dt>Several files</dt>
+        <dd>Up to six files in one reply, delivered as a single album. <span class="chip chip--ok">Available</span></dd>
+      </div>
+      <div class="defs__row">
+        <dt>Books</dt>
+        <dd>Project Gutenberg through Gutendex, filtered to public domain, rebuilt as one clean PDF.
+        Nothing is written to disk. <span class="chip chip--ok">Available</span></dd>
+      </div>
+      <div class="defs__row">
+        <dt>Images</dt>
+        <dd><code>/image</code> draws from a description. <span class="chip chip--warn">Depends on the provider</span></dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap wrap--content">
+    <h2>Memory and voice</h2>
+    <dl class="defs" class="mt-1">
+      <div class="defs__row">
+        <dt>Memory</dt>
+        <dd>Name, language, notes, reminders, projects, in one JSON file. <code>/memory</code> shows
+        it, <code>/forget</code> deletes it. <span class="chip chip--ok">Available</span></dd>
+      </div>
+      <div class="defs__row">
+        <dt>Reminders</dt>
+        <dd><code>/remind 30m call mom</code>, or plain language. Delivered to your DM. <span class="chip chip--ok">Available</span></dd>
+      </div>
+      <div class="defs__row">
+        <dt>Voice notes in</dt>
+        <dd>Transcribed before the answer. <span class="chip chip--warn">Needs Groq key</span></dd>
+      </div>
+      <div class="defs__row">
+        <dt>Voice replies</dt>
+        <dd>Thirty prebuilt voices, switchable with <code>/setvoice</code>. <span class="chip chip--warn">Needs ffmpeg on the host</span></dd>
+      </div>
+      <div class="defs__row">
+        <dt>Discord voice</dt>
+        <dd>Joins a voice channel and speaks in it. <span class="chip chip--info">Discord only</span> <span class="chip chip--warn">Needs libopus and PyNaCl</span></dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap wrap--content">
+    <h2>Groups and safety</h2>
+    <dl class="defs" class="mt-1">
+      <div class="defs__row">
+        <dt>Moderation</dt>
+        <dd>Spam is scored on length, links, repetition, emoji runs and forwards. Strikes escalate
+        to warn, mute and ban. <span class="chip chip--info">Groups only</span></dd>
+      </div>
+      <div class="defs__row">
+        <dt>Scanning</dt>
+        <dd>Uploaded files and links are inspected before they are opened. <span class="chip chip--ok">Available</span></dd>
+      </div>
+      <div class="defs__row">
+        <dt>Outbound guard</dt>
+        <dd>Every fetch resolves the host and refuses private, loopback and link-local addresses. <span class="chip chip--ok">Available</span></dd>
+      </div>
+      <div class="defs__row">
+        <dt>Welcome and rules</dt>
+        <dd><code>/welcome</code> and <code>/rules</code>. A welcome card is never posted to a
+        channel, because that would publish a member's ID. <span class="chip chip--info">Groups only</span></dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap wrap--content">
+    <h2>Self-improvement</h2>
+    <dl class="defs" class="mt-1">
+      <div class="defs__row">
+        <dt>Proposals</dt>
+        <dd><code>/brain</code> lists recorded failures. <code>/improve</code> turns one into a
+        single code hunk with a diff. <span class="chip chip--warn">Owner only</span></dd>
+      </div>
+      <div class="defs__row">
+        <dt>Limits</dt>
+        <dd>Four allowed files. The old block must match exactly once. The hunk is compiled before
+        it is committed, and nothing is written without your approval. <span class="chip chip--ok">Enforced in code</span></dd>
+      </div>
+      <div class="defs__row">
+        <dt>Credential</dt>
+        <dd>Needs a GitHub token scoped to one repository. Without it the feature stays off. <span class="chip chip--warn">Needs a key</span></dd>
+      </div>
     </dl>
   </div>
 </section>
 
 <section>
-  <div class="wrap col statement">
-    <p>When a provider fails, the next one answers.</p>
-    <p>Video walks five sources. Search walks five providers. Each keeps its own breaker, so one block never hides the rest.</p>
-  </div>
-</section>
-
-<section class="close">
-  <div class="wrap col">
-    <h2>Try it with one sentence.</h2>
-    <div class="close__actions">
-      <a class="btn" href="https://t.me/AvenorAIBot?start=web_features" rel="noopener">Open bot <span class="arw" aria-hidden="true">→</span></a>
-      <a class="textlink" href="index.html">Home</a>
+  <div class="wrap wrap--content">
+    <h2>Known limits</h2>
+    <ul class="prose mt-s indent">
+      <li>Free-tier models are rate limited. When every model is busy, the reply says so in one
+      line instead of inventing an answer.</li>
+      <li>Scraping from a datacenter IP is often refused, which is why the YouTube API key and the
+      Piped mirrors exist.</li>
+      <li>Avenor is not affiliated with Telegram, Discord or any model provider.</li>
+      <li>Text you send reaches the AI provider. Self-hosting moves the server, not the provider.</li>
+      <li>Generated content can be wrong. It is not legal, medical or financial advice.</li>
+    </ul>
+    <div class="hero__actions" class="mt-3">
+      <a class="btn" href="https://t.me/AvenorAIBot?start=web_features" rel="noopener">Open the bot <span class="arw" aria-hidden="true">→</span></a>
+      <a class="link" href="docs.html">Configuration reference</a>
     </div>
   </div>
 </section>
 </main>
 <footer class="foot">
   <div class="wrap">
-    <div class="foot__in">
-      <a class="brand" href="index.html" aria-label="Avenor home"><span>Avenor<i>.</i></span></a>
-      <div class="foot__links">
-        <a href="features.html">Features</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
-        <a href="https://t.me/AvenorAIBot" rel="noopener">Bot</a>
-        <a href="https://t.me/AvenorClub" rel="noopener">Club</a>
+    <div class="foot__grid">
+      <div>
+        <a class="brand" href="index.html" aria-label="Avenor home">
+          <svg class="mark" aria-hidden="true"><use href="#avMark"/></svg>
+          <span>Avenor<i>.</i></span>
+        </a>
+        <p class="small mt-s">A Telegram assistant that writes real files. Hosted, or run it yourself.</p>
+      </div>
+      <div>
+        <h2>Product</h2>
+        <ul>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="hosted.html">Hosted bot</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Developers</h2>
+        <ul>
+          <li><a href="self-hosted.html">Self-hosting</a></li>
+          <li><a href="docs.html">Documentation</a></li>
+          <li><a href="changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Legal and support</h2>
+        <ul>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
       </div>
     </div>
-    <p class="foot__copy">© 2026 Deepak Danodia</p>
+    <div class="foot__bottom">
+      <span>© 2026 Deepak Danodia. Source code is MIT licensed. The Avenor name and mark belong to the operator.</span>
+      <span>Not affiliated with Telegram or Discord.</span>
+    </div>
   </div>
 </footer>
-<script src="assets/js/main.js?v=6" defer></script>
+<script src="assets/js/main.js?v=7" defer></script>
 </body>
 </html>

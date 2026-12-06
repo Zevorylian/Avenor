@@ -1,7 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://avenor.netlify.app/</loc><lastmod>2026-12-05</lastmod><priority>1.0</priority></url>
-  <url><loc>https://avenor.netlify.app/features</loc><lastmod>2026-12-05</lastmod><priority>0.8</priority></url>
-  <url><loc>https://avenor.netlify.app/privacy</loc><lastmod>2026-12-05</lastmod><priority>0.4</priority></url>
-  <url><loc>https://avenor.netlify.app/terms</loc><lastmod>2026-12-05</lastmod><priority>0.4</priority></url>
+  <url><loc>https://avenor.netlify.app/</loc><lastmod>2026-12-06</lastmod><priority>1.0</priority></url>
+  <url><loc>https://avenor.netlify.app/features</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
+  <url><loc>https://avenor.netlify.app/hosted</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
+  <url><loc>https://avenor.netlify.app/self-hosted</loc><lastmod>2026-12-06</lastmod><priority>0.9</priority></url>
+  <url><loc>https://avenor.netlify.app/docs</loc><lastmod>2026-12-06</lastmod><priority>0.8</priority></url>
+  <url><loc>https://avenor.netlify.app/faq</loc><lastmod>2026-12-06</lastmod><priority>0.7</priority></url>
+  <url><loc>https://avenor.netlify.app/contact</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
+  <url><loc>https://avenor.netlify.app/changelog</loc><lastmod>2026-12-06</lastmod><priority>0.5</priority></url>
+  <url><loc>https://avenor.netlify.app/privacy</loc><lastmod>2026-12-06</lastmod><priority>0.4</priority></url>
+  <url><loc>https://avenor.netlify.app/terms</loc><lastmod>2026-12-06</lastmod><priority>0.4</priority></url>
 </urlset>

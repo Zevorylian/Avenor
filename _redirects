@@ -1,6 +1,15 @@
-/features.html   /features   301
-/privacy.html    /privacy    301
-/terms.html      /terms      301
+# Clean URLs are the canonical form.
+/features.html     /features      301
+/hosted.html       /hosted        301
+/self-hosted.html  /self-hosted   301
+/docs.html         /docs          301
+/faq.html          /faq           301
+/contact.html      /contact       301
+/changelog.html    /changelog     301
+/privacy.html      /privacy       301
+/terms.html        /terms         301
 
-/telegram        https://t.me/AvenorAIBot                     302
-/github          https://github.com/Zevorylian/avenor-ai-bot   302
+# Short links
+/telegram          https://t.me/AvenorAIBot                      302
+/github            https://github.com/Zevorylian/avenor-ai-bot    302
+/club              https://t.me/AvenorClub                       302

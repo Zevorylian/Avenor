@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Self-hosting · Avenor</title>
+<meta name="description" content="Run Avenor yourself: requirements, environment variables, deployment on Render or a VPS, storage, backup, health checks, updates and the security you take on.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://avenor.netlify.app/self-hosted">
+<meta name="theme-color" content="#0e1116">
+<meta name="color-scheme" content="dark">
+<meta name="application-name" content="Avenor">
+<meta name="author" content="Deepak Danodia">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_IN">
+<meta property="og:site_name" content="Avenor">
+<meta property="og:title" content="Self-hosting · Avenor">
+<meta property="og:description" content="Run Avenor yourself: requirements, environment variables, deployment on Render or a VPS, storage, backup, health checks, updates and the security you take on.">
+<meta property="og:url" content="https://avenor.netlify.app/self-hosted">
+<meta property="og:image" content="https://avenor.netlify.app/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Avenor, a purple flame character">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Self-hosting · Avenor">
+<meta name="twitter:description" content="Run Avenor yourself: requirements, environment variables, deployment on Render or a VPS, storage, backup, health checks, updates and the security you take on.">
+<meta name="twitter:image" content="https://avenor.netlify.app/assets/img/og.jpg">
+<link rel="icon" href="assets/img/favicon.svg?v=7" type="image/svg+xml">
+<link rel="icon" href="assets/img/icon-192.png?v=7" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=7">
+<link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/main.css?v=7">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Avenor",
+  "applicationCategory": "BusinessApplication",
+  "applicationSubCategory": "Telegram bot",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "description": "Run Avenor yourself: requirements, environment variables, deployment on Render or a VPS, storage, backup, health checks, updates and the security you take on.",
+  "url": "https://avenor.netlify.app/",
+  "image": "https://avenor.netlify.app/assets/img/og.jpg",
+  "logo": "https://avenor.netlify.app/assets/img/icon-512.png",
+  "license": "https://opensource.org/licenses/MIT",
+  "isAccessibleForFree": true,
+  "author": { "@type": "Person", "name": "Deepak Danodia", "url": "https://github.com/Zevorylian" }
+}
+</script>
+</head>
+<body>
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="avFlame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E290F8"/>
+      <stop offset="38%" stop-color="#AC5CF6"/>
+      <stop offset="70%" stop-color="#8C40EA"/>
+      <stop offset="100%" stop-color="#5D2BC7"/>
+    </linearGradient>
+    <filter id="avGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="0" stdDeviation="18" flood-color="#9D4FEF" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+  <symbol id="avMark" viewBox="0 0 512 512">
+    <circle cx="256" cy="256" r="256" fill="#0E1116"/>
+    <path filter="url(#avGlow)" fill="url(#avFlame)" d="M 262 70 C 290 71 316 86 331 110 C 341 126 345 142 343 158 C 341 174 336 187 338 201 C 340 216 352 230 364 248 C 378 269 386 291 386 315 C 386 384 327 441 254 441 C 181 441 124 384 124 316 C 124 283 137 253 161 229 C 179 211 201 197 217 183 C 229 172 237 161 239 151 C 240 143 236 136 228 132 C 220 128 211 127 206 120 C 200 112 202 102 210 94 C 224 80 243 69 262 70 Z"/>
+    <ellipse cx="218" cy="345" rx="25" ry="37" fill="#FFFFFF" transform="rotate(-5 218 345)"/>
+    <ellipse cx="297" cy="339" rx="26" ry="37" fill="#FFFFFF" transform="rotate(6 297 339)"/>
+    <path d="M 240 388 Q 258 402 282 383" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+  </symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="index.html" aria-label="Avenor home">
+      <svg class="mark" aria-hidden="true"><use href="#avMark"/></svg>
+      <span>Avenor<i>.</i></span>
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Menu"><i></i></button>
+    <nav class="nav__links" id="navlinks" aria-label="Primary">
+      <a class="nav__link" href="features.html">Features</a><a class="nav__link" href="hosted.html">Hosted</a><a class="nav__link" href="self-hosted.html" aria-current="page">Self-hosted</a><a class="nav__link" href="docs.html">Docs</a><a class="nav__link" href="faq.html">FAQ</a>
+      <a class="btn nav__cta" href="https://t.me/AvenorAIBot?start=web_nav" rel="noopener">Open bot</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-head">
+  <div class="wrap wrap--content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep">/</span><span>Self-hosted</span></nav>
+    <h1 class="page-title">Run your own copy</h1>
+    <p class="lede">One Python process, three environment variables, one JSON file. You own the
+    server, the keys and the memory file.</p>
+    <div class="hero__actions" class="mt-3">
+      <a class="btn btn--ghost" href="https://github.com/Zevorylian/avenor-ai-bot" rel="noopener">Source repository</a>
+      <a class="link" href="docs.html">Full documentation</a>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap wrap--content">
+    <h2>Requirements</h2>
+    <div class="table-wrap" class="mt-1">
+      <table>
+        <caption>What the host needs</caption>
+        <thead><tr><th scope="col">Piece</th><th scope="col">Why</th><th scope="col">Required</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Python 3.10 or newer</th><td>3.12 recommended</td><td><span class="chip chip--ok">Yes</span></td></tr>
+          <tr><th scope="row">pip</th><td>Installs the requirements file</td><td><span class="chip chip--ok">Yes</span></td></tr>
+          <tr><th scope="row">ffmpeg</th><td>Voice replies</td><td><span class="chip chip--info">Optional</span></td></tr>
+          <tr><th scope="row">libopus, PyNaCl</th><td>Discord voice</td><td><span class="chip chip--info">Optional</span></td></tr>
+          <tr><th scope="row">discord-ext-voice-recv</th><td>Discord voice input, installed from GitHub</td><td><span class="chip chip--info">Optional</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" class="mt-1">No database, no Redis, no reverse proxy. The bot is a
+    long-running process with no inbound port requirement.</p>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap wrap--content">
+    <h2>Install</h2>
+    <div class="code" class="mt-1">
+      <div class="code__bar"><span>terminal</span><button class="copy" type="button" data-copy="#sh-install">Copy</button></div>
+      <pre id="sh-install"><code><span class="p">$</span> git clone https://github.com/Zevorylian/avenor-ai-bot.git
+<span class="p">$</span> cd avenor-ai-bot
+<span class="p">$</span> pip install -r requirements.txt
+<span class="p">$</span> cp .env.example .env
+<span class="p">$</span> python bot.py</code></pre>
+    </div>
+    <div class="notice" class="mt-1">
+      <div><strong><code>.env.example</code> is a template.</strong> Editing it changes nothing. The
+      bot reads the real environment: the <code>.env</code> file you created, or the variables set
+      in your host's dashboard.</div>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap wrap--content">
+    <h2>Configuration</h2>
+    <p class="small" class="mt-s max-56">Three values are required. Everything
+    else has a working default in the code, so setting a variable changes a default rather than
+    making the bot run.</p>
+    <div class="table-wrap" class="mt-1">
+      <table>
+        <caption>Environment variables</caption>
+        <thead><tr><th scope="col">Variable</th><th scope="col">Required</th><th scope="col">What it does</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>BOT_TOKEN</code></th><td>Yes</td><td>Telegram token from @BotFather</td></tr>
+          <tr><th scope="row"><code>GEMINI_API_KEY</code></th><td>Yes</td><td>Key from Google AI Studio</td></tr>
+          <tr><th scope="row"><code>OWNER_IDS</code></th><td>Yes</td><td>Your Telegram ID, from <code>/id</code></td></tr>
+          <tr><th scope="row"><code>GROQ_API_KEY</code></th><td>No</td><td>Second provider, and voice transcription</td></tr>
+          <tr><th scope="row"><code>DISCORD_TOKEN</code></th><td>No</td><td>Enables the Discord side</td></tr>
+          <tr><th scope="row"><code>GITHUB_TOKEN</code></th><td>No</td><td>Lets <code>/improve</code> commit, scoped to one repository</td></tr>
+          <tr><th scope="row"><code>YOUTUBE_API_KEY</code></th><td>No</td><td>Makes video lookups reliable from a datacenter IP</td></tr>
+          <tr><th scope="row"><code>GROUP_MODE</code></th><td>No</td><td><code>all</code> by default, or <code>mention</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" class="mt-1">The full list, with a note on every line, is in
+    <code>.env.example</code> in the repository.</p>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap wrap--content">
+    <h2>Runtime architecture</h2>
+    <dl class="defs" class="mt-1">
+      <div class="defs__row"><dt><code>bot.py</code></dt><dd>Handlers, commands, model chain, research, file building, self-improvement.</dd></div>
+      <div class="defs__row"><dt><code>memory.py</code></dt><dd>The JSON store, with atomic writes.</dd></div>
+      <div class="defs__row"><dt><code>packs.py</code></dt><dd>The prompt: twelve always-on rules plus the packs a message needs.</dd></div>
+      <div class="defs__row"><dt><code>channels.py</code></dt><dd>Notices from the source channel to the feed channel.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap wrap--content">
+    <h2>Deployment</h2>
+    <div class="table-wrap" class="mt-1">
+      <table>
+        <caption>Three ways to run it</caption>
+        <thead><tr><th scope="col">Host</th><th scope="col">How</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Render</th><td>Blueprint deploy. <code>render.yaml</code> sets the build command, start command and health check.</td></tr>
+          <tr><th scope="row">Any VPS</th><td>Run <code>python bot.py</code> under a supervisor so it restarts on failure.</td></tr>
+          <tr><th scope="row">Docker</th><td>Same process. Use <code>RUN_TELEGRAM=false</code> for a Discord-only container.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap wrap--content">
+    <h2>Storage and backup</h2>
+    <p class="small" class="mt-s max-56">Everything the bot remembers lives in
+    one JSON file, written atomically so a crash cannot leave half a file behind.</p>
+    <ul class="prose mt-s indent">
+      <li><strong>Backup</strong> is a copy of that file. No dump command, no migration step.</li>
+      <li><strong>Encryption at rest</strong> is not built into the bot. If you need it, use an
+      encrypted disk or an encrypted volume on the host. Do not assume the JSON file is encrypted.</li>
+      <li><strong>Deletion</strong> for one user is <code>/forget</code>. Deleting the whole file
+      removes every record.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap wrap--content">
+    <h2>Health, logs and updates</h2>
+    <div class="table-wrap" class="mt-1">
+      <table>
+        <caption>Operating the process</caption>
+        <thead><tr><th scope="col">Task</th><th scope="col">How</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Is it up?</th><td><code>/status</code> returns JSON: Python version, package versions, which variables are present, last error. <code>/health</code> stays two bytes for keep-alive pings.</td></tr>
+          <tr><th scope="row">Which models work?</th><td><code>/diag</code> tests the chain and prints the exact model list to keep.</td></tr>
+          <tr><th scope="row">Logs</th><td>Standard output of the process, plus the last error surfaced in <code>/status</code>.</td></tr>
+          <tr><th scope="row">Update</th><td><code>git pull</code>, reinstall requirements if they changed, restart. The JSON file survives.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap wrap--content">
+    <h2>Troubleshooting</h2>
+    <div class="table-wrap" class="mt-1">
+      <table>
+        <caption>Symptom to cause</caption>
+        <thead><tr><th scope="col">Symptom</th><th scope="col">Cause</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">"A little busy"</th><td>Every provider is rate limited. Run <code>/diag</code>, add <code>GROQ_API_KEY</code>.</td></tr>
+          <tr><th scope="row">Bot does not start</th><td>Open <code>/status</code>. It names the missing package or variable.</td></tr>
+          <tr><th scope="row">Voice replies silent</th><td><code>ffmpeg</code> missing on the host.</td></tr>
+          <tr><th scope="row">Discord silent</th><td>Missing token, missing library, Message Content intent off, or invited without the bot scope.</td></tr>
+          <tr><th scope="row">Files not arriving</th><td>Size limit, or the daily action cap.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap wrap--content">
+    <h2>What you take on</h2>
+    <p class="small" class="mt-s max-56">Self-hosting moves responsibility to
+    you. That is the trade for control.</p>
+    <ul class="prose mt-s indent">
+      <li>The server, its patching and its uptime.</li>
+      <li>Your API keys, their quotas and their billing.</li>
+      <li>Backups of the memory file.</li>
+      <li>Complying with the law where you and your users are.</li>
+      <li>Deciding what your users are told about their data.</li>
+    </ul>
+    <div class="notice notice--warn" class="mt-2">
+      <div><strong>Self-hosting does not remove Telegram or the AI provider.</strong> Messages still
+      travel through Telegram and still reach the model provider. What changes is who runs the
+      middle server and who holds the memory file.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap wrap--content">
+    <h2>Licence and identity</h2>
+    <p class="small" class="mt-s max-56">The source code is MIT licensed. That
+    licence covers the code, not the brand.</p>
+    <div class="table-wrap" class="mt-1">
+      <table>
+        <caption>What the licence does and does not cover</caption>
+        <thead><tr><th scope="col">Item</th><th scope="col">Covered by MIT</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Source code</th><td>Yes. Use it, change it, run it.</td></tr>
+          <tr><th scope="row">The Avenor name</th><td>No. It identifies the official project.</td></tr>
+          <tr><th scope="row">The flame mark</th><td>No.</td></tr>
+          <tr><th scope="row">The @AvenorAIBot account</th><td>No. That account is the operator's.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" class="mt-1">If you run a modified copy, say that it is your
+    deployment and not the official bot.</p>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <a class="brand" href="index.html" aria-label="Avenor home">
+          <svg class="mark" aria-hidden="true"><use href="#avMark"/></svg>
+          <span>Avenor<i>.</i></span>
+        </a>
+        <p class="small mt-s">A Telegram assistant that writes real files. Hosted, or run it yourself.</p>
+      </div>
+      <div>
+        <h2>Product</h2>
+        <ul>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="hosted.html">Hosted bot</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Developers</h2>
+        <ul>
+          <li><a href="self-hosted.html">Self-hosting</a></li>
+          <li><a href="docs.html">Documentation</a></li>
+          <li><a href="changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Legal and support</h2>
+        <ul>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__bottom">
+      <span>© 2026 Deepak Danodia. Source code is MIT licensed. The Avenor name and mark belong to the operator.</span>
+      <span>Not affiliated with Telegram or Discord.</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/main.js?v=7" defer></script>
+</body>
+</html>

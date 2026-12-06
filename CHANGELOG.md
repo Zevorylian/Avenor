@@ -1,31 +1,22 @@
 # Changelog
 
-Real history of this repository. Newest first.
+## 6 December 2026
 
-## 2026-12-06
+- Six new pages: hosted, self-hosted, documentation, FAQ, contact, changelog.
+- Navigation now covers product and developer routes; footer has four groups.
+- Design tokens expanded: surfaces, states, radii, spacing, motion, breakpoints.
+- New components: status chips, notices, steps, code blocks with copy controls,
+  tables in scroll containers, documentation sidebar.
+- Documentation page uses a sidebar layout; marketing and legal pages keep a
+  single reading column.
+- Every inline style replaced with a utility class, so the Content-Security-Policy
+  no longer blocks layout.
+- Grid children given `min-width: 0`; a long code line was widening the page at 320px.
+- Privacy and terms tables wrapped in scroll containers.
+- Touch targets raised to 44px across navigation, footer and controls.
 
-- **Design tokens and states.** Token block now carries state colours, a
-  shape scale and a motion duration. Buttons, links and the brand mark have
-  explicit `:active` states.
-- **CSP compliance.** Every inline `style` attribute removed and replaced
-  with a utility class, so the strict `style-src 'self'` policy in
-  `netlify.toml` no longer blocks the layout.
-- **320px reflow.** Privacy and Terms tables are wrapped in a scrollable
-  container; both pages were overflowing at 320px.
-- **Touch targets.** Brand, nav links and footer links now meet 44px.
-- **Meta.** `og:locale`, `color-scheme`, `application-name`, and a more
-  accurate `SoftwareApplication` block.
-- **JavaScript.** Removed the copy-to-clipboard handler; there is no code
-  block left on the site. The file is 29 lines and does two things.
-- **Docs.** `README.md` rewritten, `CHANGELOG.md` added.
+## 5 December 2026
 
-## 2026-12-05
-
-- `c04771d` Netlify config, redirects, robots and sitemap restored after a
-  copy step dropped them.
-- `bac82a1` v6: one column, one mark, no install blocks.
-- `9e2ce0f` v5: editorial layout, template patterns removed.
-- `207cc24` v4: palette taken from the bot's own mark.
-- `18bc61b` Redesign from scratch: four pages, no filler.
-- `5959419` v2: demo tabs, comparison, cost, config builder.
-- `ceaecbf` First version of the site.
+- Palette taken from the bot's own mark.
+- Template patterns removed: eyebrow labels, three-column card rows, numbered markers.
+- Netlify configuration, redirects, robots and sitemap restored.

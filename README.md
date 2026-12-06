@@ -1,23 +1,22 @@
 # Avenor — website
 
-Static site. Plain HTML, CSS and JavaScript. No build step, no framework, no
-dependencies.
+Static site for Avenor, the Telegram assistant. Plain HTML, CSS and JavaScript.
+No build step, no framework, no dependencies.
+
+## Pages
 
 ```
-index.html      Home
-features.html   What it reads, writes and keeps
-privacy.html    Privacy policy
-terms.html      Terms of service
-404.html        Not found
-assets/css      main.css, one file, tokens at the top
-assets/js       main.js, nav state and the mobile menu
-assets/fonts    Instrument Sans, variable, latin subset
-assets/img      mark, icons, share card
-netlify.toml    Publish root, headers, caching, pretty URLs
-_redirects      Clean URLs and short links
-robots.txt      Crawl rules and sitemap pointer
-sitemap.xml     Four public pages
-CHANGELOG.md    What changed and when
+index.html        Home: what it is, the two routes, data handling
+features.html     Capability inventory with status of each item
+hosted.html       The hosted bot: start, inputs, commands, data path, availability
+self-hosted.html  Requirements, config, deploy, storage, backup, security, licence
+docs.html         Documentation: getting started, config, providers, platforms, troubleshooting
+faq.html          Fifteen real questions
+contact.html      Six support routes: general, bug, feature, privacy, security, abuse
+changelog.html    Website changes from the repository history
+privacy.html      Privacy policy, hosted and self-hosted
+terms.html        Terms of service
+404.html          Recovery links
 ```
 
 ## Deploy
@@ -27,59 +26,56 @@ Netlify → Import from GitHub → this repository.
 - Build command: **empty**
 - Publish directory: **`.`**
 
-`netlify.toml` already sets both. Every push to `main` redeploys.
+`netlify.toml` sets both. Every push to `main` redeploys.
 
 ## Design tokens
 
-Everything visual comes from the `:root` block at the top of
-`assets/css/main.css`. Change a token, not a component.
+Everything visual comes from the `:root` block in `assets/css/main.css`.
 
-| Token | Value | Use |
-|---|---|---|
-| `--bg` | `#0e1116` | Page |
-| `--text` | `#f3eff8` | Body copy |
-| `--soft` | `#cbc3da` | Secondary copy |
-| `--muted` | `#948aa9` | Meta, captions |
-| `--purple` | `#ac5cf6` | Primary action |
-| `--pink` | `#e290f8` | Hover, focus |
-| `--line` / `--line-2` | 14% / 7% white | Rules |
+| Group | Tokens |
+|---|---|
+| Surfaces | `--bg`, `--surface`, `--surface-2`, `--surface-3` |
+| Text | `--text`, `--text-soft`, `--text-muted` |
+| Brand | `--brand`, `--brand-hover`, `--brand-deep`, `--brand-soft` |
+| States | `--ok`, `--warn`, `--danger`, `--info` plus soft variants |
+| Lines | `--line`, `--line-soft`, `--focus` |
+| Shape | `--r-xs` to `--r-md`, `--r-pill` |
+| Spacing | `--s1` to `--s9`, 4px base |
+| Type | `--fs-display` down to `--fs-code` |
+| Layout | `--w-wide`, `--w-content`, `--w-reading`, `--w-docs` |
+| Motion | `--dur-fast`, `--dur`, `--ease` |
 
-Type is one family, Instrument Sans, 400 to 700. Sizes are fluid `clamp()`
-values so there are no breakpoint jumps.
+One typeface, Instrument Sans, 400 to 700, self-hosted, latin subset.
+
+## Components
+
+Buttons, text links, navigation, breadcrumbs, definition lists, cards,
+code blocks with copy controls, tables in scroll containers, notices,
+status chips, steps, FAQ disclosures, documentation sidebar, footer.
+All in `main.css`. No inline styles anywhere, so the strict
+`style-src 'self'` policy in `netlify.toml` never blocks layout.
+
+## Accessibility
+
+- One `h1` per page, no skipped heading levels
+- Landmarks, skip link, `aria-current` on the active nav item
+- Focus ring on every interactive element
+- 44px targets on navigation, footer and controls
+- Body text 16.5:1 against the page, muted text 6.5:1
+- `prefers-reduced-motion` respected
+- Reflows at 320px with no horizontal scroll
+- Tables scroll inside their own container
 
 ## The mark
 
 One SVG sprite, `<symbol id="avMark">`, used once per page in the header.
-Icons live beside it:
+Files: `favicon.svg`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png`,
+`og.jpg`.
 
-| File | Use |
-|---|---|
-| `favicon.svg` | Browser tab |
-| `icon-192.png` | Android |
-| `icon-512.png` | Social preview, app listing |
-| `apple-touch-icon.png` | iOS home screen |
-| `og.jpg` | Link preview |
-
-## Accessibility
-
-- One `h1` per page, no heading level skipped
-- Skip link, landmarks, `aria-current` on the active nav item
-- Focus ring on every interactive element, 2px, offset 3px
-- 44px touch targets on navigation and footer
-- Body text at 15.5:1 against the page, muted text at 6.5:1
-- `prefers-reduced-motion` respected
-- Reflows at 320px with no horizontal scroll
-- No inline styles, so the Content-Security-Policy stays strict
-
-## Security headers
-
-`netlify.toml` sets `Content-Security-Policy`, `X-Content-Type-Options`,
-`X-Frame-Options`, `Referrer-Policy` and `Permissions-Policy` on every path.
-
-## Change after the first deploy
+## Before the first deploy
 
 `https://avenor.netlify.app` is a placeholder. Replace it in `sitemap.xml`,
-`robots.txt`, and the `canonical` and `og:url` tags once the real domain is
-live.
+`robots.txt`, and the `canonical` and `og:url` tags in `build7.py` (or in each
+page) once the real domain is live.
 
 Licence: MIT.

@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Avenor</title>
-<meta name="description" content="A Telegram bot that writes the file instead of describing it. PDF, DOCX, CSV, HTML. It reads links, keeps a short memory, and forgets on one command.">
+<title>Avenor · a Telegram assistant that writes real files</title>
+<meta name="description" content="Avenor answers in Telegram and sends back real PDF, DOCX, CSV and HTML files. Use the hosted bot, or self-host the MIT-licensed source.">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://avenor.netlify.app/">
 <meta name="theme-color" content="#0e1116">
@@ -14,22 +14,22 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_IN">
 <meta property="og:site_name" content="Avenor">
-<meta property="og:title" content="Avenor">
-<meta property="og:description" content="A Telegram bot that writes the file instead of describing it. PDF, DOCX, CSV, HTML. It reads links, keeps a short memory, and forgets on one command.">
+<meta property="og:title" content="Avenor · a Telegram assistant that writes real files">
+<meta property="og:description" content="Avenor answers in Telegram and sends back real PDF, DOCX, CSV and HTML files. Use the hosted bot, or self-host the MIT-licensed source.">
 <meta property="og:url" content="https://avenor.netlify.app/">
 <meta property="og:image" content="https://avenor.netlify.app/assets/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Avenor, a purple flame character">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Avenor">
-<meta name="twitter:description" content="A Telegram bot that writes the file instead of describing it. PDF, DOCX, CSV, HTML. It reads links, keeps a short memory, and forgets on one command.">
+<meta name="twitter:title" content="Avenor · a Telegram assistant that writes real files">
+<meta name="twitter:description" content="Avenor answers in Telegram and sends back real PDF, DOCX, CSV and HTML files. Use the hosted bot, or self-host the MIT-licensed source.">
 <meta name="twitter:image" content="https://avenor.netlify.app/assets/img/og.jpg">
-<link rel="icon" href="assets/img/favicon.svg?v=6" type="image/svg+xml">
-<link rel="icon" href="assets/img/icon-192.png?v=6" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=6">
+<link rel="icon" href="assets/img/favicon.svg?v=7" type="image/svg+xml">
+<link rel="icon" href="assets/img/icon-192.png?v=7" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=7">
 <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/main.css?v=6">
+<link rel="stylesheet" href="assets/css/main.css?v=7">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -39,12 +39,12 @@
   "applicationSubCategory": "Telegram bot",
   "operatingSystem": "Any",
   "inLanguage": "en",
-  "description": "A Telegram bot that writes the file instead of describing it. PDF, DOCX, CSV, HTML. It reads links, keeps a short memory, and forgets on one command.",
+  "description": "Avenor answers in Telegram and sends back real PDF, DOCX, CSV and HTML files. Use the hosted bot, or self-host the MIT-licensed source.",
   "url": "https://avenor.netlify.app/",
   "image": "https://avenor.netlify.app/assets/img/og.jpg",
   "logo": "https://avenor.netlify.app/assets/img/icon-512.png",
   "license": "https://opensource.org/licenses/MIT",
-  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" },
+  "isAccessibleForFree": true,
   "author": { "@type": "Person", "name": "Deepak Danodia", "url": "https://github.com/Zevorylian" }
 }
 </script>
@@ -74,13 +74,13 @@
 <header class="nav" id="nav">
   <div class="wrap nav__in">
     <a class="brand" href="index.html" aria-label="Avenor home">
-      <svg class="mascot" aria-hidden="true"><use href="#avMark"/></svg>
+      <svg class="mark" aria-hidden="true"><use href="#avMark"/></svg>
       <span>Avenor<i>.</i></span>
     </a>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Menu"><i></i></button>
     <nav class="nav__links" id="navlinks" aria-label="Primary">
-      <a class="nav__link" href="features.html">Features</a><a class="nav__link" href="privacy.html">Privacy</a><a class="nav__link" href="terms.html">Terms</a>
-      <a class="btn btn--fill nav__cta" href="https://t.me/AvenorAIBot?start=web_nav" rel="noopener">Open bot</a>
+      <a class="nav__link" href="features.html">Features</a><a class="nav__link" href="hosted.html">Hosted</a><a class="nav__link" href="self-hosted.html">Self-hosted</a><a class="nav__link" href="docs.html">Docs</a><a class="nav__link" href="faq.html">FAQ</a>
+      <a class="btn nav__cta" href="https://t.me/AvenorAIBot?start=web_nav" rel="noopener">Open bot</a>
     </nav>
   </div>
 </header>
@@ -88,69 +88,144 @@
 <section class="hero">
   <div class="wrap col">
     <h1>Ask. Get the file.</h1>
-    <p class="lede">A Telegram bot that writes the file instead of describing it.</p>
+    <p class="lede">Avenor reads the link, answers in your language, and sends back a real file:
+    PDF, DOCX, CSV, HTML. It keeps a short memory and deletes it on one command.</p>
     <div class="hero__actions">
-      <a class="btn" href="https://t.me/AvenorAIBot?start=web_hero" rel="noopener">Open bot <span class="arw" aria-hidden="true">→</span></a>
-      <a class="textlink" href="features.html">What it does</a>
+      <a class="btn" href="https://t.me/AvenorAIBot?start=web_home" rel="noopener">Open the bot <span class="arw" aria-hidden="true">→</span></a>
+      <a class="link" href="hosted.html">How the hosted bot works</a>
+    </div>
+    <div class="hero__foot">
+      <span>Telegram, with optional Discord</span>
+      <span>Free to use</span>
+      <span>Source is MIT licensed</span>
     </div>
   </div>
 </section>
 
 <section class="tight">
   <div class="wrap col">
-    <dl class="index">
-      <div class="index__row">
-        <dt>Reads</dt>
-        <dd>Links, videos, posts, feeds.</dd>
+    <dl class="defs">
+      <div class="defs__row">
+        <dt>The problem</dt>
+        <dd>Most chat assistants describe a document. You still have to make it.</dd>
       </div>
-      <div class="index__row">
-        <dt>Writes</dt>
-        <dd>PDF, DOCX, XLSX, CSV, HTML.</dd>
+      <div class="defs__row">
+        <dt>What it does</dt>
+        <dd>Writes the document. A PDF from its own writer, a DOCX from a real package, a CSV it
+        can validate.</dd>
       </div>
-      <div class="index__row">
-        <dt>Remembers</dt>
-        <dd>Your name, language, notes. One file.</dd>
+      <div class="defs__row">
+        <dt>How you start</dt>
+        <dd>Open <code>@AvenorAIBot</code>, press Start, send a sentence. No account, no setup.</dd>
       </div>
-      <div class="index__row">
-        <dt>Forgets</dt>
-        <dd>Everything, on one command.</dd>
+      <div class="defs__row">
+        <dt>Platforms</dt>
+        <dd>Telegram. Discord runs beside it when the operator turns it on.</dd>
       </div>
     </dl>
   </div>
 </section>
 
 <section>
-  <div class="wrap col statement">
-    <p>Your chats stay on your machine.</p>
-    <p>Hosted bots put a stranger between you and the model. This one runs on your server and keeps its memory in a file you can open.</p>
+  <div class="wrap col">
+    <h2>Two ways to use it</h2>
+    <p class="small" class="mt-s max-52">The hosted bot is the quickest start. Self-hosting puts the code and the memory file on your own machine.</p>
+    <div class="cards" class="mt-3">
+      <article class="card">
+        <span class="chip chip--ok">Hosted</span>
+        <h3>Use @AvenorAIBot</h3>
+        <p>Nothing to install. Your messages pass through the operator's server to the AI provider.
+        Memory lives on that server until you delete it.</p>
+        <p class="mt-s"><a class="link" href="hosted.html">What the hosted bot does</a></p>
+      </article>
+      <article class="card">
+        <span class="chip chip--info">Self-hosted</span>
+        <h3>Run your own copy</h3>
+        <p>Python, three environment variables, one JSON file. You own the server, the keys and the
+        memory file. Telegram and the AI provider still see your messages.</p>
+        <p class="mt-s"><a class="link" href="self-hosted.html">How to self-host</a></p>
+      </article>
+    </div>
   </div>
 </section>
 
-<section class="close">
+<section>
   <div class="wrap col">
-    <h2>Send one sentence. See what comes back.</h2>
-    <div class="close__actions">
-      <a class="btn" href="https://t.me/AvenorAIBot?start=web_close" rel="noopener">Open bot <span class="arw" aria-hidden="true">→</span></a>
-      <a class="textlink" href="https://t.me/AvenorClub" rel="noopener">Join the group</a>
+    <h2>Your data</h2>
+    <p class="small" class="mt-s max-56">In short: message text reaches the AI provider to produce a reply. Memory sits in one
+    file on the server that runs the bot. <code>/forget</code> deletes it.</p>
+    <div class="notice" class="mt-1">
+      <div><strong>No model is trained on your messages.</strong> The two optional counters record
+      the bot's own mistakes, not your text. <a href="privacy.html">Read the privacy policy</a> for
+      the hosted and self-hosted data flow.</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap col">
+    <h2>Where the code lives</h2>
+    <p class="small" class="mt-s max-54">The bot is open source under the MIT licence. The Avenor name, the flame mark and the
+    official <code>@AvenorAIBot</code> account belong to the operator, not to the licence.</p>
+    <div class="hero__actions" class="mt-2">
+      <a class="btn btn--ghost" href="https://github.com/Zevorylian/avenor-ai-bot" rel="noopener">Source repository</a>
+      <a class="link" href="docs.html">Documentation</a>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap col">
+    <h2>Send one sentence</h2>
+    <p class="small" class="mt-s">See what comes back.</p>
+    <div class="hero__actions" class="mt-2">
+      <a class="btn" href="https://t.me/AvenorAIBot?start=web_home_cta" rel="noopener">Open the bot <span class="arw" aria-hidden="true">→</span></a>
+      <a class="link" href="faq.html">Common questions</a>
     </div>
   </div>
 </section>
 </main>
 <footer class="foot">
   <div class="wrap">
-    <div class="foot__in">
-      <a class="brand" href="index.html" aria-label="Avenor home"><span>Avenor<i>.</i></span></a>
-      <div class="foot__links">
-        <a href="features.html">Features</a>
-        <a href="privacy.html">Privacy</a>
-        <a href="terms.html">Terms</a>
-        <a href="https://t.me/AvenorAIBot" rel="noopener">Bot</a>
-        <a href="https://t.me/AvenorClub" rel="noopener">Club</a>
+    <div class="foot__grid">
+      <div>
+        <a class="brand" href="index.html" aria-label="Avenor home">
+          <svg class="mark" aria-hidden="true"><use href="#avMark"/></svg>
+          <span>Avenor<i>.</i></span>
+        </a>
+        <p class="small mt-s">A Telegram assistant that writes real files. Hosted, or run it yourself.</p>
+      </div>
+      <div>
+        <h2>Product</h2>
+        <ul>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="hosted.html">Hosted bot</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Developers</h2>
+        <ul>
+          <li><a href="self-hosted.html">Self-hosting</a></li>
+          <li><a href="docs.html">Documentation</a></li>
+          <li><a href="changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Legal and support</h2>
+        <ul>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
       </div>
     </div>
-    <p class="foot__copy">© 2026 Deepak Danodia</p>
+    <div class="foot__bottom">
+      <span>© 2026 Deepak Danodia. Source code is MIT licensed. The Avenor name and mark belong to the operator.</span>
+      <span>Not affiliated with Telegram or Discord.</span>
+    </div>
   </div>
 </footer>
-<script src="assets/js/main.js?v=6" defer></script>
+<script src="assets/js/main.js?v=7" defer></script>
 </body>
 </html>

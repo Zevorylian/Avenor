@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documentation · Avenor</title>
+<meta name="description" content="Avenor documentation: getting started, hosted usage, self-hosting, configuration, providers, platforms, commands, memory, security, deployment and troubleshooting.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://avenor.netlify.app/docs">
+<meta name="theme-color" content="#0e1116">
+<meta name="color-scheme" content="dark">
+<meta name="application-name" content="Avenor">
+<meta name="author" content="Deepak Danodia">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_IN">
+<meta property="og:site_name" content="Avenor">
+<meta property="og:title" content="Documentation · Avenor">
+<meta property="og:description" content="Avenor documentation: getting started, hosted usage, self-hosting, configuration, providers, platforms, commands, memory, security, deployment and troubleshooting.">
+<meta property="og:url" content="https://avenor.netlify.app/docs">
+<meta property="og:image" content="https://avenor.netlify.app/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Avenor, a purple flame character">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Documentation · Avenor">
+<meta name="twitter:description" content="Avenor documentation: getting started, hosted usage, self-hosting, configuration, providers, platforms, commands, memory, security, deployment and troubleshooting.">
+<meta name="twitter:image" content="https://avenor.netlify.app/assets/img/og.jpg">
+<link rel="icon" href="assets/img/favicon.svg?v=7" type="image/svg+xml">
+<link rel="icon" href="assets/img/icon-192.png?v=7" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=7">
+<link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/main.css?v=7">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Avenor",
+  "applicationCategory": "BusinessApplication",
+  "applicationSubCategory": "Telegram bot",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "description": "Avenor documentation: getting started, hosted usage, self-hosting, configuration, providers, platforms, commands, memory, security, deployment and troubleshooting.",
+  "url": "https://avenor.netlify.app/",
+  "image": "https://avenor.netlify.app/assets/img/og.jpg",
+  "logo": "https://avenor.netlify.app/assets/img/icon-512.png",
+  "license": "https://opensource.org/licenses/MIT",
+  "isAccessibleForFree": true,
+  "author": { "@type": "Person", "name": "Deepak Danodia", "url": "https://github.com/Zevorylian" }
+}
+</script>
+</head>
+<body>
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="avFlame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E290F8"/>
+      <stop offset="38%" stop-color="#AC5CF6"/>
+      <stop offset="70%" stop-color="#8C40EA"/>
+      <stop offset="100%" stop-color="#5D2BC7"/>
+    </linearGradient>
+    <filter id="avGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="0" stdDeviation="18" flood-color="#9D4FEF" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+  <symbol id="avMark" viewBox="0 0 512 512">
+    <circle cx="256" cy="256" r="256" fill="#0E1116"/>
+    <path filter="url(#avGlow)" fill="url(#avFlame)" d="M 262 70 C 290 71 316 86 331 110 C 341 126 345 142 343 158 C 341 174 336 187 338 201 C 340 216 352 230 364 248 C 378 269 386 291 386 315 C 386 384 327 441 254 441 C 181 441 124 384 124 316 C 124 283 137 253 161 229 C 179 211 201 197 217 183 C 229 172 237 161 239 151 C 240 143 236 136 228 132 C 220 128 211 127 206 120 C 200 112 202 102 210 94 C 224 80 243 69 262 70 Z"/>
+    <ellipse cx="218" cy="345" rx="25" ry="37" fill="#FFFFFF" transform="rotate(-5 218 345)"/>
+    <ellipse cx="297" cy="339" rx="26" ry="37" fill="#FFFFFF" transform="rotate(6 297 339)"/>
+    <path d="M 240 388 Q 258 402 282 383" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+  </symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="index.html" aria-label="Avenor home">
+      <svg class="mark" aria-hidden="true"><use href="#avMark"/></svg>
+      <span>Avenor<i>.</i></span>
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Menu"><i></i></button>
+    <nav class="nav__links" id="navlinks" aria-label="Primary">
+      <a class="nav__link" href="features.html">Features</a><a class="nav__link" href="hosted.html">Hosted</a><a class="nav__link" href="self-hosted.html">Self-hosted</a><a class="nav__link" href="docs.html" aria-current="page">Docs</a><a class="nav__link" href="faq.html">FAQ</a>
+      <a class="btn nav__cta" href="https://t.me/AvenorAIBot?start=web_nav" rel="noopener">Open bot</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-head">
+  <div class="wrap wrap--docs">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep">/</span><span>Documentation</span></nav>
+    <h1 class="page-title">Documentation</h1>
+    <p class="lede">Everything the code actually does, in the order you need it.</p>
+  </div>
+</section>
+
+<div class="wrap wrap--docs">
+  <div class="docs">
+    <nav class="docs__nav" aria-label="Documentation sections">
+      <h2>On this page</h2>
+      <ol>
+        <li><a href="#start">Getting started</a></li>
+        <li><a href="#hosted">Hosted usage</a></li>
+        <li><a href="#self">Self-hosting</a></li>
+        <li><a href="#config">Configuration</a></li>
+        <li><a href="#providers">Providers</a></li>
+        <li><a href="#platforms">Platforms</a></li>
+        <li><a href="#commands">Commands</a></li>
+        <li><a href="#memory">Memory and privacy</a></li>
+        <li><a href="#security">Security</a></li>
+        <li><a href="#deploy">Deployment</a></li>
+        <li><a href="#trouble">Troubleshooting</a></li>
+        <li><a href="#updates">Updates</a></li>
+      </ol>
+    </nav>
+
+    <div class="prose">
+      <h2 id="start">Getting started</h2>
+      <p>Two routes, one product. Use the hosted bot if you want to try it in a minute. Self-host if
+      you want the code, the keys and the memory file on your own machine.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Choose a route</caption>
+          <thead><tr><th scope="col">You want</th><th scope="col">Go to</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">To use it now</th><td><a href="https://t.me/AvenorAIBot">@AvenorAIBot</a>, press Start</td></tr>
+            <tr><th scope="row">To run it yourself</th><td><a href="self-hosted.html">Self-hosting guide</a></td></tr>
+            <tr><th scope="row">To know what it can do</th><td><a href="features.html">Features</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="hosted">Hosted usage</h2>
+      <p>No account and no setup. Send a sentence; commands are optional. The ten published
+      commands and the processing path are on the <a href="hosted.html">hosted page</a>.</p>
+      <p>If the bot replies that it is busy, every model in the chain is rate limited. Wait a minute
+      and send again.</p>
+
+      <h2 id="self">Self-hosting</h2>
+      <p>Python 3.10 or newer, three environment variables, one JSON file. The full walkthrough,
+      including storage, backup and what you take on, is on the
+      <a href="self-hosted.html">self-hosting page</a>.</p>
+      <div class="code">
+        <div class="code__bar"><span>terminal</span><button class="copy" type="button" data-copy="#docs-run">Copy</button></div>
+        <pre id="docs-run"><code><span class="p">$</span> git clone https://github.com/Zevorylian/avenor-ai-bot.git
+<span class="p">$</span> cd avenor-ai-bot
+<span class="p">$</span> pip install -r requirements.txt
+<span class="p">$</span> cp .env.example .env
+<span class="p">$</span> python bot.py</code></pre>
+      </div>
+
+      <h2 id="config">Configuration</h2>
+      <p>Three variables are required. The rest change a default rather than enable the bot.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Required and optional variables</caption>
+          <thead><tr><th scope="col">Variable</th><th scope="col">Default</th><th scope="col">Notes</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>BOT_TOKEN</code></th><td>none</td><td>From @BotFather</td></tr>
+            <tr><th scope="row"><code>GEMINI_API_KEY</code></th><td>none</td><td>From Google AI Studio</td></tr>
+            <tr><th scope="row"><code>OWNER_IDS</code></th><td>none</td><td>Comma separated Telegram IDs</td></tr>
+            <tr><th scope="row"><code>GROUP_MODE</code></th><td><code>all</code></td><td><code>mention</code> answers only when mentioned or replied to</td></tr>
+            <tr><th scope="row"><code>ENABLE_STREAM</code></th><td>on</td><td>Private replies appear as they are written</td></tr>
+            <tr><th scope="row"><code>TTS_VOICE</code></th><td><code>Leda</code></td><td>Thirty prebuilt names</td></tr>
+            <tr><th scope="row"><code>TZ_NAME</code></th><td><code>Asia/Kolkata</code></td><td>Timezone for reminders</td></tr>
+            <tr><th scope="row"><code>MAX_FILE_BYTES</code></th><td>built in</td><td>Caps an outgoing file</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="meta">Every variable, with a note on each line, lives in <code>.env.example</code>.</p>
+
+      <h2 id="providers">Providers</h2>
+      <p>The model chain is ordered by real free-tier quota, so the roomiest models answer normal
+      chat and the scarce ones are last resorts.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Default model chain</caption>
+          <thead><tr><th scope="col">Models</th><th scope="col">Requests per minute</th><th scope="col">Position</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Gemma 4, 26B and 31B</th><td>30</td><td>First</td></tr>
+            <tr><th scope="row">Flash-Lite, 2.5, 3.1, 3.5</th><td>10 to 15</td><td>Middle</td></tr>
+            <tr><th scope="row">Flash, 2.5, 3-preview, 3.6, 3.8</th><td>5</td><td>Last</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>If the whole chain fails it is walked again from the first model, because a rate limit is
+      per minute. Groq is the second provider; a last resort sits behind it. <code>/diag</code>
+      shows which models are alive and prints the line to paste once you have pruned the dead ones.</p>
+
+      <h2 id="platforms">Platforms</h2>
+      <h3>Telegram</h3>
+      <p>The token comes from @BotFather. Send <code>/id</code> to the bot and put that number in
+      <code>OWNER_IDS</code>. If the bot posts to channels, it must be an administrator with Post
+      messages; a plain member cannot post at all.</p>
+      <h3>Discord</h3>
+      <p>Optional, same process. Slash commands: <code>/ask</code>, <code>/image</code>,
+      <code>/research</code>, <code>/remind</code>, <code>/reminders</code>, plus
+      <code>/join</code> and <code>/speak</code> when voice is on.</p>
+      <p>Three channel lists decide behaviour: auto channels answer everything, mention channels
+      answer on a mention or <code>/ask</code>, ignore channels never answer. A channel in none of
+      the lists answers freely, so the bot is never mysteriously silent.</p>
+      <p>Voice needs four things, and each fails differently: <code>discord.py</code> 2.7.1 or
+      newer, <code>libopus</code> on the host, <code>PyNaCl</code>, and
+      <code>discord-ext-voice-recv</code> installed from GitHub. <code>/diag</code> reports them one
+      by one.</p>
+
+      <h2 id="commands">Commands</h2>
+      <p>Ten are published. The old handlers still work if typed, but they are not advertised.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Published commands and what they do</caption>
+          <thead><tr><th scope="col">Command</th><th scope="col">Does</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><code>/start</code> <code>/menu</code></th><td>Open the bot and the button menu</td></tr>
+            <tr><th scope="row"><code>/help</code> <code>/skills</code></th><td>How to use it, and the capability list</td></tr>
+            <tr><th scope="row"><code>/privacy</code> <code>/forget</code></th><td>Data switches, and deletion</td></tr>
+            <tr><th scope="row"><code>/memory</code> <code>/reminders</code></th><td>What is stored, and what is scheduled</td></tr>
+            <tr><th scope="row"><code>/id</code> <code>/voice</code></th><td>Your IDs, and voice replies</td></tr>
+            <tr><th scope="row"><code>/brain</code> <code>/improve</code> <code>/diag</code></th><td>Owner tools: failures, code proposals, diagnostics</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="memory">Memory and privacy</h2>
+      <p>Memory is one JSON file: name, language, notes, reminders, projects. It is written
+      atomically, so a crash cannot leave half a file behind.</p>
+      <p>Two switches, both on by default, keep counters of the bot's own mistakes. They store no
+      message text, no names and no IDs. <code>/privacy</code> shows them; plain words turn them
+      off. <code>/forget</code> deletes every record about you.</p>
+      <p>The <a href="privacy.html">privacy policy</a> separates the hosted data flow from the
+      self-hosted one, because they are not the same.</p>
+
+      <h2 id="security">Security</h2>
+      <ul>
+        <li>Every outbound fetch resolves the host and refuses private, loopback and link-local
+        addresses, with a port allowlist.</li>
+        <li>Uploaded files and links are inspected before they are opened.</li>
+        <li><code>/improve</code> accepts four files only, requires an exact single match, rejects
+        <code>subprocess</code>, <code>eval</code> and <code>exec</code>, and compiles the result
+        before committing.</li>
+        <li>The GitHub token is scoped to one repository. There is no repository-creation call in
+        the code.</li>
+        <li>The JSON file is not encrypted by the bot. Use disk encryption if you need it at rest.</li>
+      </ul>
+
+      <h2 id="deploy">Deployment</h2>
+      <p><code>render.yaml</code> sets the build command, start command, health check and the
+      variable list, so a Blueprint deploy needs no manual configuration. On a VPS, run
+      <code>python bot.py</code> under a supervisor. In Docker, the same process; use
+      <code>RUN_TELEGRAM=false</code> for a Discord-only container.</p>
+      <p>Open <code>/status</code> after deploying. It returns JSON with the Python version, package
+      versions, which variables are present, the Discord state and the last error.
+      <code>/</code> and <code>/health</code> stay two bytes for keep-alive pings.</p>
+
+      <h2 id="trouble">Troubleshooting</h2>
+      <div class="table-wrap">
+        <table>
+          <caption>Common failures</caption>
+          <thead><tr><th scope="col">Symptom</th><th scope="col">Cause</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Every reply says busy</th><td>All providers rate limited. Run <code>/diag</code>.</td></tr>
+            <tr><th scope="row">Bot exits at start</th><td>Missing variable or package. <code>/status</code> names it.</td></tr>
+            <tr><th scope="row">Voice silent</th><td><code>ffmpeg</code> missing.</td></tr>
+            <tr><th scope="row">Discord never connects</th><td>Message Content intent off, or the bot was invited without the bot scope.</td></tr>
+            <tr><th scope="row">File rejected</th><td>Over the size cap, or over the daily action limit.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 id="updates">Updates</h2>
+      <p>Pull, reinstall if the requirements changed, restart. The JSON file survives an update, so
+      memory is kept. Read the <a href="changelog.html">changelog</a> before a large jump.</p>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <a class="brand" href="index.html" aria-label="Avenor home">
+          <svg class="mark" aria-hidden="true"><use href="#avMark"/></svg>
+          <span>Avenor<i>.</i></span>
+        </a>
+        <p class="small mt-s">A Telegram assistant that writes real files. Hosted, or run it yourself.</p>
+      </div>
+      <div>
+        <h2>Product</h2>
+        <ul>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="hosted.html">Hosted bot</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Developers</h2>
+        <ul>
+          <li><a href="self-hosted.html">Self-hosting</a></li>
+          <li><a href="docs.html">Documentation</a></li>
+          <li><a href="changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Legal and support</h2>
+        <ul>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__bottom">
+      <span>© 2026 Deepak Danodia. Source code is MIT licensed. The Avenor name and mark belong to the operator.</span>
+      <span>Not affiliated with Telegram or Discord.</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/main.js?v=7" defer></script>
+</body>
+</html>

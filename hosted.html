@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hosted bot · Avenor</title>
+<meta name="description" content="How @AvenorAIBot works: how to start, what you can send, which commands exist, how your messages are processed, and where they go.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://avenor.netlify.app/hosted">
+<meta name="theme-color" content="#0e1116">
+<meta name="color-scheme" content="dark">
+<meta name="application-name" content="Avenor">
+<meta name="author" content="Deepak Danodia">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_IN">
+<meta property="og:site_name" content="Avenor">
+<meta property="og:title" content="Hosted bot · Avenor">
+<meta property="og:description" content="How @AvenorAIBot works: how to start, what you can send, which commands exist, how your messages are processed, and where they go.">
+<meta property="og:url" content="https://avenor.netlify.app/hosted">
+<meta property="og:image" content="https://avenor.netlify.app/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Avenor, a purple flame character">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Hosted bot · Avenor">
+<meta name="twitter:description" content="How @AvenorAIBot works: how to start, what you can send, which commands exist, how your messages are processed, and where they go.">
+<meta name="twitter:image" content="https://avenor.netlify.app/assets/img/og.jpg">
+<link rel="icon" href="assets/img/favicon.svg?v=7" type="image/svg+xml">
+<link rel="icon" href="assets/img/icon-192.png?v=7" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=7">
+<link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/main.css?v=7">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Avenor",
+  "applicationCategory": "BusinessApplication",
+  "applicationSubCategory": "Telegram bot",
+  "operatingSystem": "Any",
+  "inLanguage": "en",
+  "description": "How @AvenorAIBot works: how to start, what you can send, which commands exist, how your messages are processed, and where they go.",
+  "url": "https://avenor.netlify.app/",
+  "image": "https://avenor.netlify.app/assets/img/og.jpg",
+  "logo": "https://avenor.netlify.app/assets/img/icon-512.png",
+  "license": "https://opensource.org/licenses/MIT",
+  "isAccessibleForFree": true,
+  "author": { "@type": "Person", "name": "Deepak Danodia", "url": "https://github.com/Zevorylian" }
+}
+</script>
+</head>
+<body>
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="avFlame" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E290F8"/>
+      <stop offset="38%" stop-color="#AC5CF6"/>
+      <stop offset="70%" stop-color="#8C40EA"/>
+      <stop offset="100%" stop-color="#5D2BC7"/>
+    </linearGradient>
+    <filter id="avGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feDropShadow dx="0" dy="0" stdDeviation="18" flood-color="#9D4FEF" flood-opacity="0.55"/>
+    </filter>
+  </defs>
+  <symbol id="avMark" viewBox="0 0 512 512">
+    <circle cx="256" cy="256" r="256" fill="#0E1116"/>
+    <path filter="url(#avGlow)" fill="url(#avFlame)" d="M 262 70 C 290 71 316 86 331 110 C 341 126 345 142 343 158 C 341 174 336 187 338 201 C 340 216 352 230 364 248 C 378 269 386 291 386 315 C 386 384 327 441 254 441 C 181 441 124 384 124 316 C 124 283 137 253 161 229 C 179 211 201 197 217 183 C 229 172 237 161 239 151 C 240 143 236 136 228 132 C 220 128 211 127 206 120 C 200 112 202 102 210 94 C 224 80 243 69 262 70 Z"/>
+    <ellipse cx="218" cy="345" rx="25" ry="37" fill="#FFFFFF" transform="rotate(-5 218 345)"/>
+    <ellipse cx="297" cy="339" rx="26" ry="37" fill="#FFFFFF" transform="rotate(6 297 339)"/>
+    <path d="M 240 388 Q 258 402 282 383" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round"/>
+  </symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a class="brand" href="index.html" aria-label="Avenor home">
+      <svg class="mark" aria-hidden="true"><use href="#avMark"/></svg>
+      <span>Avenor<i>.</i></span>
+    </a>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Menu"><i></i></button>
+    <nav class="nav__links" id="navlinks" aria-label="Primary">
+      <a class="nav__link" href="features.html">Features</a><a class="nav__link" href="hosted.html" aria-current="page">Hosted</a><a class="nav__link" href="self-hosted.html">Self-hosted</a><a class="nav__link" href="docs.html">Docs</a><a class="nav__link" href="faq.html">FAQ</a>
+      <a class="btn nav__cta" href="https://t.me/AvenorAIBot?start=web_nav" rel="noopener">Open bot</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<section class="page-head">
+  <div class="wrap wrap--content">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span class="sep">/</span><span>Hosted</span></nav>
+    <h1 class="page-title">The hosted bot</h1>
+    <p class="lede">@AvenorAIBot is the official copy, running on the operator's server. Nothing to
+    install, and no account to create.</p>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap wrap--content">
+    <h2>Starting</h2>
+    <div class="steps" class="mt-1">
+      <div class="step">
+        <div>
+          <h3>Open the bot</h3>
+          <p>Search <code>@AvenorAIBot</code> in Telegram, or use the button below.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div>
+          <h3>Press Start</h3>
+          <p>That is the whole onboarding. There is no form and no email step.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div>
+          <h3>Send a sentence</h3>
+          <p>"kal 5 baje yaad dilana", or paste a link, or ask for a PDF. Commands are optional.</p>
+        </div>
+      </div>
+    </div>
+    <div class="hero__actions" class="mt-3">
+      <a class="btn" href="https://t.me/AvenorAIBot?start=web_hosted" rel="noopener">Open @AvenorAIBot <span class="arw" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap wrap--content">
+    <h2>What you can send</h2>
+    <div class="table-wrap" class="mt-1">
+      <table>
+        <caption>Accepted input in the hosted bot</caption>
+        <thead><tr><th scope="col">Input</th><th scope="col">What happens</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Text</th><td>Answered in the language you used</td></tr>
+          <tr><th scope="row">Photo or album</th><td>Read before the answer</td></tr>
+          <tr><th scope="row">Voice note</th><td>Transcribed, then answered</td></tr>
+          <tr><th scope="row">PDF, DOCX, XLSX, PPTX</th><td>Parsed and summarised</td></tr>
+          <tr><th scope="row">Link</th><td>Fetched and read</td></tr>
+          <tr><th scope="row">Forwarded message</th><td>Read in the new context</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap wrap--content">
+    <h2>Commands</h2>
+    <p class="small" class="mt-s max-54">Ten are published. Everything else is a
+    button inside <code>/menu</code>, or a plain sentence.</p>
+    <div class="table-wrap" class="mt-1">
+      <table>
+        <caption>Published commands</caption>
+        <thead><tr><th scope="col">Command</th><th scope="col">Does</th></tr></thead>
+        <tbody>
+          <tr><th scope="row"><code>/start</code></th><td>Opens the bot and the menu</td></tr>
+          <tr><th scope="row"><code>/menu</code></th><td>Everything, as buttons</td></tr>
+          <tr><th scope="row"><code>/help</code></th><td>How to use it without commands</td></tr>
+          <tr><th scope="row"><code>/skills</code></th><td>Capability list, generated from the code</td></tr>
+          <tr><th scope="row"><code>/privacy</code></th><td>What is stored, and the two data switches</td></tr>
+          <tr><th scope="row"><code>/memory</code></th><td>What is remembered about you</td></tr>
+          <tr><th scope="row"><code>/reminders</code></th><td>Your pending reminders</td></tr>
+          <tr><th scope="row"><code>/forget</code></th><td>Deletes everything stored about you</td></tr>
+          <tr><th scope="row"><code>/id</code></th><td>Your Telegram ID and chat ID</td></tr>
+          <tr><th scope="row"><code>/voice</code></th><td>Turns voice replies on or off</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap wrap--content">
+    <h2>How your messages are processed</h2>
+    <p class="small" class="mt-s max-56">This is the part most product pages
+    leave out. Here is the actual path of one message in the hosted bot.</p>
+    <div class="steps" class="mt-1">
+      <div class="step">
+        <div><h3>Telegram delivers it</h3><p>To the bot, on the operator's server.</p></div>
+      </div>
+      <div class="step">
+        <div><h3>The server reads it</h3><p>Text, files and links are parsed there. Memory is read from one JSON file.</p></div>
+      </div>
+      <div class="step">
+        <div><h3>A provider answers</h3><p>The prompt goes to Google's Gemini API, then Groq, then a last resort.</p></div>
+      </div>
+      <div class="step">
+        <div><h3>The reply comes back</h3><p>Files are generated on the server and uploaded to Telegram.</p></div>
+      </div>
+    </div>
+    <div class="notice notice--warn" class="mt-2">
+      <div><strong>Do not assume the hosted bot keeps your data on your device.</strong> It does not.
+      Your message passes through the operator's server and reaches an AI provider. Hosting moves
+      where the server sits; it does not remove the provider from the path.</div>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap wrap--content">
+    <h2>What is stored, and how to remove it</h2>
+    <div class="table-wrap" class="mt-1">
+      <table>
+        <caption>Storage in the hosted bot</caption>
+        <thead><tr><th scope="col">Stored</th><th scope="col">Where</th><th scope="col">Removed by</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Name, language, notes</th><td>One JSON file on the server</td><td><code>/forget</code></td></tr>
+          <tr><th scope="row">Reminders</th><td>Same file</td><td><code>/forget</code></td></tr>
+          <tr><th scope="row">Mistake counters</th><td>Same file, no message text</td><td><code>/privacy</code> switch</td></tr>
+          <tr><th scope="row">Message text</th><td>Provider's systems for the request</td><td>Not stored by the bot</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small" class="mt-1">Full detail, including the two switches and your rights,
+    is in the <a href="privacy.html">privacy policy</a>.</p>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap wrap--content">
+    <h2>Availability</h2>
+    <p class="small" class="mt-s max-56">The hosted bot runs on free-tier
+    infrastructure. That has two honest consequences:</p>
+    <ul class="prose mt-s indent">
+      <li>When every model in the chain is rate limited, the reply is a short "try again in a
+      minute", not an invented answer.</li>
+      <li>The service can be paused or restarted without notice. There is no uptime guarantee and
+      no status page, because there is no real status source to publish.</li>
+    </ul>
+    <p class="small" class="mt-s">If you need a guarantee, self-host: then the uptime
+    is yours to manage. <a href="self-hosted.html">Self-hosting</a>.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap wrap--content">
+    <h2>Support</h2>
+    <p class="small" class="mt-s max-54">Bugs, abuse and privacy requests have
+    different routes. They are listed on the contact page.</p>
+    <div class="hero__actions" class="mt-2">
+      <a class="btn btn--ghost" href="contact.html">Contact and reporting</a>
+      <a class="link" href="faq.html">FAQ</a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div>
+        <a class="brand" href="index.html" aria-label="Avenor home">
+          <svg class="mark" aria-hidden="true"><use href="#avMark"/></svg>
+          <span>Avenor<i>.</i></span>
+        </a>
+        <p class="small mt-s">A Telegram assistant that writes real files. Hosted, or run it yourself.</p>
+      </div>
+      <div>
+        <h2>Product</h2>
+        <ul>
+          <li><a href="features.html">Features</a></li>
+          <li><a href="hosted.html">Hosted bot</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Developers</h2>
+        <ul>
+          <li><a href="self-hosted.html">Self-hosting</a></li>
+          <li><a href="docs.html">Documentation</a></li>
+          <li><a href="changelog.html">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Legal and support</h2>
+        <ul>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="terms.html">Terms</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__bottom">
+      <span>© 2026 Deepak Danodia. Source code is MIT licensed. The Avenor name and mark belong to the operator.</span>
+      <span>Not affiliated with Telegram or Discord.</span>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/main.js?v=7" defer></script>
+</body>
+</html>
