@@ -1,5 +1,15 @@
 # Changelog
 
+## 6 December 2026, late
+
+- Colour system rebuilt on the supplied palette: `#0C1017` page, `#111722` and
+  `#151E2A` surfaces, `#F2F4F8` text, `#B68CFF` accent, `#E8EDF4` action.
+  Thirteen neutral steps and eleven brand steps, semantic roles on top.
+- Fixed 50 elements that carried two `class` attributes. The markup is valid again.
+- Verified 11 pages at nine widths from 320px to 1920px with no horizontal overflow.
+- `DESIGN.md` rewritten with the final HEX values, ramps, roles, type scale,
+  layout widths, motion and the list of patterns this site does not use.
+
 ## 6 December 2026
 
 - Six new pages: hosted, self-hosted, documentation, FAQ, contact, changelog.

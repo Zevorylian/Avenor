@@ -25,11 +25,11 @@
 <meta name="twitter:title" content="Self-hosting · Avenor">
 <meta name="twitter:description" content="Run Avenor yourself: requirements, environment variables, deployment on Render or a VPS, storage, backup, health checks, updates and the security you take on.">
 <meta name="twitter:image" content="https://avenor.netlify.app/assets/img/og.jpg">
-<link rel="icon" href="assets/img/favicon.svg?v=8" type="image/svg+xml">
-<link rel="icon" href="assets/img/icon-192.png?v=8" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=8">
+<link rel="icon" href="assets/img/favicon.svg?v=9" type="image/svg+xml">
+<link rel="icon" href="assets/img/icon-192.png?v=9" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=9">
 <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/main.css?v=8">
+<link rel="stylesheet" href="assets/css/main.css?v=9">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -91,7 +91,7 @@
     <h1 class="page-title">Run your own copy</h1>
     <p class="lede">One Python process, three environment variables, one JSON file. You own the
     server, the keys and the memory file.</p>
-    <div class="hero__actions" class="mt-3">
+    <div class="hero__actions mt-3">
       <a class="btn btn--ghost" href="https://github.com/Zevorylian/avenor-ai-bot" rel="noopener">Source repository</a>
       <a class="link" href="docs.html">Full documentation</a>
     </div>
@@ -101,7 +101,7 @@
 <section class="tight">
   <div class="wrap wrap--content">
     <h2>Requirements</h2>
-    <div class="table-wrap" class="mt-1">
+    <div class="table-wrap mt-1">
       <table>
         <caption>What the host needs</caption>
         <thead><tr><th scope="col">Piece</th><th scope="col">Why</th><th scope="col">Required</th></tr></thead>
@@ -114,7 +114,7 @@
         </tbody>
       </table>
     </div>
-    <p class="small" class="mt-1">No database, no Redis, no reverse proxy. The bot is a
+    <p class="small mt-1">No database, no Redis, no reverse proxy. The bot is a
     long-running process with no inbound port requirement.</p>
   </div>
 </section>
@@ -122,7 +122,7 @@
 <section class="tight">
   <div class="wrap wrap--content">
     <h2>Install</h2>
-    <div class="code" class="mt-1">
+    <div class="code mt-1">
       <div class="code__bar"><span>terminal</span><button class="copy" type="button" data-copy="#sh-install">Copy</button></div>
       <pre id="sh-install"><code><span class="p">$</span> git clone https://github.com/Zevorylian/avenor-ai-bot.git
 <span class="p">$</span> cd avenor-ai-bot
@@ -130,7 +130,7 @@
 <span class="p">$</span> cp .env.example .env
 <span class="p">$</span> python bot.py</code></pre>
     </div>
-    <div class="notice" class="mt-1">
+    <div class="notice mt-1">
       <div><strong><code>.env.example</code> is a template.</strong> Editing it changes nothing. The
       bot reads the real environment: the <code>.env</code> file you created, or the variables set
       in your host's dashboard.</div>
@@ -141,10 +141,10 @@
 <section class="tight">
   <div class="wrap wrap--content">
     <h2>Configuration</h2>
-    <p class="small" class="mt-s max-56">Three values are required. Everything
+    <p class="small mt-s max-56">Three values are required. Everything
     else has a working default in the code, so setting a variable changes a default rather than
     making the bot run.</p>
-    <div class="table-wrap" class="mt-1">
+    <div class="table-wrap mt-1">
       <table>
         <caption>Environment variables</caption>
         <thead><tr><th scope="col">Variable</th><th scope="col">Required</th><th scope="col">What it does</th></tr></thead>
@@ -160,7 +160,7 @@
         </tbody>
       </table>
     </div>
-    <p class="small" class="mt-1">The full list, with a note on every line, is in
+    <p class="small mt-1">The full list, with a note on every line, is in
     <code>.env.example</code> in the repository.</p>
   </div>
 </section>
@@ -168,7 +168,7 @@
 <section class="tight">
   <div class="wrap wrap--content">
     <h2>Runtime architecture</h2>
-    <dl class="defs" class="mt-1">
+    <dl class="defs mt-1">
       <div class="defs__row"><dt><code>bot.py</code></dt><dd>Handlers, commands, model chain, research, file building, self-improvement.</dd></div>
       <div class="defs__row"><dt><code>memory.py</code></dt><dd>The JSON store, with atomic writes.</dd></div>
       <div class="defs__row"><dt><code>packs.py</code></dt><dd>The prompt: twelve always-on rules plus the packs a message needs.</dd></div>
@@ -180,7 +180,7 @@
 <section class="tight">
   <div class="wrap wrap--content">
     <h2>Deployment</h2>
-    <div class="table-wrap" class="mt-1">
+    <div class="table-wrap mt-1">
       <table>
         <caption>Three ways to run it</caption>
         <thead><tr><th scope="col">Host</th><th scope="col">How</th></tr></thead>
@@ -197,7 +197,7 @@
 <section class="tight">
   <div class="wrap wrap--content">
     <h2>Storage and backup</h2>
-    <p class="small" class="mt-s max-56">Everything the bot remembers lives in
+    <p class="small mt-s max-56">Everything the bot remembers lives in
     one JSON file, written atomically so a crash cannot leave half a file behind.</p>
     <ul class="prose mt-s indent">
       <li><strong>Backup</strong> is a copy of that file. No dump command, no migration step.</li>
@@ -212,7 +212,7 @@
 <section class="tight">
   <div class="wrap wrap--content">
     <h2>Health, logs and updates</h2>
-    <div class="table-wrap" class="mt-1">
+    <div class="table-wrap mt-1">
       <table>
         <caption>Operating the process</caption>
         <thead><tr><th scope="col">Task</th><th scope="col">How</th></tr></thead>
@@ -230,7 +230,7 @@
 <section class="tight">
   <div class="wrap wrap--content">
     <h2>Troubleshooting</h2>
-    <div class="table-wrap" class="mt-1">
+    <div class="table-wrap mt-1">
       <table>
         <caption>Symptom to cause</caption>
         <thead><tr><th scope="col">Symptom</th><th scope="col">Cause</th></tr></thead>
@@ -249,7 +249,7 @@
 <section class="tight">
   <div class="wrap wrap--content">
     <h2>What you take on</h2>
-    <p class="small" class="mt-s max-56">Self-hosting moves responsibility to
+    <p class="small mt-s max-56">Self-hosting moves responsibility to
     you. That is the trade for control.</p>
     <ul class="prose mt-s indent">
       <li>The server, its patching and its uptime.</li>
@@ -258,7 +258,7 @@
       <li>Complying with the law where you and your users are.</li>
       <li>Deciding what your users are told about their data.</li>
     </ul>
-    <div class="notice notice--warn" class="mt-2">
+    <div class="notice notice--warn mt-2">
       <div><strong>Self-hosting does not remove Telegram or the AI provider.</strong> Messages still
       travel through Telegram and still reach the model provider. What changes is who runs the
       middle server and who holds the memory file.</div>
@@ -269,9 +269,9 @@
 <section>
   <div class="wrap wrap--content">
     <h2>Licence and identity</h2>
-    <p class="small" class="mt-s max-56">The source code is MIT licensed. That
+    <p class="small mt-s max-56">The source code is MIT licensed. That
     licence covers the code, not the brand.</p>
-    <div class="table-wrap" class="mt-1">
+    <div class="table-wrap mt-1">
       <table>
         <caption>What the licence does and does not cover</caption>
         <thead><tr><th scope="col">Item</th><th scope="col">Covered by MIT</th></tr></thead>
@@ -283,7 +283,7 @@
         </tbody>
       </table>
     </div>
-    <p class="small" class="mt-1">If you run a modified copy, say that it is your
+    <p class="small mt-1">If you run a modified copy, say that it is your
     deployment and not the official bot.</p>
   </div>
 </section>
@@ -329,6 +329,6 @@
     </div>
   </div>
 </footer>
-<script src="assets/js/main.js?v=8" defer></script>
+<script src="assets/js/main.js?v=9" defer></script>
 </body>
 </html>

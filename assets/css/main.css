@@ -6,62 +6,64 @@
 
 /* ---------- 1. Core ramps ------------------------------------------------ */
 :root {
-  /* Neutral, cool. Carries almost every surface. */
-  --n950: #0a0c10;
-  --n900: #0e1116;
-  --n850: #131820;
-  --n800: #191f29;
-  --n700: #232a36;
-  --n600: #333b4a;
-  --n500: #4e5768;
-  --n400: #6e7789;
-  --n300: #98a0b0;
-  --n200: #c2c8d4;
-  --n100: #e2e6ee;
-  --n50:  #f4f5f8;
+  /* Neutral. Carries almost every surface. */
+  --n950: #080b10;
+  --n900: #0c1017;
+  --n850: #111722;
+  --n800: #151e2a;
+  --n750: #1c2735;
+  --n700: #222c39;
+  --n600: #303b4b;
+  --n500: #4a5666;
+  --n400: #6b7688;
+  --n300: #8f9bae;
+  --n200: #bec7d3;
+  --n100: #dde3eb;
+  --n50:  #f2f4f8;
 
-  /* Brand. One hue, ten steps. Used sparingly: mark, link, focus. */
-  --b900: #2a0f5c;
-  --b800: #3d1885;
-  --b700: #5d2bc7;
-  --b600: #7c3aea;
-  --b500: #9b4ff2;
-  --b400: #b06bf7;
-  --b300: #c68cfa;
-  --b200: #ddb4fc;
-  --b100: #f0dcfe;
-  --b50:  #f9efff;
+  /* Brand. One hue, eleven steps. */
+  --b950: #251d38;
+  --b900: #3d1c78;
+  --b800: #562aa8;
+  --b700: #6e3acc;
+  --b600: #8650e8;
+  --b500: #9e6bfa;
+  --b400: #b68cff;
+  --b300: #c9acff;
+  --b200: #dcc9ff;
+  --b100: #eadfff;
+  --b50:  #f5efff;
 
   /* Status text only. Never a fill, never a pill. */
-  --ok:     #7fd6b0;
-  --warn:   #e8bc7c;
-  --danger: #ff8f8f;
-  --info:   #9dc0ff;
+  --ok:     #83cda7;
+  --warn:   #e7bd7a;
+  --danger: #ed9298;
 }
 
 /* ---------- 2. Semantic roles -------------------------------------------- */
 :root {
-  --bg:          var(--n900);
-  --surface:     var(--n850);
-  --surface-2:   var(--n800);
+  --bg:            var(--n900);
+  --surface:       var(--n850);
+  --surface-2:     var(--n800);
+  --surface-3:     var(--n750);
 
-  --text:        var(--n100);
-  --text-soft:   var(--n200);
-  --text-muted:  var(--n300);
+  --text:          var(--n50);
+  --text-soft:     var(--n200);
+  --text-muted:    var(--n300);
 
-  /* The action is a surface, not a hue: near-white on a dark page. */
-  --action-bg:     var(--n100);
-  --action-text:   var(--n950);
-  --action-bg-hover: var(--n50);
+  /* The action is a surface, not a hue. */
+  --action-bg:       #e8edf4;
+  --action-text:     #10151d;
+  --action-bg-hover: #f5f8fc;
 
-  /* Accent, used once or twice per screen. */
-  --accent:        var(--b400);
-  --accent-text:   var(--b300);
-  --accent-soft:   rgba(176, 107, 247, 0.10);
-  --focus:         var(--b400);
+  /* Accent, spent once or twice per screen. */
+  --accent:      var(--b400);
+  --accent-text: var(--b300);
+  --accent-soft: var(--b950);
+  --focus:       var(--b300);
 
-  --line:        rgba(226, 230, 238, 0.14);
-  --line-soft:   rgba(226, 230, 238, 0.07);
+  --line:      var(--n600);
+  --line-soft: var(--n700);
 
   /* Shape: two radii. Controls small, containers larger. */
   --r-sm: 4px;
@@ -132,7 +134,7 @@ a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; }
 p { margin: 0 0 0.85rem; }
 p:last-child { margin-bottom: 0; }
-::selection { background: var(--b700); color: var(--n50); }
+::selection { background: var(--b800); color: var(--n50); }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: var(--r-sm); }
 
 .skip {

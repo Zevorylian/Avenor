@@ -28,6 +28,13 @@ Netlify → Import from GitHub → this repository.
 
 `netlify.toml` sets both. Every push to `main` redeploys.
 
+## Quality checks run
+
+```
+node widths.js    # 11 pages × 9 widths, 320 to 1920, no horizontal overflow
+node audit9.js    # landmarks, headings, targets, metadata, structured data, links
+```
+
 ## Design rules
 
 Read `DESIGN.md` before changing a page. Colour is layered: core ramps
