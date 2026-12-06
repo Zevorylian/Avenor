@@ -28,6 +28,44 @@ Netlify → Import from GitHub → this repository.
 
 `netlify.toml` sets both. Every push to `main` redeploys.
 
+## Link previews
+
+When the site is shared, the card comes from the `og:` tags in each page. The
+image URL is absolute and carries `?v=13`, so a platform that cached an older
+card refetches it.
+
+Three things have to be true, and all three are checked by the tool below:
+
+1. The page answers `200` on the final URL, over https.
+2. `og:image` is an absolute `https://` URL that returns an image under 600 KB,
+   at least 300 px wide and no wider than 4:1. The card here is 1200x630 JPEG,
+   about 36 KB.
+3. The tags sit inside the first 300 KB of HTML. Here the head is about 3 KB.
+
+```
+node tools/check-preview.js https://your-domain/
+```
+
+Cached cards:
+
+- Telegram: send the link to `@WebpageBot` and it re-reads the page.
+- WhatsApp: no cache tool. Changing the `?v=` on the image URL is the only lever.
+- GitHub repository preview: Settings, Social preview, upload
+  `assets/img/icon-512.png`.
+
+## Setting the domain
+
+The pages ship with a placeholder, `https://avenor.netlify.app`. Once Netlify
+gives you the real address:
+
+```
+./tools/set-domain.sh https://your-real-domain.netlify.app
+```
+
+That rewrites the canonical URL, `og:url`, `og:image`, the sitemap and
+robots.txt together. Do not change one without the others; a mismatch is how
+previews break.
+
 ## Quality checks run
 
 ```
