@@ -1,5 +1,14 @@
 # Changelog
 
+## 7 December 2026, build stamp
+
+A deployed copy can now say which build it is, without opening developer tools.
+
+- every page carries a comment directly under `<head>`: `<!-- build: ... -->`
+- `version.txt` at the site root carries the same id
+- if the two do not match, or the file is missing, the deployment is not the one
+  in this repository
+
 ## 7 December 2026, audit pass
 
 Line-by-line pass over every file.
