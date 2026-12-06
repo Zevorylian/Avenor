@@ -1,5 +1,18 @@
 # Changelog
 
+## 6 December 2026, night
+
+- Fixed the page container. `.wrap.col` was capping the container itself at the
+  reading width, so every page floated as a 640px strip in the middle of a
+  laptop or desktop screen. The container now stays wide and the text column is
+  capped and centred inside it.
+- Added a large-screen tier: at 1440px the column is 700px, at 1760px it is
+  760px with a 1280px container and larger type, so a 1920 or 2560 screen does
+  not show a narrow column with empty space on both sides.
+- Documentation sidebar now collapses at 900px instead of 1024px, so a 1024
+  laptop keeps the sidebar.
+- Verified 11 pages at 320, 375, 390, 430, 768, 1024, 1280, 1440 and 1920.
+
 ## 6 December 2026, late
 
 - Colour system rebuilt on the supplied palette: `#0C1017` page, `#111722` and
