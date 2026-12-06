@@ -28,6 +28,13 @@ Netlify → Import from GitHub → this repository.
 
 `netlify.toml` sets both. Every push to `main` redeploys.
 
+## Design rules
+
+Read `DESIGN.md` before changing a page. Colour is layered: core ramps
+(twelve neutral, ten brand) → semantic roles → components. A component never
+names a hex. The primary action is a light surface, not a purple fill, and the
+accent is limited to the mark, links, focus and one rule.
+
 ## Design tokens
 
 Everything visual comes from the `:root` block in `assets/css/main.css`.
