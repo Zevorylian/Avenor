@@ -18,8 +18,8 @@
 <meta property="og:title" content="Avenor · Self-hosting">
 <meta property="og:description" content="Run Avenor yourself: requirements, environment variables, deployment on Render or a VPS, storage, backup, health checks, updates and the security you take on.">
 <meta property="og:url" content="https://avenor.netlify.app/self-hosted">
-<meta property="og:image" content="https://avenor.netlify.app/assets/img/og.jpg?v=15">
-<meta property="og:image:secure_url" content="https://avenor.netlify.app/assets/img/og.jpg?v=15">
+<meta property="og:image" content="https://avenor.netlify.app/assets/img/og.jpg?v=16">
+<meta property="og:image:secure_url" content="https://avenor.netlify.app/assets/img/og.jpg?v=16">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -27,13 +27,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Avenor · Self-hosting">
 <meta name="twitter:description" content="Run Avenor yourself: requirements, environment variables, deployment on Render or a VPS, storage, backup, health checks, updates and the security you take on.">
-<meta name="twitter:image" content="https://avenor.netlify.app/assets/img/og.jpg?v=15">
+<meta name="twitter:image" content="https://avenor.netlify.app/assets/img/og.jpg?v=16">
 <meta name="twitter:image:alt" content="Avenor: an ivory tile with a black flame mascot and the words Ask. Get the file.">
-<link rel="icon" href="assets/img/favicon.svg?v=15" type="image/svg+xml">
-<link rel="icon" href="assets/img/icon-192.png?v=15" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=15">
+<link rel="icon" href="assets/img/favicon.svg?v=16" type="image/svg+xml">
+<link rel="icon" href="assets/img/icon-192.png?v=16" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=16">
 <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/main.css?v=15">
+<link rel="stylesheet" href="assets/css/main.css?v=16">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -72,7 +72,7 @@
     </a>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="navlinks" aria-label="Menu"><i></i></button>
     <nav class="nav__links" id="navlinks" aria-label="Primary">
-      <a class="nav__link" href="features.html">Features</a><a class="nav__link" href="hosted.html">Hosted</a><a class="nav__link" href="self-hosted.html" aria-current="page">Self-hosting</a><a class="nav__link" href="docs.html">Docs</a><a class="nav__link" href="faq.html">FAQ</a>
+      <a class="nav__link" href="features.html">Features</a><a class="nav__link" href="hosted.html">Hosted</a><a class="nav__link" href="self-hosted.html" aria-current="page">Self-hosting</a><a class="nav__link" href="faq.html">FAQ</a>
       <a class="btn nav__cta" href="https://t.me/AvenorAIBot?start=web_nav" rel="noopener">Open bot</a>
     </nav>
   </div>
@@ -86,7 +86,7 @@
     server, the keys and the memory file.</p>
     <div class="hero__actions mt-3">
       <a class="btn btn--ghost" href="https://github.com/Zevorylian/avenor-ai-bot" rel="noopener">Source repository</a>
-      <a class="link" href="docs.html">Full documentation</a>
+      <a class="link" href="self-hosted.html">Full setup guide</a>
     </div>
   </div>
 </section>
@@ -155,6 +155,66 @@
     </div>
     <p class="small mt-1">The full list, with a note on every line, is in
     <code>.env.example</code> in the repository.</p>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap wrap--content">
+    <h2 id="providers">Providers</h2>
+      <p>The model chain is ordered by real free-tier quota, so the roomiest models answer normal
+      chat and the scarce ones are last resorts.</p>
+      <div class="table-wrap">
+        <table>
+          <caption>Default model chain</caption>
+          <thead><tr><th scope="col">Models</th><th scope="col">Requests per minute</th><th scope="col">Position</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Gemma 4, 26B and 31B</th><td>30</td><td>First</td></tr>
+            <tr><th scope="row">Flash-Lite, 2.5, 3.1, 3.5</th><td>10 to 15</td><td>Middle</td></tr>
+            <tr><th scope="row">Flash, 2.5, 3-preview, 3.6, 3.8</th><td>5</td><td>Last</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>If the whole chain fails it is walked again from the first model, because a rate limit is
+      per minute. Groq is the second provider; a last resort sits behind it. <code>/diag</code>
+      shows which models are alive and prints the line to paste once you have pruned the dead ones.</p>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap wrap--content">
+    <h2>Platforms</h2>
+      <h3>Telegram</h3>
+      <p>The token comes from @BotFather. Send <code>/id</code> to the bot and put that number in
+      <code>OWNER_IDS</code>. If the bot posts to channels, it must be an administrator with Post
+      messages; a plain member cannot post at all.</p>
+      <h3>Discord</h3>
+      <p>Optional, same process. Slash commands: <code>/ask</code>, <code>/image</code>,
+      <code>/research</code>, <code>/remind</code>, <code>/reminders</code>, plus
+      <code>/join</code> and <code>/speak</code> when voice is on.</p>
+      <p>Three channel lists decide behaviour: auto channels answer everything, mention channels
+      answer on a mention or <code>/ask</code>, ignore channels never answer. A channel in none of
+      the lists answers freely, so the bot is never mysteriously silent.</p>
+      <p>Voice needs four things, and each fails differently: <code>discord.py</code> 2.7.1 or
+      newer, <code>libopus</code> on the host, <code>PyNaCl</code>, and
+      <code>discord-ext-voice-recv</code> installed from GitHub. <code>/diag</code> reports them one
+      by one.</p>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap wrap--content">
+    <h2>Security</h2>
+      <ul>
+        <li>Every outbound fetch resolves the host and refuses private, loopback and link-local
+        addresses, with a port allowlist.</li>
+        <li>Uploaded files and links are inspected before they are opened.</li>
+        <li><code>/improve</code> accepts four files only, requires an exact single match, rejects
+        <code>subprocess</code>, <code>eval</code> and <code>exec</code>, and compiles the result
+        before committing.</li>
+        <li>The GitHub token is scoped to one repository. There is no repository-creation call in
+        the code.</li>
+        <li>The JSON file is not encrypted by the bot. Use disk encryption if you need it at rest.</li>
+      </ul>
   </div>
 </section>
 
@@ -374,7 +434,7 @@ list every file you edited at the end.</code></pre>
         <h2>Developers</h2>
         <ul>
           <li><a href="self-hosted.html">Self-hosting</a></li>
-          <li><a href="docs.html">Documentation</a></li>
+          <li><a href="self-hosted.html">Setup guide</a></li>
           <li><a href="changelog.html">Changelog</a></li>
         </ul>
       </div>
@@ -393,6 +453,6 @@ list every file you edited at the end.</code></pre>
     </div>
   </div>
 </footer>
-<script src="assets/js/main.js?v=15" defer></script>
+<script src="assets/js/main.js?v=16" defer></script>
 </body>
 </html>

@@ -1,5 +1,22 @@
 # Changelog
 
+## 7 December 2026, duplicate removed
+
+Measured every page against every other page, main content only, and looked at
+all of them rendered.
+
+- `docs.html` repeated the setup content that `self-hosted.html` already had:
+  36.4% word overlap, the highest pair on the site. It also repeated the
+  commands table from `hosted.html`.
+- Its three unique sections moved to `self-hosted.html`: providers and the model
+  chain, the Telegram and Discord specifics, and the security rules.
+- `docs.html` deleted. The site is 10 pages, not 11.
+- Navigation drops to four items: Features, Hosted, Self-hosting, FAQ.
+- `/docs` and `/docs.html` now 301 to `/self-hosted`, so old links keep working.
+- Sitemap and footer updated to match.
+
+No page pair now overlaps by more than 36%, and that pair is now one page.
+
 ## 7 December 2026, build stamp
 
 A deployed copy can now say which build it is, without opening developer tools.
