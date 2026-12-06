@@ -1,5 +1,20 @@
 # Changelog
 
+## 7 December 2026, second pass
+
+Line-by-line pass over the code and the copy.
+
+- Page titles now start with the brand: the home page is simply `Avenor`, the
+  rest read `Avenor · Features`, `Avenor · Self-hosting`, and so on.
+- Removed four CSS rules nothing used: `.label`, `.sr-only`, `.wrap--reading`,
+  `.code .c`.
+- Removed the unused `--danger` role. The raised surfaces were defined but never
+  used, so section bands now sit on `--surface-2`, the code bar on `--surface-3`,
+  and notices on `--accent-soft`.
+- Two sentences were repeated word for word on different pages; both reworded.
+- Ramp and spacing steps that no component references are kept on purpose: they
+  are the documented palette, not dead code.
+
 ## 7 December 2026
 
 - Brand mark replaced with the supplied artwork: ivory `#F7F3E8` tile, flat
