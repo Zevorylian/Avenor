@@ -6,74 +6,72 @@
 
 /* ---------- 1. Core ramps ------------------------------------------------ */
 :root {
-  /* Neutral. Carries almost every surface. */
-  --n950: #080b10;
-  --n900: #0c1017;
-  --n850: #111722;
-  --n800: #151e2a;
-  --n750: #1c2735;
-  --n700: #222c39;
-  --n600: #303b4b;
-  --n500: #4a5666;
-  --n400: #6b7688;
-  --n300: #8f9bae;
-  --n200: #bec7d3;
-  --n100: #dde3eb;
-  --n50:  #f2f4f8;
+  /* Warm neutral. Paper, ink, rules. */
+  --n50:  #fbf9f4;
+  --n100: #f4f1e9;
+  --n200: #ede9de;
+  --n300: #e3ded1;
+  --n400: #d9d3c6;
+  --n500: #b9b3a5;
+  --n600: #8f8a7d;
+  --n700: #60665d;
+  --n800: #3a4038;
+  --n900: #20251f;
+  --n950: #141813;
 
-  /* Brand. One hue, eleven steps. */
-  --b950: #251d38;
-  --b900: #3d1c78;
-  --b800: #562aa8;
-  --b700: #6e3acc;
-  --b600: #8650e8;
-  --b500: #9e6bfa;
-  --b400: #b68cff;
-  --b300: #c9acff;
-  --b200: #dcc9ff;
-  --b100: #eadfff;
-  --b50:  #f5efff;
+  /* Sage. The one accent, plus a terracotta for focus. */
+  --a50:  #f0f3ed;
+  --a100: #e2e8dc;
+  --a200: #c8d2c0;
+  --a300: #a9b79f;
+  --a400: #84957a;
+  --a500: #63745b;
+  --a600: #4f6048;
+  --a700: #3e4c38;
+  --a800: #2c3627;
+  --a900: #1b2118;
 
-  /* Status text only. Never a fill, never a pill. */
-  --ok:     #83cda7;
-  --warn:   #e7bd7a;
+  --t500: #b46c48;
+  --t600: #9a5a3a;
+
+  /* Status text only. */
+  --ok:     #3f7a52;
+  --warn:   #8a6516;
+  --danger: #a4453c;
 }
 
 /* ---------- 2. Semantic roles -------------------------------------------- */
 :root {
-  --bg:            var(--n900);
-  --surface:       var(--n850);
-  --surface-2:     var(--n800);
-  --surface-3:     var(--n750);
+  --bg:            #f4f1e9;
+  --surface:       #ffffff;
+  --surface-2:     #fbf9f4;
+  --surface-3:     #f0f3ed;
 
-  --text:          var(--n50);
-  --text-soft:     var(--n200);
-  --text-muted:    var(--n300);
+  --text:          #20251f;
+  --text-soft:     #3a4038;
+  --text-muted:    #60665d;
 
-  /* The action is a surface, not a hue. */
-  --action-bg:       #e8edf4;
-  --action-text:     #10151d;
-  --action-bg-hover: #f5f8fc;
+  /* The action is the accent with white on it: 5.0:1. */
+  --action-bg:       #63745b;
+  --action-text:     #ffffff;
+  --action-bg-hover: #4f6048;
 
-  /* Accent, spent once or twice per screen. */
-  --accent:      var(--b400);
-  --accent-text: var(--b300);
-  --accent-soft: var(--b950);
-  --focus:       var(--b300);
+  /* Links use the darker sage (6.0:1); the mid sage is for rules and fills. */
+  --accent:      #63745b;
+  --accent-text: #4f6048;
+  --accent-soft: #f0f3ed;
+  --focus:       #b46c48;
 
-  --line:      var(--n600);
-  --line-soft: var(--n700);
+  --line:      #d9d3c6;
+  --line-soft: #e3ded1;
 
-  /* Shape: two radii. Controls small, containers larger. */
   --r-sm: 4px;
   --r-md: 8px;
 
-  /* Spacing, 4px base */
   --s1: 0.25rem;  --s2: 0.5rem;   --s3: 0.75rem;  --s4: 1rem;
   --s5: 1.5rem;   --s6: 2rem;     --s7: 3rem;     --s8: 4rem;
   --s9: 6rem;
 
-  /* Type */
   --sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
@@ -87,7 +85,6 @@
   --fs-label:   0.75rem;
   --fs-code:    0.8125rem;
 
-  /* Layout */
   --w-wide:    1120px;
   --w-content: 760px;
   --w-reading: 640px;
@@ -95,12 +92,9 @@
   --nav-h:     62px;
   --gut:       clamp(1.25rem, 5vw, 3rem);
 
-  /* Motion */
   --dur-fast: 0.12s;
   --dur:      0.18s;
   --ease:     cubic-bezier(0.22, 0.61, 0.36, 1);
-
-  /* Breakpoints: 520, 860, 1024 (media queries below) */
 }
 
 /* ---------- 3. Reset ----------------------------------------------------- */
@@ -133,7 +127,7 @@ a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; }
 p { margin: 0 0 0.85rem; }
 p:last-child { margin-bottom: 0; }
-::selection { background: var(--b800); color: var(--n50); }
+::selection { background: #c8d2c0; color: #20251f; }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; border-radius: var(--r-sm); }
 
 .skip {
@@ -187,7 +181,7 @@ section.tight { padding-block: clamp(1.5rem, 3vw, 2.25rem); }
 /* ---------- 6. Navigation ------------------------------------------------ */
 .nav {
   position: sticky; top: 0; z-index: 50;
-  background: rgba(14, 17, 22, 0.9);
+  background: rgba(244, 241, 233, 0.92);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border-bottom: 1px solid transparent;
@@ -197,7 +191,7 @@ section.tight { padding-block: clamp(1.5rem, 3vw, 2.25rem); }
 .nav__in { display: flex; align-items: center; min-height: var(--nav-h); gap: var(--s5); }
 
 .brand { display: inline-flex; align-items: center; min-height: 44px; font-size: 1.0625rem; font-weight: 600; letter-spacing: -0.03em; }
-.brand .mark { width: 26px; height: 26px; margin-right: 0.5rem; flex: none; border-radius: var(--r-sm); }
+.brand .mark { width: 26px; height: 26px; margin-right: 0.5rem; flex: none; border-radius: var(--r-sm); box-shadow: 0 0 0 1px var(--line); }
 
 .nav__links { display: flex; align-items: center; gap: 0.25rem; margin-left: auto; }
 .nav__link {
@@ -295,9 +289,9 @@ section.tight { padding-block: clamp(1.5rem, 3vw, 2.25rem); }
 .split .link { margin-top: var(--s3); }
 
 /* Code */
-.code { min-width: 0; border: 1px solid var(--line-soft); border-radius: var(--r-md); background: var(--surface); overflow: hidden; }
+.code { min-width: 0; border: 1px solid var(--line); border-radius: var(--r-md); background: var(--surface); overflow: hidden; }
 .code__bar {
-  background: var(--surface-3);
+  background: var(--surface-2);
   display: flex; align-items: center; justify-content: space-between; gap: var(--s3);
   padding: 0.45rem 0.7rem; border-bottom: 1px solid var(--line-soft);
   font-family: var(--mono); font-size: 0.75rem; color: var(--text-muted);
@@ -319,12 +313,12 @@ section.tight { padding-block: clamp(1.5rem, 3vw, 2.25rem); }
 .code .p { color: var(--accent-text); user-select: none; }
 
 /* Tables */
-.table-wrap { overflow-x: auto; border: 1px solid var(--line-soft); border-radius: var(--r-md); }
+.table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: var(--r-md); }
 .table-wrap:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 table { width: 100%; border-collapse: collapse; font-size: var(--fs-small); min-width: 460px; }
 caption { text-align: left; padding: var(--s3) var(--s4); color: var(--text-muted); font-size: var(--fs-meta); }
 th, td { text-align: left; padding: 0.6rem var(--s4); border-bottom: 1px solid var(--line-soft); vertical-align: top; }
-thead th { font-size: var(--fs-meta); font-weight: 600; color: var(--text-muted); background: var(--surface); }
+thead th { font-size: var(--fs-meta); font-weight: 600; color: var(--text-muted); background: var(--surface-2); }
 tbody th { font-weight: 600; color: var(--text); }
 td { color: var(--text-soft); }
 tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
@@ -368,7 +362,7 @@ tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
   display: grid; grid-template-columns: minmax(0, 1fr) auto;
   gap: clamp(1.5rem, 4vw, 3.5rem); align-items: center;
 }
-.hero__mark { width: clamp(84px, 8.5vw, 124px); height: auto; flex: none; border-radius: var(--r-md); }
+.hero__mark { width: clamp(84px, 8.5vw, 124px); height: auto; flex: none; border-radius: var(--r-md); box-shadow: 0 0 0 1px var(--line); }
 .wrap.col > .hero__grid { max-width: min(100%, 940px); }
 .hero h1 { max-width: 20ch; }
 .hero .lede { margin-top: var(--s4); max-width: 46ch; }
@@ -406,7 +400,7 @@ tbody tr:last-child th, tbody tr:last-child td { border-bottom: 0; }
 .prose strong { color: var(--text); font-weight: 600; }
 .prose hr { border: 0; border-top: 1px solid var(--line-soft); margin: 2rem 0; }
 .prose blockquote { margin: 1.25rem 0; padding: 0.6rem 0 0.6rem 1rem; border-left: 2px solid var(--line); color: var(--text-soft); font-size: var(--fs-small); }
-.prose code { background: var(--surface); padding: 0.1em 0.3em; border-radius: var(--r-sm); color: var(--accent-text); }
+.prose code { background: var(--surface-3); padding: 0.1em 0.3em; border-radius: var(--r-sm); color: var(--accent-text); }
 .prose .table-wrap { margin: 1rem 0 1.4rem; }
 
 /* Footer */

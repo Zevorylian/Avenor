@@ -5,77 +5,67 @@ the average of the internet.
 
 ## Art direction
 
-Premium, calm, editorial, technically credible. One typeface, one accent, two
+Paper-like, calm, editorial, technically credible. One typeface, one accent, two
 radii, hairline rules instead of shadows. Nothing glows, nothing floats, nothing
 gradients except the flame mark itself.
 
 ## Colour
 
-Three layers. A component never names a hex.
-
-1. **Core ramps** in `:root` — thirteen neutral steps (`--n950` … `--n50`) and
-   eleven brand steps (`--b950` … `--b50`).
-2. **Semantic roles** — `--bg`, `--surface`, `--text`, `--action-bg`, `--accent`,
-   `--line`. Roles point at ramp steps.
-3. **Components** use roles only.
+Light, warm, paper-like. Three layers: core ramps, semantic roles, components.
+A component never names a hex.
 
 ### Semantic roles
 
-| Role | HEX | Ramp | Used for |
-|---|---|---|---|
-| `--bg` | `#0C1017` | n900 | Page |
-| `--surface` | `#111722` | n850 | Code blocks, table headers |
-| `--surface-2` | `#151E2A` | n800 | Raised blocks |
-| `--surface-3` | `#1C2735` | n750 | Highest surface |
-| `--text` | `#F2F4F8` | n50 | Body and headings |
-| `--text-soft` | `#BEC7D3` | n200 | Secondary copy |
-| `--text-muted` | `#8F9BAE` | n300 | Meta, captions |
-| `--action-bg` | `#E8EDF4` | — | Primary button fill |
-| `--action-text` | `#10151D` | — | Text on the button |
-| `--accent` | `#B68CFF` | b400 | Active rule, markers |
-| `--accent-text` | `#C9ACFF` | b300 | Links, hover |
-| `--accent-soft` | `#251D38` | b950 | Selection wash |
-| `--focus` | `#C9ACFF` | b300 | Focus ring |
-| `--line` | `#303B4B` | n600 | Primary border |
-| `--line-soft` | `#222C39` | n700 | Subtle border |
-| `--ok` | `#83CDA7` | — | Success text only |
-| `--warn` | `#E7BD7A` | — | Warning text only |
-| `--danger` | `#ED9298` | — | Error text only |
+| Role | HEX | RGB | HSL | Used for |
+|---|---|---|---|---|
+| `--bg` | `#F4F1E9` | 244,241,233 | 43°,31%,94% | Page |
+| `--surface` | `#FFFFFF` | 255,255,255 | 0°,0%,100% | Cards, code, tables |
+| `--surface-2` | `#FBF9F4` | 251,249,244 | 40°,50%,97% | Section bands, table head |
+| `--surface-3` | `#F0F3ED` | 240,243,237 | 90°,20%,94% | Inline code, notices |
+| `--text` | `#20251F` | 32,37,31 | 111°,9%,13% | Body and headings |
+| `--text-soft` | `#3A4038` | 58,64,56 | 100°,7%,24% | Secondary copy |
+| `--text-muted` | `#60665D` | 96,102,93 | 96°,5%,38% | Meta, captions |
+| `--action-bg` | `#63745B` | 99,116,91 | 96°,12%,41% | Primary button fill |
+| `--action-text` | `#FFFFFF` | 255,255,255 | 0°,0%,100% | Text on the button |
+| `--action-bg-hover` | `#4F6048` | 79,96,72 | 106°,14%,33% | Button hover |
+| `--accent` | `#63745B` | 99,116,91 | 96°,12%,41% | Rules, markers |
+| `--accent-text` | `#4F6048` | 79,96,72 | 106°,14%,33% | Links |
+| `--accent-soft` | `#F0F3ED` | 240,243,237 | 90°,20%,94% | Notice wash |
+| `--focus` | `#B46C48` | 180,108,72 | 21°,43%,49% | Focus ring, second accent |
+| `--line` | `#D9D3C6` | 217,211,198 | 42°,20%,81% | Borders |
+| `--line-soft` | `#E3DED1` | 227,222,209 | 43°,24%,85% | Subtle rules |
 
 ### Ramps
 
-| Step | Neutral | Brand |
+| Step | Warm neutral | Sage |
 |---|---|---|
-| 950 | `#080B10` | `#251D38` |
-| 900 | `#0C1017` | `#3D1C78` |
-| 850 | `#111722` | `#562AA8` |
-| 800 | `#151E2A` | `#6E3ACC` |
-| 750 | `#1C2735` | `#8650E8` |
-| 700 | `#222C39` | `#9E6BFA` |
-| 600 | `#303B4B` | `#B68CFF` |
-| 500 | `#4A5666` | `#C9ACFF` |
-| 400 | `#6B7688` | `#DCC9FF` |
-| 300 | `#8F9BAE` | `#EADFFF` |
-| 200 | `#BEC7D3` | `#F5EFFF` |
-| 100 | `#DDE3EB` | — |
-| 50 | `#F2F4F8` | — |
+| 50 | `#FBF9F4` | `#F0F3ED` |
+| 100 | `#F4F1E9` | `#E2E8DC` |
+| 200 | `#EDE9DE` | `#C8D2C0` |
+| 300 | `#E3DED1` | `#A9B79F` |
+| 400 | `#D9D3C6` | `#84957A` |
+| 500 | `#B9B3A5` | `#63745B` |
+| 600 | `#8F8A7D` | `#4F6048` |
+| 700 | `#60665D` | `#3E4C38` |
+| 800 | `#3A4038` | `#2C3627` |
+| 900 | `#20251F` | `#1B2118` |
+| 950 | `#141813` | — |
 
-**The accent is not a button colour.** The primary action is a light surface with
-dark text. Purple appears in the mark, in links, in the focus ring, and in one
-thin rule per screen.
+Terracotta `#B46C48` is the second accent, used for the focus ring only.
 
 ### Measured contrast
 
 | Pair | Ratio |
 |---|---|
-| Text on page | 17.3:1 |
-| Secondary on page | 11.2:1 |
-| Muted on page | 6.8:1 |
-| Muted on surface | 6.0:1 |
-| Muted on raised surface | 5.4:1 |
-| Button text on button | 15.6:1 |
-| Link on page | 7.4:1 |
-| Focus ring on page | 9.8:1 |
+| Text on page | 13.8:1 |
+| Text on surface | 15.6:1 |
+| Secondary on page | 5.2:1 |
+| Link on page | 6.0:1 |
+| White on the button | 5.0:1 |
+| Focus ring on page | 3.6:1 (UI element, not text) |
+
+The mid sage on the page is 4.45:1, so it is never used for body text: links take
+the darker step.
 
 ## Typography
 
@@ -127,7 +117,7 @@ removes all of it.
 
 ## Never
 
-- Purple filled buttons.
+- A dark page. This is a light site.
 - Coloured status pills or badges.
 - A dot after the wordmark.
 - Gradients, glows, glass, neon borders.

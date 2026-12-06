@@ -1,5 +1,27 @@
 # Changelog
 
+## 7 December 2026, light palette
+
+The site is light now: warm paper, sage accent, terracotta focus.
+
+| Role | HEX | RGB | HSL |
+|---|---|---|---|
+| Background | `#F4F1E9` | 244,241,233 | 43°,31%,94% |
+| Surface | `#FFFFFF` | 255,255,255 | 0°,0%,100% |
+| Primary text | `#20251F` | 32,37,31 | 111°,9%,13% |
+| Secondary text | `#60665D` | 96,102,93 | 96°,5%,38% |
+| Accent | `#63745B` | 99,116,91 | 96°,12%,41% |
+| Accent hover | `#4F6048` | 79,96,72 | 106°,14%,33% |
+| Border | `#D9D3C6` | 217,211,198 | 42°,20%,81% |
+| Second accent | `#B46C48` | 180,108,72 | 21°,43%,49% |
+
+- the button is the sage with white on it, 5.0:1; links use the darker sage at
+  6.0:1, because the mid sage on paper is 4.45:1 and would fail for text
+- terracotta carries the focus ring only
+- the flame mark is an ivory tile, so it takes a 1px border to separate from the
+  paper
+- share card, theme-color and color-scheme all switched to light
+
 ## 7 December 2026, fork section moved up
 
 Measured every page for code versus prose. Only one page carries code blocks at
