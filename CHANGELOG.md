@@ -1,5 +1,17 @@
 # Changelog
 
+## 7 December 2026, fork workflow
+
+- Self-hosting page gains a "Make it yours" section: fork the repository, fill
+  in a prompt, paste it into any AI, and it edits your fork rather than the
+  original.
+- The prompt is a copyable block of about 1,090 characters. It tells the AI to
+  read the repository first, to propose changes before writing, to keep the MIT
+  licence and the original copyright line, to rename only user-facing text, and
+  not to rename files, environment variables or JSON keys.
+- A warning block states the licence position plainly: MIT lets you use, change
+  and sell the code, but the notice has to travel with it.
+
 ## 7 December 2026, second pass
 
 Line-by-line pass over the code and the copy.
