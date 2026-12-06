@@ -18,8 +18,8 @@
 <meta property="og:title" content="Avenor · Self-hosting">
 <meta property="og:description" content="Run Avenor yourself: requirements, environment variables, deployment on Render or a VPS, storage, backup, health checks, updates and the security you take on.">
 <meta property="og:url" content="https://avenor.netlify.app/self-hosted">
-<meta property="og:image" content="https://avenor.netlify.app/assets/img/og.jpg?v=16">
-<meta property="og:image:secure_url" content="https://avenor.netlify.app/assets/img/og.jpg?v=16">
+<meta property="og:image" content="https://avenor.netlify.app/assets/img/og.jpg?v=17">
+<meta property="og:image:secure_url" content="https://avenor.netlify.app/assets/img/og.jpg?v=17">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -27,13 +27,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Avenor · Self-hosting">
 <meta name="twitter:description" content="Run Avenor yourself: requirements, environment variables, deployment on Render or a VPS, storage, backup, health checks, updates and the security you take on.">
-<meta name="twitter:image" content="https://avenor.netlify.app/assets/img/og.jpg?v=16">
+<meta name="twitter:image" content="https://avenor.netlify.app/assets/img/og.jpg?v=17">
 <meta name="twitter:image:alt" content="Avenor: an ivory tile with a black flame mascot and the words Ask. Get the file.">
-<link rel="icon" href="assets/img/favicon.svg?v=16" type="image/svg+xml">
-<link rel="icon" href="assets/img/icon-192.png?v=16" sizes="192x192" type="image/png">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=16">
+<link rel="icon" href="assets/img/favicon.svg?v=17" type="image/svg+xml">
+<link rel="icon" href="assets/img/icon-192.png?v=17" sizes="192x192" type="image/png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=17">
 <link rel="preload" href="assets/fonts/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/main.css?v=16">
+<link rel="stylesheet" href="assets/css/main.css?v=17">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -128,6 +128,77 @@
       bot reads the real environment: the <code>.env</code> file you created, or the variables set
       in your host's dashboard.</div>
     </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap wrap--content">
+    <h2>Make it yours</h2>
+    <p class="small mt-s max-56">The code is MIT licensed, so you can fork it and run your own bot
+    under your own name. Three steps, no rewrite.</p>
+
+    <div class="steps mt-2">
+      <div class="step">
+        <div>
+          <h3>Fork the repository</h3>
+          <p>That gives you your own copy, with your own URL. Do not build on the original.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div>
+          <h3>Fill in the prompt</h3>
+          <p>Put your fork URL and your product name into the text below. Nothing else needs editing.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div>
+          <h3>Paste it into an AI</h3>
+          <p>Claude, ChatGPT, Copilot or Cursor, whatever you already use. It edits your fork, not this
+          repository.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__actions mt-2">
+      <a class="btn btn--ghost" href="https://github.com/Zevorylian/avenor-ai-bot/fork" rel="noopener">Fork on GitHub</a>
+      <a class="link" href="https://github.com/Zevorylian/avenor-ai-bot" rel="noopener">Read the source first</a>
+    </div>
+
+    <div class="code mt-3">
+      <div class="code__bar"><span>prompt</span><button class="copy" type="button" data-copy="#fork-prompt">Copy</button></div>
+      <pre id="fork-prompt"><code>You are editing my fork of Avenor, an MIT-licensed Telegram bot.
+
+My fork: PASTE YOUR FORK URL HERE
+New name: PASTE YOUR PRODUCT NAME HERE
+One line about it: PASTE ONE SENTENCE HERE
+
+Before changing anything:
+1. Read README.md, LICENSE, .env.example, bot.py, packs.py and memory.py.
+2. Tell me what you plan to change, file by file, and wait for my yes.
+
+Rules you must follow:
+- Do not remove, shorten or edit the MIT licence text in LICENSE.
+- Do not remove the original copyright line. You may add my name below it.
+- Keep the credit to the original project in README.md.
+- Rename only user-facing text: bot name, /start and /help copy, the welcome
+  message, the README title, and website copy.
+- Do not rename Python files, environment variables, command names or JSON
+  keys. Renaming those breaks deployment.
+- Do not touch the model chain, the safety code or the file limits unless I ask.
+- Do not add a dependency without telling me why and getting my agreement.
+
+Then make the changes one file at a time, show me the diff before writing, and
+list every file you edited at the end.</code></pre>
+    </div>
+
+    <div class="notice notice--warn mt-2">
+      <div><strong>The copyright stays.</strong> MIT lets you use, change and sell the code, but the
+      licence and the original copyright notice have to travel with it. The prompt above tells the AI
+      to keep both. Do not remove them yourself either.</div>
+    </div>
+
+    <p class="small mt-2">Your fork is your deployment. Say so, so nobody thinks it is the official
+    <code>@AvenorAIBot</code>.</p>
   </div>
 </section>
 
@@ -340,77 +411,6 @@
     deployment and not the official bot.</p>
   </div>
 </section>
-
-<section>
-  <div class="wrap wrap--content">
-    <h2>Make it yours</h2>
-    <p class="small mt-s max-56">The code is MIT licensed, so you can fork it and run your own bot
-    under your own name. Three steps, no rewrite.</p>
-
-    <div class="steps mt-2">
-      <div class="step">
-        <div>
-          <h3>Fork the repository</h3>
-          <p>That gives you your own copy, with your own URL. Do not build on the original.</p>
-        </div>
-      </div>
-      <div class="step">
-        <div>
-          <h3>Fill in the prompt</h3>
-          <p>Put your fork URL and your product name into the text below. Nothing else needs editing.</p>
-        </div>
-      </div>
-      <div class="step">
-        <div>
-          <h3>Paste it into an AI</h3>
-          <p>Claude, ChatGPT, Copilot or Cursor, whatever you already use. It edits your fork, not this
-          repository.</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="hero__actions mt-2">
-      <a class="btn btn--ghost" href="https://github.com/Zevorylian/avenor-ai-bot/fork" rel="noopener">Fork on GitHub</a>
-      <a class="link" href="https://github.com/Zevorylian/avenor-ai-bot" rel="noopener">Read the source first</a>
-    </div>
-
-    <div class="code mt-3">
-      <div class="code__bar"><span>prompt</span><button class="copy" type="button" data-copy="#fork-prompt">Copy</button></div>
-      <pre id="fork-prompt"><code>You are editing my fork of Avenor, an MIT-licensed Telegram bot.
-
-My fork: PASTE YOUR FORK URL HERE
-New name: PASTE YOUR PRODUCT NAME HERE
-One line about it: PASTE ONE SENTENCE HERE
-
-Before changing anything:
-1. Read README.md, LICENSE, .env.example, bot.py, packs.py and memory.py.
-2. Tell me what you plan to change, file by file, and wait for my yes.
-
-Rules you must follow:
-- Do not remove, shorten or edit the MIT licence text in LICENSE.
-- Do not remove the original copyright line. You may add my name below it.
-- Keep the credit to the original project in README.md.
-- Rename only user-facing text: bot name, /start and /help copy, the welcome
-  message, the README title, and website copy.
-- Do not rename Python files, environment variables, command names or JSON
-  keys. Renaming those breaks deployment.
-- Do not touch the model chain, the safety code or the file limits unless I ask.
-- Do not add a dependency without telling me why and getting my agreement.
-
-Then make the changes one file at a time, show me the diff before writing, and
-list every file you edited at the end.</code></pre>
-    </div>
-
-    <div class="notice notice--warn mt-2">
-      <div><strong>The copyright stays.</strong> MIT lets you use, change and sell the code, but the
-      licence and the original copyright notice have to travel with it. The prompt above tells the AI
-      to keep both. Do not remove them yourself either.</div>
-    </div>
-
-    <p class="small mt-2">Your fork is your deployment. Say so, so nobody thinks it is the official
-    <code>@AvenorAIBot</code>.</p>
-  </div>
-</section>
 </main>
 <footer class="foot">
   <div class="wrap">
@@ -453,6 +453,6 @@ list every file you edited at the end.</code></pre>
     </div>
   </div>
 </footer>
-<script src="assets/js/main.js?v=16" defer></script>
+<script src="assets/js/main.js?v=17" defer></script>
 </body>
 </html>

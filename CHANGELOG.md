@@ -1,5 +1,21 @@
 # Changelog
 
+## 7 December 2026, fork section moved up
+
+Measured every page for code versus prose. Only one page carries code blocks at
+all: the self-hosting page, with two blocks and 214 words of code against 1,235
+words of prose, 14.8% of the page.
+
+The problem was position, not size. The "Make it yours" section sat at 81% of a
+7,961px page, so the prompt was effectively hidden.
+
+- moved directly after Install, before Configuration: now 16% down the page, about
+  1,300px, visible after one scroll
+- section order is now Requirements, Install, Make it yours, Configuration,
+  Providers, Platforms, Security, Runtime architecture, Deployment, Storage,
+  Health, Troubleshooting, What you take on, Licence
+- the prompt block renders 1,090 characters with a working Copy control
+
 ## 7 December 2026, duplicate removed
 
 Measured every page against every other page, main content only, and looked at
